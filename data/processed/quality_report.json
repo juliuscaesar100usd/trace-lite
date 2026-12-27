@@ -1,0 +1,42 @@
+{
+  "source_name": "sample_transactions.csv",
+  "quality": {
+    "total_rows": 1000,
+    "accepted_rows": 1000,
+    "rejected_rows": 0,
+    "rejection_reason_counts": {},
+    "warning_counts": {},
+    "unexpected_channels": {},
+    "duplicate_transaction_id_count": 0,
+    "duplicate_transaction_id_rows_rejected": 0,
+    "missing_value_counts": {
+      "transaction_id": 0,
+      "timestamp": 0,
+      "sender_account": 0,
+      "receiver_account": 0,
+      "amount": 0,
+      "channel": 0,
+      "city": 0,
+      "sender_account_age_days": 0
+    },
+    "invalid_timestamp_rows": 0,
+    "invalid_amount_rows": 0,
+    "non_positive_amount_rows": 0,
+    "missing_identifier_rows": 0,
+    "extra_columns": [],
+    "original_columns": [
+      "transaction_id",
+      "timestamp",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "channel",
+      "city",
+      "sender_account_age_days"
+    ],
+    "timezone_handling": "Naive timestamps were kept as dataset wall-clock time (no timezone conversion was applied).",
+    "accepted_transaction_ids_unique": true
+  },
+  "rejected_count": 0,
+  "rejected_examples": []
+}

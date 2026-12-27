@@ -1,0 +1,7 @@
+# TRACE Lite — runtime and test dependencies (tested with Python 3.12)
+streamlit>=1.40,<2
+pandas>=2.2,<4
+numpy>=1.26,<3
+networkx>=3.2,<4
+plotly>=5.20,<8
+pytest>=8,<10

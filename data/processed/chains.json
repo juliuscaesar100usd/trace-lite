@@ -1,0 +1,2480 @@
+[
+  {
+    "chain_id": "CHAIN-001",
+    "account_sequence": [
+      "ACC-100218",
+      "ACC-100739",
+      "ACC-100497",
+      "ACC-100047"
+    ],
+    "intermediary_accounts": [
+      "ACC-100739",
+      "ACC-100497"
+    ],
+    "transaction_ids": [
+      "TXN000556",
+      "TXN000558",
+      "TXN000559"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000556",
+        "sender_account": "ACC-100218",
+        "receiver_account": "ACC-100739",
+        "amount": 621300.0,
+        "timestamp": "2026-12-12 04:22:17",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 98,
+        "transaction_risk_level": "High",
+        "explanation": "Transfer amount (621,300 KZT) is approximately 19.7 times the sender's median outgoing amount (31,500 KZT; threshold 3.0x). Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 587,800 KZT (95% of this transfer) within 36 minutes (window 24h). Near-identical amount layering: this transfer's amount (621,300 KZT) differs by only 5.4% from matched transfer TXN000558 (587,800 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000558",
+        "sender_account": "ACC-100739",
+        "receiver_account": "ACC-100497",
+        "amount": 587800.0,
+        "timestamp": "2026-12-12 04:58:02",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 62,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 621,300 KZT in recent inflows and this transfer (587,800 KZT) followed 36 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 538,900 KZT (92% of this transfer) within 50 minutes (window 24h). Near-identical amount layering: this transfer's amount (587,800 KZT) differs by only 8.3% from matched transfer TXN000559 (538,900 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100497 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 35.75,
+        "amount_ratio_vs_previous": 0.9461
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000559",
+        "sender_account": "ACC-100497",
+        "receiver_account": "ACC-100047",
+        "amount": 538900.0,
+        "timestamp": "2026-12-12 05:48:29",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 59,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 587,800 KZT in recent inflows and this transfer (538,900 KZT) followed 50 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (538,900 KZT) differs by only 8.3% from matched transfer TXN000558 (587,800 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100047 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 50.45,
+        "amount_ratio_vs_previous": 0.9168
+      }
+    ],
+    "start_time": "2026-12-12 04:22:17",
+    "end_time": "2026-12-12 05:48:29",
+    "duration_minutes": 86.2,
+    "initial_amount": 621300.0,
+    "final_amount": 538900.0,
+    "retention_ratio": 0.8674,
+    "max_transaction_risk": 98,
+    "avg_transaction_risk": 73.0,
+    "max_account_risk": 67,
+    "chain_risk_score": 79,
+    "max_relative_amount_difference": 0.0832,
+    "reasons": [
+      "Intermediary ACC-100739 received 621,300 KZT from ACC-100218 and forwarded 587,800 KZT (95% of the received amount) to ACC-100497 within 36 minutes (transaction TXN000556 -> TXN000558).",
+      "Intermediary ACC-100497 received 587,800 KZT from ACC-100739 and forwarded 538,900 KZT (92% of the received amount) to ACC-100047 within 50 minutes (transaction TXN000558 -> TXN000559).",
+      "Transfer amounts were preserved across 3 hops with a maximum relative difference of 8.3%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100739 (18 days old), ACC-100497 (16 days old); account age is supporting context only.",
+      "1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 98; highest account score along the chain 67)."
+    ],
+    "explanation": "Intermediary ACC-100739 received 621,300 KZT from ACC-100218 and forwarded 587,800 KZT (95% of the received amount) to ACC-100497 within 36 minutes (transaction TXN000556 -> TXN000558). Intermediary ACC-100497 received 587,800 KZT from ACC-100739 and forwarded 538,900 KZT (92% of the received amount) to ACC-100047 within 50 minutes (transaction TXN000558 -> TXN000559). Transfer amounts were preserved across 3 hops with a maximum relative difference of 8.3%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100739 (18 days old), ACC-100497 (16 days old); account age is supporting context only. 1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 98; highest account score along the chain 67)."
+  },
+  {
+    "chain_id": "CHAIN-002",
+    "account_sequence": [
+      "ACC-100725",
+      "ACC-100627",
+      "ACC-100528",
+      "ACC-100047"
+    ],
+    "intermediary_accounts": [
+      "ACC-100627",
+      "ACC-100528"
+    ],
+    "transaction_ids": [
+      "TXN000657",
+      "TXN000659",
+      "TXN000660"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000657",
+        "sender_account": "ACC-100725",
+        "receiver_account": "ACC-100627",
+        "amount": 775600.0,
+        "timestamp": "2026-12-14 01:33:44",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 95,
+        "transaction_risk_level": "High",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 720,200 KZT (93% of this transfer) within 21 minutes (window 24h). Transfer amount (775,600 KZT) is approximately 15.2 times the sender's median outgoing amount (51,050 KZT; threshold 3.0x). Near-identical amount layering: this transfer's amount (775,600 KZT) differs by only 7.1% from matched transfer TXN000659 (720,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000659",
+        "sender_account": "ACC-100627",
+        "receiver_account": "ACC-100528",
+        "amount": 720200.0,
+        "timestamp": "2026-12-14 01:54:17",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 67,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 775,600 KZT in recent inflows and this transfer (720,200 KZT) followed 21 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 682,600 KZT (95% of this transfer) within 26 minutes (window 24h). Near-identical amount layering: this transfer's amount (720,200 KZT) differs by only 5.2% from matched transfer TXN000660 (682,600 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100528 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 20.55,
+        "amount_ratio_vs_previous": 0.9286
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000660",
+        "sender_account": "ACC-100528",
+        "receiver_account": "ACC-100047",
+        "amount": 682600.0,
+        "timestamp": "2026-12-14 02:19:56",
+        "channel": "atm",
+        "city": "Almaty",
+        "transaction_risk_score": 67,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 720,200 KZT in recent inflows and this transfer (682,600 KZT) followed 26 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (682,600 KZT) differs by only 5.2% from matched transfer TXN000659 (720,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100047 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 25.65,
+        "amount_ratio_vs_previous": 0.9478
+      }
+    ],
+    "start_time": "2026-12-14 01:33:44",
+    "end_time": "2026-12-14 02:19:56",
+    "duration_minutes": 46.2,
+    "initial_amount": 775600.0,
+    "final_amount": 682600.0,
+    "retention_ratio": 0.8801,
+    "max_transaction_risk": 95,
+    "avg_transaction_risk": 76.33,
+    "max_account_risk": 69,
+    "chain_risk_score": 79,
+    "max_relative_amount_difference": 0.0714,
+    "reasons": [
+      "Intermediary ACC-100627 received 775,600 KZT from ACC-100725 and forwarded 720,200 KZT (93% of the received amount) to ACC-100528 within 21 minutes (transaction TXN000657 -> TXN000659).",
+      "Intermediary ACC-100528 received 720,200 KZT from ACC-100627 and forwarded 682,600 KZT (95% of the received amount) to ACC-100047 within 26 minutes (transaction TXN000659 -> TXN000660).",
+      "Transfer amounts were preserved across 3 hops with a maximum relative difference of 7.1%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100627 (25 days old), ACC-100528 (9 days old); account age is supporting context only.",
+      "1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 95; highest account score along the chain 69)."
+    ],
+    "explanation": "Intermediary ACC-100627 received 775,600 KZT from ACC-100725 and forwarded 720,200 KZT (93% of the received amount) to ACC-100528 within 21 minutes (transaction TXN000657 -> TXN000659). Intermediary ACC-100528 received 720,200 KZT from ACC-100627 and forwarded 682,600 KZT (95% of the received amount) to ACC-100047 within 26 minutes (transaction TXN000659 -> TXN000660). Transfer amounts were preserved across 3 hops with a maximum relative difference of 7.1%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100627 (25 days old), ACC-100528 (9 days old); account age is supporting context only. 1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 95; highest account score along the chain 69)."
+  },
+  {
+    "chain_id": "CHAIN-003",
+    "account_sequence": [
+      "ACC-100137",
+      "ACC-100334",
+      "ACC-100275",
+      "ACC-100453",
+      "ACC-100075"
+    ],
+    "intermediary_accounts": [
+      "ACC-100334",
+      "ACC-100275",
+      "ACC-100453"
+    ],
+    "transaction_ids": [
+      "TXN000867",
+      "TXN000868",
+      "TXN000870",
+      "TXN000874"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000867",
+        "sender_account": "ACC-100137",
+        "receiver_account": "ACC-100334",
+        "amount": 444200.0,
+        "timestamp": "2026-12-18 03:29:29",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 91,
+        "transaction_risk_level": "High",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 422,100 KZT (95% of this transfer) within 41 minutes (window 24h). Transfer amount (444,200 KZT) is approximately 7.0 times the sender's median outgoing amount (63,700 KZT; threshold 3.0x). Near-identical amount layering: this transfer's amount (444,200 KZT) differs by only 5.0% from matched transfer TXN000868 (422,100 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000868",
+        "sender_account": "ACC-100334",
+        "receiver_account": "ACC-100275",
+        "amount": 422100.0,
+        "timestamp": "2026-12-18 04:10:38",
+        "channel": "mobile",
+        "city": "Atyrau",
+        "transaction_risk_score": 67,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 444,200 KZT in recent inflows and this transfer (422,100 KZT) followed 41 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 397,700 KZT (94% of this transfer) within 10 minutes (window 24h). Near-identical amount layering: this transfer's amount (422,100 KZT) differs by only 5.8% from matched transfer TXN000870 (397,700 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100275 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 41.15,
+        "amount_ratio_vs_previous": 0.9502
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000870",
+        "sender_account": "ACC-100275",
+        "receiver_account": "ACC-100453",
+        "amount": 397700.0,
+        "timestamp": "2026-12-18 04:20:21",
+        "channel": "mobile",
+        "city": "Atyrau",
+        "transaction_risk_score": 67,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 422,100 KZT in recent inflows and this transfer (397,700 KZT) followed 10 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 374,900 KZT (94% of this transfer) within 40 minutes (window 24h). Near-identical amount layering: this transfer's amount (397,700 KZT) differs by only 5.7% from matched transfer TXN000874 (374,900 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100453 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 9.72,
+        "amount_ratio_vs_previous": 0.9422
+      },
+      {
+        "hop_number": 4,
+        "transaction_id": "TXN000874",
+        "sender_account": "ACC-100453",
+        "receiver_account": "ACC-100075",
+        "amount": 374900.0,
+        "timestamp": "2026-12-18 05:00:35",
+        "channel": "web",
+        "city": "Atyrau",
+        "transaction_risk_score": 62,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 397,700 KZT in recent inflows and this transfer (374,900 KZT) followed 40 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (374,900 KZT) differs by only 5.7% from matched transfer TXN000870 (397,700 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100075 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 40.23,
+        "amount_ratio_vs_previous": 0.9427
+      }
+    ],
+    "start_time": "2026-12-18 03:29:29",
+    "end_time": "2026-12-18 05:00:35",
+    "duration_minutes": 91.1,
+    "initial_amount": 444200.0,
+    "final_amount": 374900.0,
+    "retention_ratio": 0.844,
+    "max_transaction_risk": 91,
+    "avg_transaction_risk": 71.75,
+    "max_account_risk": 68,
+    "chain_risk_score": 79,
+    "max_relative_amount_difference": 0.0578,
+    "reasons": [
+      "Intermediary ACC-100334 received 444,200 KZT from ACC-100137 and forwarded 422,100 KZT (95% of the received amount) to ACC-100275 within 41 minutes (transaction TXN000867 -> TXN000868).",
+      "Intermediary ACC-100275 received 422,100 KZT from ACC-100334 and forwarded 397,700 KZT (94% of the received amount) to ACC-100453 within 10 minutes (transaction TXN000868 -> TXN000870).",
+      "Transfer amounts were preserved across 4 hops with a maximum relative difference of 5.8%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100334 (16 days old), ACC-100275 (19 days old); account age is supporting context only.",
+      "1 of 4 transfers in the chain are high-risk and 3 are medium-risk (highest transaction score 91; highest account score along the chain 68)."
+    ],
+    "explanation": "Intermediary ACC-100334 received 444,200 KZT from ACC-100137 and forwarded 422,100 KZT (95% of the received amount) to ACC-100275 within 41 minutes (transaction TXN000867 -> TXN000868). Intermediary ACC-100275 received 422,100 KZT from ACC-100334 and forwarded 397,700 KZT (94% of the received amount) to ACC-100453 within 10 minutes (transaction TXN000868 -> TXN000870). Transfer amounts were preserved across 4 hops with a maximum relative difference of 5.8%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100334 (16 days old), ACC-100275 (19 days old); account age is supporting context only. 1 of 4 transfers in the chain are high-risk and 3 are medium-risk (highest transaction score 91; highest account score along the chain 68)."
+  },
+  {
+    "chain_id": "CHAIN-004",
+    "account_sequence": [
+      "ACC-100390",
+      "ACC-100463",
+      "ACC-100790",
+      "ACC-100339"
+    ],
+    "intermediary_accounts": [
+      "ACC-100463",
+      "ACC-100790"
+    ],
+    "transaction_ids": [
+      "TXN000250",
+      "TXN000251",
+      "TXN000252"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000250",
+        "sender_account": "ACC-100390",
+        "receiver_account": "ACC-100463",
+        "amount": 754500.0,
+        "timestamp": "2026-12-06 01:33:43",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 97,
+        "transaction_risk_level": "High",
+        "explanation": "Transfer amount (754,500 KZT) is approximately 53.1 times the sender's median outgoing amount (14,200 KZT; threshold 3.0x). Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 720,200 KZT (95% of this transfer) within 31 minutes (window 24h). Near-identical amount layering: this transfer's amount (754,500 KZT) differs by only 4.5% from matched transfer TXN000251 (720,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000251",
+        "sender_account": "ACC-100463",
+        "receiver_account": "ACC-100790",
+        "amount": 720200.0,
+        "timestamp": "2026-12-06 02:05:12",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 62,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 1,021,500 KZT in recent inflows and this transfer (720,200 KZT) followed 31 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 672,700 KZT (93% of this transfer) within 1.1 hours (window 24h). Near-identical amount layering: this transfer's amount (720,200 KZT) differs by only 6.6% from matched transfer TXN000252 (672,700 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100790 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 31.48,
+        "amount_ratio_vs_previous": 0.9545
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000252",
+        "sender_account": "ACC-100790",
+        "receiver_account": "ACC-100339",
+        "amount": 672700.0,
+        "timestamp": "2026-12-06 03:10:42",
+        "channel": "web",
+        "city": "Atyrau",
+        "transaction_risk_score": 61,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 720,200 KZT in recent inflows and this transfer (672,700 KZT) followed 1.1 hours later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (672,700 KZT) differs by only 6.6% from matched transfer TXN000251 (720,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100339 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 65.5,
+        "amount_ratio_vs_previous": 0.934
+      }
+    ],
+    "start_time": "2026-12-06 01:33:43",
+    "end_time": "2026-12-06 03:10:42",
+    "duration_minutes": 96.98,
+    "initial_amount": 754500.0,
+    "final_amount": 672700.0,
+    "retention_ratio": 0.8916,
+    "max_transaction_risk": 97,
+    "avg_transaction_risk": 73.33,
+    "max_account_risk": 59,
+    "chain_risk_score": 76,
+    "max_relative_amount_difference": 0.066,
+    "reasons": [
+      "Intermediary ACC-100463 received 754,500 KZT from ACC-100390 and forwarded 720,200 KZT (95% of the received amount) to ACC-100790 within 31 minutes (transaction TXN000250 -> TXN000251).",
+      "Intermediary ACC-100790 received 720,200 KZT from ACC-100463 and forwarded 672,700 KZT (93% of the received amount) to ACC-100339 within 66 minutes (transaction TXN000251 -> TXN000252).",
+      "Transfer amounts were preserved across 3 hops with a maximum relative difference of 6.6%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100463 (15 days old), ACC-100790 (12 days old); account age is supporting context only.",
+      "1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 97; highest account score along the chain 59)."
+    ],
+    "explanation": "Intermediary ACC-100463 received 754,500 KZT from ACC-100390 and forwarded 720,200 KZT (95% of the received amount) to ACC-100790 within 31 minutes (transaction TXN000250 -> TXN000251). Intermediary ACC-100790 received 720,200 KZT from ACC-100463 and forwarded 672,700 KZT (93% of the received amount) to ACC-100339 within 66 minutes (transaction TXN000251 -> TXN000252). Transfer amounts were preserved across 3 hops with a maximum relative difference of 6.6%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100463 (15 days old), ACC-100790 (12 days old); account age is supporting context only. 1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 97; highest account score along the chain 59)."
+  },
+  {
+    "chain_id": "CHAIN-005",
+    "account_sequence": [
+      "ACC-100295",
+      "ACC-100378",
+      "ACC-100732",
+      "ACC-100218"
+    ],
+    "intermediary_accounts": [
+      "ACC-100378",
+      "ACC-100732"
+    ],
+    "transaction_ids": [
+      "TXN000662",
+      "TXN000667",
+      "TXN000670"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000662",
+        "sender_account": "ACC-100295",
+        "receiver_account": "ACC-100378",
+        "amount": 593900.0,
+        "timestamp": "2026-12-14 03:14:31",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 96,
+        "transaction_risk_level": "High",
+        "explanation": "Transfer amount (593,900 KZT) is approximately 21.5 times the sender's median outgoing amount (27,600 KZT; threshold 3.0x). Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 542,800 KZT (91% of this transfer) within 41 minutes (window 24h). Near-identical amount layering: this transfer's amount (593,900 KZT) differs by only 8.6% from matched transfer TXN000667 (542,800 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000667",
+        "sender_account": "ACC-100378",
+        "receiver_account": "ACC-100732",
+        "amount": 542800.0,
+        "timestamp": "2026-12-14 03:55:51",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 62,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 814,700 KZT in recent inflows and this transfer (542,800 KZT) followed 41 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 514,500 KZT (95% of this transfer) within 58 minutes (window 24h). Near-identical amount layering: this transfer's amount (542,800 KZT) differs by only 5.2% from matched transfer TXN000670 (514,500 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100732 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 41.33,
+        "amount_ratio_vs_previous": 0.914
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000670",
+        "sender_account": "ACC-100732",
+        "receiver_account": "ACC-100218",
+        "amount": 514500.0,
+        "timestamp": "2026-12-14 04:53:53",
+        "channel": "atm",
+        "city": "Almaty",
+        "transaction_risk_score": 62,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 542,800 KZT in recent inflows and this transfer (514,500 KZT) followed 58 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (514,500 KZT) differs by only 5.2% from matched transfer TXN000667 (542,800 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100218 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 58.03,
+        "amount_ratio_vs_previous": 0.9479
+      }
+    ],
+    "start_time": "2026-12-14 03:14:31",
+    "end_time": "2026-12-14 04:53:53",
+    "duration_minutes": 99.37,
+    "initial_amount": 593900.0,
+    "final_amount": 514500.0,
+    "retention_ratio": 0.8663,
+    "max_transaction_risk": 96,
+    "avg_transaction_risk": 73.33,
+    "max_account_risk": 59,
+    "chain_risk_score": 76,
+    "max_relative_amount_difference": 0.086,
+    "reasons": [
+      "Intermediary ACC-100378 received 593,900 KZT from ACC-100295 and forwarded 542,800 KZT (91% of the received amount) to ACC-100732 within 41 minutes (transaction TXN000662 -> TXN000667).",
+      "Intermediary ACC-100732 received 542,800 KZT from ACC-100378 and forwarded 514,500 KZT (95% of the received amount) to ACC-100218 within 58 minutes (transaction TXN000667 -> TXN000670).",
+      "Transfer amounts were preserved across 3 hops with a maximum relative difference of 8.6%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100378 (26 days old), ACC-100732 (27 days old); account age is supporting context only.",
+      "1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 96; highest account score along the chain 59)."
+    ],
+    "explanation": "Intermediary ACC-100378 received 593,900 KZT from ACC-100295 and forwarded 542,800 KZT (91% of the received amount) to ACC-100732 within 41 minutes (transaction TXN000662 -> TXN000667). Intermediary ACC-100732 received 542,800 KZT from ACC-100378 and forwarded 514,500 KZT (95% of the received amount) to ACC-100218 within 58 minutes (transaction TXN000667 -> TXN000670). Transfer amounts were preserved across 3 hops with a maximum relative difference of 8.6%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100378 (26 days old), ACC-100732 (27 days old); account age is supporting context only. 1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 96; highest account score along the chain 59)."
+  },
+  {
+    "chain_id": "CHAIN-006",
+    "account_sequence": [
+      "ACC-100602",
+      "ACC-100898",
+      "ACC-100813",
+      "ACC-100644"
+    ],
+    "intermediary_accounts": [
+      "ACC-100898",
+      "ACC-100813"
+    ],
+    "transaction_ids": [
+      "TXN000358",
+      "TXN000360",
+      "TXN000361"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000358",
+        "sender_account": "ACC-100602",
+        "receiver_account": "ACC-100898",
+        "amount": 340400.0,
+        "timestamp": "2026-12-08 01:21:01",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 91,
+        "transaction_risk_level": "High",
+        "explanation": "Transfer amount (340,400 KZT) is approximately 8.2 times the sender's median outgoing amount (41,300 KZT; threshold 3.0x). Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 321,400 KZT (94% of this transfer) within 50 minutes (window 24h). Near-identical amount layering: this transfer's amount (340,400 KZT) differs by only 5.6% from matched transfer TXN000360 (321,400 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000360",
+        "sender_account": "ACC-100898",
+        "receiver_account": "ACC-100813",
+        "amount": 321400.0,
+        "timestamp": "2026-12-08 02:11:29",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 62,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 340,400 KZT in recent inflows and this transfer (321,400 KZT) followed 50 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 294,100 KZT (92% of this transfer) within 46 minutes (window 24h). Near-identical amount layering: this transfer's amount (321,400 KZT) differs by only 8.5% from matched transfer TXN000361 (294,100 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100813 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 50.47,
+        "amount_ratio_vs_previous": 0.9442
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000361",
+        "sender_account": "ACC-100813",
+        "receiver_account": "ACC-100644",
+        "amount": 294100.0,
+        "timestamp": "2026-12-08 02:57:44",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 59,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 321,400 KZT in recent inflows and this transfer (294,100 KZT) followed 46 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (294,100 KZT) differs by only 8.5% from matched transfer TXN000360 (321,400 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100644 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 46.25,
+        "amount_ratio_vs_previous": 0.9151
+      }
+    ],
+    "start_time": "2026-12-08 01:21:01",
+    "end_time": "2026-12-08 02:57:44",
+    "duration_minutes": 96.72,
+    "initial_amount": 340400.0,
+    "final_amount": 294100.0,
+    "retention_ratio": 0.864,
+    "max_transaction_risk": 91,
+    "avg_transaction_risk": 70.67,
+    "max_account_risk": 64,
+    "chain_risk_score": 75,
+    "max_relative_amount_difference": 0.0849,
+    "reasons": [
+      "Intermediary ACC-100898 received 340,400 KZT from ACC-100602 and forwarded 321,400 KZT (94% of the received amount) to ACC-100813 within 50 minutes (transaction TXN000358 -> TXN000360).",
+      "Intermediary ACC-100813 received 321,400 KZT from ACC-100898 and forwarded 294,100 KZT (92% of the received amount) to ACC-100644 within 46 minutes (transaction TXN000360 -> TXN000361).",
+      "Transfer amounts were preserved across 3 hops with a maximum relative difference of 8.5%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100898 (12 days old), ACC-100813 (26 days old); account age is supporting context only.",
+      "1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 91; highest account score along the chain 64)."
+    ],
+    "explanation": "Intermediary ACC-100898 received 340,400 KZT from ACC-100602 and forwarded 321,400 KZT (94% of the received amount) to ACC-100813 within 50 minutes (transaction TXN000358 -> TXN000360). Intermediary ACC-100813 received 321,400 KZT from ACC-100898 and forwarded 294,100 KZT (92% of the received amount) to ACC-100644 within 46 minutes (transaction TXN000360 -> TXN000361). Transfer amounts were preserved across 3 hops with a maximum relative difference of 8.5%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100898 (12 days old), ACC-100813 (26 days old); account age is supporting context only. 1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 91; highest account score along the chain 64)."
+  },
+  {
+    "chain_id": "CHAIN-007",
+    "account_sequence": [
+      "ACC-100069",
+      "ACC-100266",
+      "ACC-100118",
+      "ACC-100109"
+    ],
+    "intermediary_accounts": [
+      "ACC-100266",
+      "ACC-100118"
+    ],
+    "transaction_ids": [
+      "TXN000363",
+      "TXN000364",
+      "TXN000365"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000363",
+        "sender_account": "ACC-100069",
+        "receiver_account": "ACC-100266",
+        "amount": 703900.0,
+        "timestamp": "2026-12-08 03:34:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 90,
+        "transaction_risk_level": "High",
+        "explanation": "Transfer amount (703,900 KZT) is approximately 17.5 times the sender's median outgoing amount (40,300 KZT; threshold 3.0x). Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 653,700 KZT (93% of this transfer) within 37 minutes (window 24h). Near-identical amount layering: this transfer's amount (703,900 KZT) differs by only 7.1% from matched transfer TXN000364 (653,700 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000364",
+        "sender_account": "ACC-100266",
+        "receiver_account": "ACC-100118",
+        "amount": 653700.0,
+        "timestamp": "2026-12-08 04:10:41",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 65,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 1,037,700 KZT in recent inflows and this transfer (653,700 KZT) followed 37 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 607,100 KZT (93% of this transfer) within 22 minutes (window 24h). Near-identical amount layering: this transfer's amount (653,700 KZT) differs by only 7.1% from matched transfer TXN000365 (607,100 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100118 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 36.68,
+        "amount_ratio_vs_previous": 0.9287
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000365",
+        "sender_account": "ACC-100118",
+        "receiver_account": "ACC-100109",
+        "amount": 607100.0,
+        "timestamp": "2026-12-08 04:32:31",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 65,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 653,700 KZT in recent inflows and this transfer (607,100 KZT) followed 22 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (607,100 KZT) differs by only 7.1% from matched transfer TXN000364 (653,700 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100109 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 21.83,
+        "amount_ratio_vs_previous": 0.9287
+      }
+    ],
+    "start_time": "2026-12-08 03:34:00",
+    "end_time": "2026-12-08 04:32:31",
+    "duration_minutes": 58.52,
+    "initial_amount": 703900.0,
+    "final_amount": 607100.0,
+    "retention_ratio": 0.8625,
+    "max_transaction_risk": 90,
+    "avg_transaction_risk": 73.33,
+    "max_account_risk": 65,
+    "chain_risk_score": 75,
+    "max_relative_amount_difference": 0.0713,
+    "reasons": [
+      "Intermediary ACC-100266 received 703,900 KZT from ACC-100069 and forwarded 653,700 KZT (93% of the received amount) to ACC-100118 within 37 minutes (transaction TXN000363 -> TXN000364).",
+      "Intermediary ACC-100118 received 653,700 KZT from ACC-100266 and forwarded 607,100 KZT (93% of the received amount) to ACC-100109 within 22 minutes (transaction TXN000364 -> TXN000365).",
+      "Transfer amounts were preserved across 3 hops with a maximum relative difference of 7.1%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100266 (26 days old), ACC-100118 (5 days old); account age is supporting context only.",
+      "1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 90; highest account score along the chain 65)."
+    ],
+    "explanation": "Intermediary ACC-100266 received 703,900 KZT from ACC-100069 and forwarded 653,700 KZT (93% of the received amount) to ACC-100118 within 37 minutes (transaction TXN000363 -> TXN000364). Intermediary ACC-100118 received 653,700 KZT from ACC-100266 and forwarded 607,100 KZT (93% of the received amount) to ACC-100109 within 22 minutes (transaction TXN000364 -> TXN000365). Transfer amounts were preserved across 3 hops with a maximum relative difference of 7.1%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100266 (26 days old), ACC-100118 (5 days old); account age is supporting context only. 1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 90; highest account score along the chain 65)."
+  },
+  {
+    "chain_id": "CHAIN-008",
+    "account_sequence": [
+      "ACC-100012",
+      "ACC-100668",
+      "ACC-100729"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000526",
+      "TXN000535"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000526",
+        "sender_account": "ACC-100012",
+        "receiver_account": "ACC-100668",
+        "amount": 56200.0,
+        "timestamp": "2026-12-11 11:25:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 80,
+        "transaction_risk_level": "High",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 59 minutes (window 24h). Near-identical amount layering: this transfer's amount (56,200 KZT) differs by only 1.2% from matched transfer TXN000535 (56,900 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 4 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000535",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100729",
+        "amount": 56900.0,
+        "timestamp": "2026-12-11 12:38:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 34,
+        "transaction_risk_level": "Low",
+        "explanation": "Near-identical amount layering: this transfer's amount (56,900 KZT) differs by only 1.2% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100729 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s).",
+        "minutes_since_previous": 73.0,
+        "amount_ratio_vs_previous": 1.0125
+      }
+    ],
+    "start_time": "2026-12-11 11:25:00",
+    "end_time": "2026-12-11 12:38:00",
+    "duration_minutes": 73.0,
+    "initial_amount": 56200.0,
+    "final_amount": 56900.0,
+    "retention_ratio": 1.0125,
+    "max_transaction_risk": 80,
+    "avg_transaction_risk": 57.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 71,
+    "max_relative_amount_difference": 0.0123,
+    "reasons": [
+      "Intermediary ACC-100668 received 56,200 KZT from ACC-100012 and forwarded 56,900 KZT (101% of the received amount) to ACC-100729 within 73 minutes (transaction TXN000526 -> TXN000535).",
+      "Transfer amounts were preserved across 2 hops with a maximum relative difference of 1.2%, consistent with near-identical layering.",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "1 of 2 transfers in the chain are high-risk and 0 are medium-risk (highest transaction score 80; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 56,200 KZT from ACC-100012 and forwarded 56,900 KZT (101% of the received amount) to ACC-100729 within 73 minutes (transaction TXN000526 -> TXN000535). Transfer amounts were preserved across 2 hops with a maximum relative difference of 1.2%, consistent with near-identical layering. Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 1 of 2 transfers in the chain are high-risk and 0 are medium-risk (highest transaction score 80; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-009",
+    "account_sequence": [
+      "ACC-100012",
+      "ACC-100668",
+      "ACC-100977"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000526",
+      "TXN000536"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000526",
+        "sender_account": "ACC-100012",
+        "receiver_account": "ACC-100668",
+        "amount": 56200.0,
+        "timestamp": "2026-12-11 11:25:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 80,
+        "transaction_risk_level": "High",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 59 minutes (window 24h). Near-identical amount layering: this transfer's amount (56,200 KZT) differs by only 1.2% from matched transfer TXN000535 (56,900 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 4 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000536",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100977",
+        "amount": 57800.0,
+        "timestamp": "2026-12-11 12:54:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 43,
+        "transaction_risk_level": "Medium",
+        "explanation": "Near-identical amount layering: this transfer's amount (57,800 KZT) differs by only 2.8% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100977 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Sender made 3 outgoing transfers totaling 174,600 KZT within a 60-minute window around this transaction (threshold: 3 transfers).",
+        "minutes_since_previous": 89.0,
+        "amount_ratio_vs_previous": 1.0285
+      }
+    ],
+    "start_time": "2026-12-11 11:25:00",
+    "end_time": "2026-12-11 12:54:00",
+    "duration_minutes": 89.0,
+    "initial_amount": 56200.0,
+    "final_amount": 57800.0,
+    "retention_ratio": 1.0285,
+    "max_transaction_risk": 80,
+    "avg_transaction_risk": 61.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 71,
+    "max_relative_amount_difference": 0.0277,
+    "reasons": [
+      "Intermediary ACC-100668 received 56,200 KZT from ACC-100012 and forwarded 57,800 KZT (103% of the received amount) to ACC-100977 within 89 minutes (transaction TXN000526 -> TXN000536).",
+      "Transfer amounts were preserved across 2 hops with a maximum relative difference of 2.8%, consistent with near-identical layering.",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "1 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 80; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 56,200 KZT from ACC-100012 and forwarded 57,800 KZT (103% of the received amount) to ACC-100977 within 89 minutes (transaction TXN000526 -> TXN000536). Transfer amounts were preserved across 2 hops with a maximum relative difference of 2.8%, consistent with near-identical layering. Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 1 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 80; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-010",
+    "account_sequence": [
+      "ACC-100012",
+      "ACC-100668",
+      "ACC-100788"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000526",
+      "TXN000532"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000526",
+        "sender_account": "ACC-100012",
+        "receiver_account": "ACC-100668",
+        "amount": 56200.0,
+        "timestamp": "2026-12-11 11:25:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 80,
+        "transaction_risk_level": "High",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 59 minutes (window 24h). Near-identical amount layering: this transfer's amount (56,200 KZT) differs by only 1.2% from matched transfer TXN000535 (56,900 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 4 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000532",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100788",
+        "amount": 59900.0,
+        "timestamp": "2026-12-11 12:24:00",
+        "channel": "mobile",
+        "city": "Almaty",
+        "transaction_risk_score": 28,
+        "transaction_risk_level": "Low",
+        "explanation": "Near-identical amount layering: this transfer's amount (59,900 KZT) differs by only 6.2% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100788 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 59.0,
+        "amount_ratio_vs_previous": 1.0658
+      }
+    ],
+    "start_time": "2026-12-11 11:25:00",
+    "end_time": "2026-12-11 12:24:00",
+    "duration_minutes": 59.0,
+    "initial_amount": 56200.0,
+    "final_amount": 59900.0,
+    "retention_ratio": 1.0658,
+    "max_transaction_risk": 80,
+    "avg_transaction_risk": 54.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 70,
+    "max_relative_amount_difference": 0.0618,
+    "reasons": [
+      "Intermediary ACC-100668 received 56,200 KZT from ACC-100012 and forwarded 59,900 KZT (107% of the received amount) to ACC-100788 within 59 minutes (transaction TXN000526 -> TXN000532).",
+      "Transfer amounts were preserved across 2 hops with a maximum relative difference of 6.2%, consistent with near-identical layering.",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "1 of 2 transfers in the chain are high-risk and 0 are medium-risk (highest transaction score 80; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 56,200 KZT from ACC-100012 and forwarded 59,900 KZT (107% of the received amount) to ACC-100788 within 59 minutes (transaction TXN000526 -> TXN000532). Transfer amounts were preserved across 2 hops with a maximum relative difference of 6.2%, consistent with near-identical layering. Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 1 of 2 transfers in the chain are high-risk and 0 are medium-risk (highest transaction score 80; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-011",
+    "account_sequence": [
+      "ACC-100345",
+      "ACC-100266",
+      "ACC-100118",
+      "ACC-100109"
+    ],
+    "intermediary_accounts": [
+      "ACC-100266",
+      "ACC-100118"
+    ],
+    "transaction_ids": [
+      "TXN000362",
+      "TXN000364",
+      "TXN000365"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000362",
+        "sender_account": "ACC-100345",
+        "receiver_account": "ACC-100266",
+        "amount": 333800.0,
+        "timestamp": "2026-12-08 03:14:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 76,
+        "transaction_risk_level": "High",
+        "explanation": "Transfer amount (333,800 KZT) is approximately 17.8 times the sender's median outgoing amount (18,800 KZT; threshold 3.0x). Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 653,700 KZT (100% of this transfer) within 57 minutes (window 24h). Recipient ACC-100266 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000364",
+        "sender_account": "ACC-100266",
+        "receiver_account": "ACC-100118",
+        "amount": 653700.0,
+        "timestamp": "2026-12-08 04:10:41",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 65,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 1,037,700 KZT in recent inflows and this transfer (653,700 KZT) followed 37 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 607,100 KZT (93% of this transfer) within 22 minutes (window 24h). Near-identical amount layering: this transfer's amount (653,700 KZT) differs by only 7.1% from matched transfer TXN000365 (607,100 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100118 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 56.68,
+        "amount_ratio_vs_previous": 1.9584
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000365",
+        "sender_account": "ACC-100118",
+        "receiver_account": "ACC-100109",
+        "amount": 607100.0,
+        "timestamp": "2026-12-08 04:32:31",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 65,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 653,700 KZT in recent inflows and this transfer (607,100 KZT) followed 22 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (607,100 KZT) differs by only 7.1% from matched transfer TXN000364 (653,700 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100109 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 21.83,
+        "amount_ratio_vs_previous": 0.9287
+      }
+    ],
+    "start_time": "2026-12-08 03:14:00",
+    "end_time": "2026-12-08 04:32:31",
+    "duration_minutes": 78.52,
+    "initial_amount": 333800.0,
+    "final_amount": 607100.0,
+    "retention_ratio": 1.8188,
+    "max_transaction_risk": 76,
+    "avg_transaction_risk": 68.67,
+    "max_account_risk": 65,
+    "chain_risk_score": 69,
+    "max_relative_amount_difference": 0.4894,
+    "reasons": [
+      "Intermediary ACC-100266 received 333,800 KZT from ACC-100345 and forwarded 653,700 KZT (196% of the received amount) to ACC-100118 within 57 minutes (transaction TXN000362 -> TXN000364).",
+      "Intermediary ACC-100118 received 653,700 KZT from ACC-100266 and forwarded 607,100 KZT (93% of the received amount) to ACC-100109 within 22 minutes (transaction TXN000364 -> TXN000365).",
+      "Funds moved through 3 directed transfers from ACC-100345 to ACC-100109 within 79 minutes (initial 333,800 KZT, final 607,100 KZT).",
+      "Newly opened intermediary account(s) in the chain: ACC-100266 (26 days old), ACC-100118 (5 days old); account age is supporting context only.",
+      "1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 76; highest account score along the chain 65)."
+    ],
+    "explanation": "Intermediary ACC-100266 received 333,800 KZT from ACC-100345 and forwarded 653,700 KZT (196% of the received amount) to ACC-100118 within 57 minutes (transaction TXN000362 -> TXN000364). Intermediary ACC-100118 received 653,700 KZT from ACC-100266 and forwarded 607,100 KZT (93% of the received amount) to ACC-100109 within 22 minutes (transaction TXN000364 -> TXN000365). Funds moved through 3 directed transfers from ACC-100345 to ACC-100109 within 79 minutes (initial 333,800 KZT, final 607,100 KZT). Newly opened intermediary account(s) in the chain: ACC-100266 (26 days old), ACC-100118 (5 days old); account age is supporting context only. 1 of 3 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 76; highest account score along the chain 65)."
+  },
+  {
+    "chain_id": "CHAIN-012",
+    "account_sequence": [
+      "ACC-100880",
+      "ACC-100265",
+      "ACC-100467",
+      "ACC-100606",
+      "ACC-100684"
+    ],
+    "intermediary_accounts": [
+      "ACC-100265",
+      "ACC-100467",
+      "ACC-100606"
+    ],
+    "transaction_ids": [
+      "TXN000668",
+      "TXN000669",
+      "TXN000671",
+      "TXN000673"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000668",
+        "sender_account": "ACC-100880",
+        "receiver_account": "ACC-100265",
+        "amount": 760100.0,
+        "timestamp": "2026-12-14 04:19:47",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 67,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 722,400 KZT (95% of this transfer) within 30 minutes (window 24h). Near-identical amount layering: this transfer's amount (760,100 KZT) differs by only 5.0% from matched transfer TXN000669 (722,400 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100265 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000669",
+        "sender_account": "ACC-100265",
+        "receiver_account": "ACC-100467",
+        "amount": 722400.0,
+        "timestamp": "2026-12-14 04:49:33",
+        "channel": "web",
+        "city": "Atyrau",
+        "transaction_risk_score": 68,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 760,100 KZT in recent inflows and this transfer (722,400 KZT) followed 30 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 687,900 KZT (95% of this transfer) within 31 minutes (window 24h). Near-identical amount layering: this transfer's amount (722,400 KZT) differs by only 4.8% from matched transfer TXN000671 (687,900 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100467 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 29.77,
+        "amount_ratio_vs_previous": 0.9504
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000671",
+        "sender_account": "ACC-100467",
+        "receiver_account": "ACC-100606",
+        "amount": 687900.0,
+        "timestamp": "2026-12-14 05:20:51",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 67,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 722,400 KZT in recent inflows and this transfer (687,900 KZT) followed 31 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 650,600 KZT (95% of this transfer) within 20 minutes (window 24h). Near-identical amount layering: this transfer's amount (687,900 KZT) differs by only 5.4% from matched transfer TXN000673 (650,600 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100606 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 31.3,
+        "amount_ratio_vs_previous": 0.9522
+      },
+      {
+        "hop_number": 4,
+        "transaction_id": "TXN000673",
+        "sender_account": "ACC-100606",
+        "receiver_account": "ACC-100684",
+        "amount": 650600.0,
+        "timestamp": "2026-12-14 05:40:23",
+        "channel": "mobile",
+        "city": "Atyrau",
+        "transaction_risk_score": 67,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 687,900 KZT in recent inflows and this transfer (650,600 KZT) followed 20 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (650,600 KZT) differs by only 5.4% from matched transfer TXN000671 (687,900 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100684 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 19.53,
+        "amount_ratio_vs_previous": 0.9458
+      }
+    ],
+    "start_time": "2026-12-14 04:19:47",
+    "end_time": "2026-12-14 05:40:23",
+    "duration_minutes": 80.6,
+    "initial_amount": 760100.0,
+    "final_amount": 650600.0,
+    "retention_ratio": 0.8559,
+    "max_transaction_risk": 68,
+    "avg_transaction_risk": 67.25,
+    "max_account_risk": 68,
+    "chain_risk_score": 69,
+    "max_relative_amount_difference": 0.0542,
+    "reasons": [
+      "Intermediary ACC-100265 received 760,100 KZT from ACC-100880 and forwarded 722,400 KZT (95% of the received amount) to ACC-100467 within 30 minutes (transaction TXN000668 -> TXN000669).",
+      "Intermediary ACC-100467 received 722,400 KZT from ACC-100265 and forwarded 687,900 KZT (95% of the received amount) to ACC-100606 within 31 minutes (transaction TXN000669 -> TXN000671).",
+      "Transfer amounts were preserved across 4 hops with a maximum relative difference of 5.4%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100265 (27 days old), ACC-100467 (25 days old); account age is supporting context only.",
+      "0 of 4 transfers in the chain are high-risk and 4 are medium-risk (highest transaction score 68; highest account score along the chain 68)."
+    ],
+    "explanation": "Intermediary ACC-100265 received 760,100 KZT from ACC-100880 and forwarded 722,400 KZT (95% of the received amount) to ACC-100467 within 30 minutes (transaction TXN000668 -> TXN000669). Intermediary ACC-100467 received 722,400 KZT from ACC-100265 and forwarded 687,900 KZT (95% of the received amount) to ACC-100606 within 31 minutes (transaction TXN000669 -> TXN000671). Transfer amounts were preserved across 4 hops with a maximum relative difference of 5.4%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100265 (27 days old), ACC-100467 (25 days old); account age is supporting context only. 0 of 4 transfers in the chain are high-risk and 4 are medium-risk (highest transaction score 68; highest account score along the chain 68)."
+  },
+  {
+    "chain_id": "CHAIN-013",
+    "account_sequence": [
+      "ACC-100442",
+      "ACC-100662",
+      "ACC-100989",
+      "ACC-100995",
+      "ACC-100306"
+    ],
+    "intermediary_accounts": [
+      "ACC-100662",
+      "ACC-100989",
+      "ACC-100995"
+    ],
+    "transaction_ids": [
+      "TXN000508",
+      "TXN000509",
+      "TXN000510",
+      "TXN000511"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000508",
+        "sender_account": "ACC-100442",
+        "receiver_account": "ACC-100662",
+        "amount": 338400.0,
+        "timestamp": "2026-12-11 04:02:49",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 66,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 311,500 KZT (92% of this transfer) within 16 minutes (window 24h). Near-identical amount layering: this transfer's amount (338,400 KZT) differs by only 8.0% from matched transfer TXN000509 (311,500 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100662 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000509",
+        "sender_account": "ACC-100662",
+        "receiver_account": "ACC-100989",
+        "amount": 311500.0,
+        "timestamp": "2026-12-11 04:18:26",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 66,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 338,400 KZT in recent inflows and this transfer (311,500 KZT) followed 16 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 291,000 KZT (93% of this transfer) within 10 minutes (window 24h). Near-identical amount layering: this transfer's amount (311,500 KZT) differs by only 6.6% from matched transfer TXN000510 (291,000 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100989 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 15.62,
+        "amount_ratio_vs_previous": 0.9205
+      },
+      {
+        "hop_number": 3,
+        "transaction_id": "TXN000510",
+        "sender_account": "ACC-100989",
+        "receiver_account": "ACC-100995",
+        "amount": 291000.0,
+        "timestamp": "2026-12-11 04:27:58",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 66,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 311,500 KZT in recent inflows and this transfer (291,000 KZT) followed 10 minutes later (recent inflow coverage 100%; window 24h); possible rapid pass-through: the receiver forwarded 273,700 KZT (94% of this transfer) within 28 minutes (window 24h). Near-identical amount layering: this transfer's amount (291,000 KZT) differs by only 5.9% from matched transfer TXN000511 (273,700 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100995 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 9.53,
+        "amount_ratio_vs_previous": 0.9342
+      },
+      {
+        "hop_number": 4,
+        "transaction_id": "TXN000511",
+        "sender_account": "ACC-100995",
+        "receiver_account": "ACC-100306",
+        "amount": 273700.0,
+        "timestamp": "2026-12-11 04:56:16",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 66,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid forwarding after receipt: the sender received 291,000 KZT in recent inflows and this transfer (273,700 KZT) followed 28 minutes later (recent inflow coverage 100%; window 24h). Near-identical amount layering: this transfer's amount (273,700 KZT) differs by only 5.9% from matched transfer TXN000510 (291,000 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100306 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 28.3,
+        "amount_ratio_vs_previous": 0.9405
+      }
+    ],
+    "start_time": "2026-12-11 04:02:49",
+    "end_time": "2026-12-11 04:56:16",
+    "duration_minutes": 53.45,
+    "initial_amount": 338400.0,
+    "final_amount": 273700.0,
+    "retention_ratio": 0.8088,
+    "max_transaction_risk": 66,
+    "avg_transaction_risk": 66.0,
+    "max_account_risk": 70,
+    "chain_risk_score": 68,
+    "max_relative_amount_difference": 0.0795,
+    "reasons": [
+      "Intermediary ACC-100662 received 338,400 KZT from ACC-100442 and forwarded 311,500 KZT (92% of the received amount) to ACC-100989 within 16 minutes (transaction TXN000508 -> TXN000509).",
+      "Intermediary ACC-100989 received 311,500 KZT from ACC-100662 and forwarded 291,000 KZT (93% of the received amount) to ACC-100995 within 10 minutes (transaction TXN000509 -> TXN000510).",
+      "Transfer amounts were preserved across 4 hops with a maximum relative difference of 7.9%, consistent with near-identical layering.",
+      "Newly opened intermediary account(s) in the chain: ACC-100662 (14 days old), ACC-100989 (24 days old); account age is supporting context only.",
+      "0 of 4 transfers in the chain are high-risk and 4 are medium-risk (highest transaction score 66; highest account score along the chain 70)."
+    ],
+    "explanation": "Intermediary ACC-100662 received 338,400 KZT from ACC-100442 and forwarded 311,500 KZT (92% of the received amount) to ACC-100989 within 16 minutes (transaction TXN000508 -> TXN000509). Intermediary ACC-100989 received 311,500 KZT from ACC-100662 and forwarded 291,000 KZT (93% of the received amount) to ACC-100995 within 10 minutes (transaction TXN000509 -> TXN000510). Transfer amounts were preserved across 4 hops with a maximum relative difference of 7.9%, consistent with near-identical layering. Newly opened intermediary account(s) in the chain: ACC-100662 (14 days old), ACC-100989 (24 days old); account age is supporting context only. 0 of 4 transfers in the chain are high-risk and 4 are medium-risk (highest transaction score 66; highest account score along the chain 70)."
+  },
+  {
+    "chain_id": "CHAIN-014",
+    "account_sequence": [
+      "ACC-100460",
+      "ACC-100246",
+      "ACC-100587"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000859",
+      "TXN000865"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000859",
+        "sender_account": "ACC-100460",
+        "receiver_account": "ACC-100246",
+        "amount": 54300.0,
+        "timestamp": "2026-12-18 01:20:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 65,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 1.1 hours (window 24h). Near-identical amount layering: this transfer's amount (54,300 KZT) differs by only 9.2% from matched transfer TXN000865 (59,800 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000865",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100587",
+        "amount": 59800.0,
+        "timestamp": "2026-12-18 02:54:00",
+        "channel": "mobile",
+        "city": "Astana",
+        "transaction_risk_score": 44,
+        "transaction_risk_level": "Medium",
+        "explanation": "Near-identical amount layering: this transfer's amount (59,800 KZT) differs by only 9.2% from matched transfer TXN000859 (54,300 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100587 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Sender made 3 outgoing transfers totaling 187,700 KZT within a 60-minute window around this transaction (threshold: 3 transfers).",
+        "minutes_since_previous": 94.0,
+        "amount_ratio_vs_previous": 1.1013
+      }
+    ],
+    "start_time": "2026-12-18 01:20:00",
+    "end_time": "2026-12-18 02:54:00",
+    "duration_minutes": 94.0,
+    "initial_amount": 54300.0,
+    "final_amount": 59800.0,
+    "retention_ratio": 1.1013,
+    "max_transaction_risk": 65,
+    "avg_transaction_risk": 54.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 64,
+    "max_relative_amount_difference": 0.092,
+    "reasons": [
+      "Intermediary ACC-100246 received 54,300 KZT from ACC-100460 and forwarded 59,800 KZT (110% of the received amount) to ACC-100587 within 94 minutes (transaction TXN000859 -> TXN000865).",
+      "Transfer amounts were preserved across 2 hops with a maximum relative difference of 9.2%, consistent with near-identical layering.",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 65; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 54,300 KZT from ACC-100460 and forwarded 59,800 KZT (110% of the received amount) to ACC-100587 within 94 minutes (transaction TXN000859 -> TXN000865). Transfer amounts were preserved across 2 hops with a maximum relative difference of 9.2%, consistent with near-identical layering. Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 65; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-015",
+    "account_sequence": [
+      "ACC-100460",
+      "ACC-100246",
+      "ACC-100358"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000859",
+      "TXN000863"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000859",
+        "sender_account": "ACC-100460",
+        "receiver_account": "ACC-100246",
+        "amount": 54300.0,
+        "timestamp": "2026-12-18 01:20:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 65,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 1.1 hours (window 24h). Near-identical amount layering: this transfer's amount (54,300 KZT) differs by only 9.2% from matched transfer TXN000865 (59,800 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000863",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100358",
+        "amount": 62800.0,
+        "timestamp": "2026-12-18 02:27:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 27,
+        "transaction_risk_level": "Low",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 51,800 KZT (82% of this transfer) within 9.5 hours (window 24h). Recipient ACC-100358 is new to this sender; this is the sender's first observed outgoing transfer in the dataset. Transaction occurred at 02:27, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 67.0,
+        "amount_ratio_vs_previous": 1.1565
+      }
+    ],
+    "start_time": "2026-12-18 01:20:00",
+    "end_time": "2026-12-18 02:27:00",
+    "duration_minutes": 67.0,
+    "initial_amount": 54300.0,
+    "final_amount": 62800.0,
+    "retention_ratio": 1.1565,
+    "max_transaction_risk": 65,
+    "avg_transaction_risk": 46.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 62,
+    "max_relative_amount_difference": 0.1354,
+    "reasons": [
+      "Intermediary ACC-100246 received 54,300 KZT from ACC-100460 and forwarded 62,800 KZT (116% of the received amount) to ACC-100358 within 67 minutes (transaction TXN000859 -> TXN000863).",
+      "Funds moved through 2 directed transfers from ACC-100460 to ACC-100358 within 67 minutes (initial 54,300 KZT, final 62,800 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 65; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 54,300 KZT from ACC-100460 and forwarded 62,800 KZT (116% of the received amount) to ACC-100358 within 67 minutes (transaction TXN000859 -> TXN000863). Funds moved through 2 directed transfers from ACC-100460 to ACC-100358 within 67 minutes (initial 54,300 KZT, final 62,800 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 65; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-016",
+    "account_sequence": [
+      "ACC-100460",
+      "ACC-100246",
+      "ACC-100988"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000859",
+      "TXN000864"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000859",
+        "sender_account": "ACC-100460",
+        "receiver_account": "ACC-100246",
+        "amount": 54300.0,
+        "timestamp": "2026-12-18 01:20:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 65,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 1.1 hours (window 24h). Near-identical amount layering: this transfer's amount (54,300 KZT) differs by only 9.2% from matched transfer TXN000865 (59,800 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000864",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100988",
+        "amount": 65100.0,
+        "timestamp": "2026-12-18 02:46:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 15,
+        "transaction_risk_level": "Low",
+        "explanation": "Recipient ACC-100988 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s). Transaction occurred at 02:46, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 86.0,
+        "amount_ratio_vs_previous": 1.1989
+      }
+    ],
+    "start_time": "2026-12-18 01:20:00",
+    "end_time": "2026-12-18 02:46:00",
+    "duration_minutes": 86.0,
+    "initial_amount": 54300.0,
+    "final_amount": 65100.0,
+    "retention_ratio": 1.1989,
+    "max_transaction_risk": 65,
+    "avg_transaction_risk": 40.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 61,
+    "max_relative_amount_difference": 0.1659,
+    "reasons": [
+      "Intermediary ACC-100246 received 54,300 KZT from ACC-100460 and forwarded 65,100 KZT (120% of the received amount) to ACC-100988 within 86 minutes (transaction TXN000859 -> TXN000864).",
+      "Funds moved through 2 directed transfers from ACC-100460 to ACC-100988 within 86 minutes (initial 54,300 KZT, final 65,100 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 65; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 54,300 KZT from ACC-100460 and forwarded 65,100 KZT (120% of the received amount) to ACC-100988 within 86 minutes (transaction TXN000859 -> TXN000864). Funds moved through 2 directed transfers from ACC-100460 to ACC-100988 within 86 minutes (initial 54,300 KZT, final 65,100 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 65; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-017",
+    "account_sequence": [
+      "ACC-100644",
+      "ACC-100246",
+      "ACC-100587"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000862",
+      "TXN000865"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000862",
+        "sender_account": "ACC-100644",
+        "receiver_account": "ACC-100246",
+        "amount": 47800.0,
+        "timestamp": "2026-12-18 01:50:00",
+        "channel": "mobile",
+        "city": "Atyrau",
+        "transaction_risk_score": 57,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 37 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100246 received transfers from 4 distinct senders totaling 201,800 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000865",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100587",
+        "amount": 59800.0,
+        "timestamp": "2026-12-18 02:54:00",
+        "channel": "mobile",
+        "city": "Astana",
+        "transaction_risk_score": 44,
+        "transaction_risk_level": "Medium",
+        "explanation": "Near-identical amount layering: this transfer's amount (59,800 KZT) differs by only 9.2% from matched transfer TXN000859 (54,300 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100587 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Sender made 3 outgoing transfers totaling 187,700 KZT within a 60-minute window around this transaction (threshold: 3 transfers).",
+        "minutes_since_previous": 64.0,
+        "amount_ratio_vs_previous": 1.251
+      }
+    ],
+    "start_time": "2026-12-18 01:50:00",
+    "end_time": "2026-12-18 02:54:00",
+    "duration_minutes": 64.0,
+    "initial_amount": 47800.0,
+    "final_amount": 59800.0,
+    "retention_ratio": 1.251,
+    "max_transaction_risk": 57,
+    "avg_transaction_risk": 50.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 60,
+    "max_relative_amount_difference": 0.2007,
+    "reasons": [
+      "Intermediary ACC-100246 received 47,800 KZT from ACC-100644 and forwarded 59,800 KZT (125% of the received amount) to ACC-100587 within 64 minutes (transaction TXN000862 -> TXN000865).",
+      "Funds moved through 2 directed transfers from ACC-100644 to ACC-100587 within 64 minutes (initial 47,800 KZT, final 59,800 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 57; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 47,800 KZT from ACC-100644 and forwarded 59,800 KZT (125% of the received amount) to ACC-100587 within 64 minutes (transaction TXN000862 -> TXN000865). Funds moved through 2 directed transfers from ACC-100644 to ACC-100587 within 64 minutes (initial 47,800 KZT, final 59,800 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 57; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-018",
+    "account_sequence": [
+      "ACC-100551",
+      "ACC-100246",
+      "ACC-100587"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000861",
+      "TXN000865"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000861",
+        "sender_account": "ACC-100551",
+        "receiver_account": "ACC-100246",
+        "amount": 51200.0,
+        "timestamp": "2026-12-18 01:44:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 53,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 43 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100246 received transfers from 3 distinct senders totaling 154,000 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000865",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100587",
+        "amount": 59800.0,
+        "timestamp": "2026-12-18 02:54:00",
+        "channel": "mobile",
+        "city": "Astana",
+        "transaction_risk_score": 44,
+        "transaction_risk_level": "Medium",
+        "explanation": "Near-identical amount layering: this transfer's amount (59,800 KZT) differs by only 9.2% from matched transfer TXN000859 (54,300 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100587 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Sender made 3 outgoing transfers totaling 187,700 KZT within a 60-minute window around this transaction (threshold: 3 transfers).",
+        "minutes_since_previous": 70.0,
+        "amount_ratio_vs_previous": 1.168
+      }
+    ],
+    "start_time": "2026-12-18 01:44:00",
+    "end_time": "2026-12-18 02:54:00",
+    "duration_minutes": 70.0,
+    "initial_amount": 51200.0,
+    "final_amount": 59800.0,
+    "retention_ratio": 1.168,
+    "max_transaction_risk": 53,
+    "avg_transaction_risk": 48.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 58,
+    "max_relative_amount_difference": 0.1438,
+    "reasons": [
+      "Intermediary ACC-100246 received 51,200 KZT from ACC-100551 and forwarded 59,800 KZT (117% of the received amount) to ACC-100587 within 70 minutes (transaction TXN000861 -> TXN000865).",
+      "Funds moved through 2 directed transfers from ACC-100551 to ACC-100587 within 70 minutes (initial 51,200 KZT, final 59,800 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 53; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 51,200 KZT from ACC-100551 and forwarded 59,800 KZT (117% of the received amount) to ACC-100587 within 70 minutes (transaction TXN000861 -> TXN000865). Funds moved through 2 directed transfers from ACC-100551 to ACC-100587 within 70 minutes (initial 51,200 KZT, final 59,800 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 53; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-019",
+    "account_sequence": [
+      "ACC-100644",
+      "ACC-100246",
+      "ACC-100358"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000862",
+      "TXN000863"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000862",
+        "sender_account": "ACC-100644",
+        "receiver_account": "ACC-100246",
+        "amount": 47800.0,
+        "timestamp": "2026-12-18 01:50:00",
+        "channel": "mobile",
+        "city": "Atyrau",
+        "transaction_risk_score": 57,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 37 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100246 received transfers from 4 distinct senders totaling 201,800 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000863",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100358",
+        "amount": 62800.0,
+        "timestamp": "2026-12-18 02:27:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 27,
+        "transaction_risk_level": "Low",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 51,800 KZT (82% of this transfer) within 9.5 hours (window 24h). Recipient ACC-100358 is new to this sender; this is the sender's first observed outgoing transfer in the dataset. Transaction occurred at 02:27, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 37.0,
+        "amount_ratio_vs_previous": 1.3138
+      }
+    ],
+    "start_time": "2026-12-18 01:50:00",
+    "end_time": "2026-12-18 02:27:00",
+    "duration_minutes": 37.0,
+    "initial_amount": 47800.0,
+    "final_amount": 62800.0,
+    "retention_ratio": 1.3138,
+    "max_transaction_risk": 57,
+    "avg_transaction_risk": 42.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 58,
+    "max_relative_amount_difference": 0.2389,
+    "reasons": [
+      "Intermediary ACC-100246 received 47,800 KZT from ACC-100644 and forwarded 62,800 KZT (131% of the received amount) to ACC-100358 within 37 minutes (transaction TXN000862 -> TXN000863).",
+      "Funds moved through 2 directed transfers from ACC-100644 to ACC-100358 within 37 minutes (initial 47,800 KZT, final 62,800 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 57; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 47,800 KZT from ACC-100644 and forwarded 62,800 KZT (131% of the received amount) to ACC-100358 within 37 minutes (transaction TXN000862 -> TXN000863). Funds moved through 2 directed transfers from ACC-100644 to ACC-100358 within 37 minutes (initial 47,800 KZT, final 62,800 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 57; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-020",
+    "account_sequence": [
+      "ACC-100644",
+      "ACC-100246",
+      "ACC-100988"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000862",
+      "TXN000864"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000862",
+        "sender_account": "ACC-100644",
+        "receiver_account": "ACC-100246",
+        "amount": 47800.0,
+        "timestamp": "2026-12-18 01:50:00",
+        "channel": "mobile",
+        "city": "Atyrau",
+        "transaction_risk_score": 57,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 37 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100246 received transfers from 4 distinct senders totaling 201,800 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000864",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100988",
+        "amount": 65100.0,
+        "timestamp": "2026-12-18 02:46:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 15,
+        "transaction_risk_level": "Low",
+        "explanation": "Recipient ACC-100988 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s). Transaction occurred at 02:46, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 56.0,
+        "amount_ratio_vs_previous": 1.3619
+      }
+    ],
+    "start_time": "2026-12-18 01:50:00",
+    "end_time": "2026-12-18 02:46:00",
+    "duration_minutes": 56.0,
+    "initial_amount": 47800.0,
+    "final_amount": 65100.0,
+    "retention_ratio": 1.3619,
+    "max_transaction_risk": 57,
+    "avg_transaction_risk": 36.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 57,
+    "max_relative_amount_difference": 0.2657,
+    "reasons": [
+      "Intermediary ACC-100246 received 47,800 KZT from ACC-100644 and forwarded 65,100 KZT (136% of the received amount) to ACC-100988 within 56 minutes (transaction TXN000862 -> TXN000864).",
+      "Funds moved through 2 directed transfers from ACC-100644 to ACC-100988 within 56 minutes (initial 47,800 KZT, final 65,100 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 57; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 47,800 KZT from ACC-100644 and forwarded 65,100 KZT (136% of the received amount) to ACC-100988 within 56 minutes (transaction TXN000862 -> TXN000864). Funds moved through 2 directed transfers from ACC-100644 to ACC-100988 within 56 minutes (initial 47,800 KZT, final 65,100 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 57; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-021",
+    "account_sequence": [
+      "ACC-100544",
+      "ACC-100668",
+      "ACC-100729"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000527",
+      "TXN000535"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000527",
+        "sender_account": "ACC-100544",
+        "receiver_account": "ACC-100668",
+        "amount": 46200.0,
+        "timestamp": "2026-12-11 11:32:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 50,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 52 minutes (window 24h). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 5 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100668 received transfers from 3 distinct senders totaling 151,600 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000535",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100729",
+        "amount": 56900.0,
+        "timestamp": "2026-12-11 12:38:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 34,
+        "transaction_risk_level": "Low",
+        "explanation": "Near-identical amount layering: this transfer's amount (56,900 KZT) differs by only 1.2% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100729 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s).",
+        "minutes_since_previous": 66.0,
+        "amount_ratio_vs_previous": 1.2316
+      }
+    ],
+    "start_time": "2026-12-11 11:32:00",
+    "end_time": "2026-12-11 12:38:00",
+    "duration_minutes": 66.0,
+    "initial_amount": 46200.0,
+    "final_amount": 56900.0,
+    "retention_ratio": 1.2316,
+    "max_transaction_risk": 50,
+    "avg_transaction_risk": 42.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 56,
+    "max_relative_amount_difference": 0.188,
+    "reasons": [
+      "Intermediary ACC-100668 received 46,200 KZT from ACC-100544 and forwarded 56,900 KZT (123% of the received amount) to ACC-100729 within 66 minutes (transaction TXN000527 -> TXN000535).",
+      "Funds moved through 2 directed transfers from ACC-100544 to ACC-100729 within 66 minutes (initial 46,200 KZT, final 56,900 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 50; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 46,200 KZT from ACC-100544 and forwarded 56,900 KZT (123% of the received amount) to ACC-100729 within 66 minutes (transaction TXN000527 -> TXN000535). Funds moved through 2 directed transfers from ACC-100544 to ACC-100729 within 66 minutes (initial 46,200 KZT, final 56,900 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 50; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-022",
+    "account_sequence": [
+      "ACC-100544",
+      "ACC-100668",
+      "ACC-100977"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000527",
+      "TXN000536"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000527",
+        "sender_account": "ACC-100544",
+        "receiver_account": "ACC-100668",
+        "amount": 46200.0,
+        "timestamp": "2026-12-11 11:32:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 50,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 52 minutes (window 24h). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 5 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100668 received transfers from 3 distinct senders totaling 151,600 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000536",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100977",
+        "amount": 57800.0,
+        "timestamp": "2026-12-11 12:54:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 43,
+        "transaction_risk_level": "Medium",
+        "explanation": "Near-identical amount layering: this transfer's amount (57,800 KZT) differs by only 2.8% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100977 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Sender made 3 outgoing transfers totaling 174,600 KZT within a 60-minute window around this transaction (threshold: 3 transfers).",
+        "minutes_since_previous": 82.0,
+        "amount_ratio_vs_previous": 1.2511
+      }
+    ],
+    "start_time": "2026-12-11 11:32:00",
+    "end_time": "2026-12-11 12:54:00",
+    "duration_minutes": 82.0,
+    "initial_amount": 46200.0,
+    "final_amount": 57800.0,
+    "retention_ratio": 1.2511,
+    "max_transaction_risk": 50,
+    "avg_transaction_risk": 46.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 56,
+    "max_relative_amount_difference": 0.2007,
+    "reasons": [
+      "Intermediary ACC-100668 received 46,200 KZT from ACC-100544 and forwarded 57,800 KZT (125% of the received amount) to ACC-100977 within 82 minutes (transaction TXN000527 -> TXN000536).",
+      "Funds moved through 2 directed transfers from ACC-100544 to ACC-100977 within 82 minutes (initial 46,200 KZT, final 57,800 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 50; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 46,200 KZT from ACC-100544 and forwarded 57,800 KZT (125% of the received amount) to ACC-100977 within 82 minutes (transaction TXN000527 -> TXN000536). Funds moved through 2 directed transfers from ACC-100544 to ACC-100977 within 82 minutes (initial 46,200 KZT, final 57,800 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 50; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-023",
+    "account_sequence": [
+      "ACC-100407",
+      "ACC-100246",
+      "ACC-100587"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000860",
+      "TXN000865"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000860",
+        "sender_account": "ACC-100407",
+        "receiver_account": "ACC-100246",
+        "amount": 48500.0,
+        "timestamp": "2026-12-18 01:29:00",
+        "channel": "web",
+        "city": "Almaty",
+        "transaction_risk_score": 48,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 58 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 3 earlier outgoing transaction(s). Transaction occurred at 01:29, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000865",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100587",
+        "amount": 59800.0,
+        "timestamp": "2026-12-18 02:54:00",
+        "channel": "mobile",
+        "city": "Astana",
+        "transaction_risk_score": 44,
+        "transaction_risk_level": "Medium",
+        "explanation": "Near-identical amount layering: this transfer's amount (59,800 KZT) differs by only 9.2% from matched transfer TXN000859 (54,300 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100587 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Sender made 3 outgoing transfers totaling 187,700 KZT within a 60-minute window around this transaction (threshold: 3 transfers).",
+        "minutes_since_previous": 85.0,
+        "amount_ratio_vs_previous": 1.233
+      }
+    ],
+    "start_time": "2026-12-18 01:29:00",
+    "end_time": "2026-12-18 02:54:00",
+    "duration_minutes": 85.0,
+    "initial_amount": 48500.0,
+    "final_amount": 59800.0,
+    "retention_ratio": 1.233,
+    "max_transaction_risk": 48,
+    "avg_transaction_risk": 46.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 56,
+    "max_relative_amount_difference": 0.189,
+    "reasons": [
+      "Intermediary ACC-100246 received 48,500 KZT from ACC-100407 and forwarded 59,800 KZT (123% of the received amount) to ACC-100587 within 85 minutes (transaction TXN000860 -> TXN000865).",
+      "Funds moved through 2 directed transfers from ACC-100407 to ACC-100587 within 85 minutes (initial 48,500 KZT, final 59,800 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 48; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 48,500 KZT from ACC-100407 and forwarded 59,800 KZT (123% of the received amount) to ACC-100587 within 85 minutes (transaction TXN000860 -> TXN000865). Funds moved through 2 directed transfers from ACC-100407 to ACC-100587 within 85 minutes (initial 48,500 KZT, final 59,800 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 48; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-024",
+    "account_sequence": [
+      "ACC-100551",
+      "ACC-100246",
+      "ACC-100358"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000861",
+      "TXN000863"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000861",
+        "sender_account": "ACC-100551",
+        "receiver_account": "ACC-100246",
+        "amount": 51200.0,
+        "timestamp": "2026-12-18 01:44:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 53,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 43 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100246 received transfers from 3 distinct senders totaling 154,000 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000863",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100358",
+        "amount": 62800.0,
+        "timestamp": "2026-12-18 02:27:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 27,
+        "transaction_risk_level": "Low",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 51,800 KZT (82% of this transfer) within 9.5 hours (window 24h). Recipient ACC-100358 is new to this sender; this is the sender's first observed outgoing transfer in the dataset. Transaction occurred at 02:27, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 43.0,
+        "amount_ratio_vs_previous": 1.2266
+      }
+    ],
+    "start_time": "2026-12-18 01:44:00",
+    "end_time": "2026-12-18 02:27:00",
+    "duration_minutes": 43.0,
+    "initial_amount": 51200.0,
+    "final_amount": 62800.0,
+    "retention_ratio": 1.2266,
+    "max_transaction_risk": 53,
+    "avg_transaction_risk": 40.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 56,
+    "max_relative_amount_difference": 0.1847,
+    "reasons": [
+      "Intermediary ACC-100246 received 51,200 KZT from ACC-100551 and forwarded 62,800 KZT (123% of the received amount) to ACC-100358 within 43 minutes (transaction TXN000861 -> TXN000863).",
+      "Funds moved through 2 directed transfers from ACC-100551 to ACC-100358 within 43 minutes (initial 51,200 KZT, final 62,800 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 53; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 51,200 KZT from ACC-100551 and forwarded 62,800 KZT (123% of the received amount) to ACC-100358 within 43 minutes (transaction TXN000861 -> TXN000863). Funds moved through 2 directed transfers from ACC-100551 to ACC-100358 within 43 minutes (initial 51,200 KZT, final 62,800 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 53; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-025",
+    "account_sequence": [
+      "ACC-100544",
+      "ACC-100668",
+      "ACC-100788"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000527",
+      "TXN000532"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000527",
+        "sender_account": "ACC-100544",
+        "receiver_account": "ACC-100668",
+        "amount": 46200.0,
+        "timestamp": "2026-12-11 11:32:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 50,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 52 minutes (window 24h). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 5 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100668 received transfers from 3 distinct senders totaling 151,600 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000532",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100788",
+        "amount": 59900.0,
+        "timestamp": "2026-12-11 12:24:00",
+        "channel": "mobile",
+        "city": "Almaty",
+        "transaction_risk_score": 28,
+        "transaction_risk_level": "Low",
+        "explanation": "Near-identical amount layering: this transfer's amount (59,900 KZT) differs by only 6.2% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100788 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 52.0,
+        "amount_ratio_vs_previous": 1.2965
+      }
+    ],
+    "start_time": "2026-12-11 11:32:00",
+    "end_time": "2026-12-11 12:24:00",
+    "duration_minutes": 52.0,
+    "initial_amount": 46200.0,
+    "final_amount": 59900.0,
+    "retention_ratio": 1.2965,
+    "max_transaction_risk": 50,
+    "avg_transaction_risk": 39.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 55,
+    "max_relative_amount_difference": 0.2287,
+    "reasons": [
+      "Intermediary ACC-100668 received 46,200 KZT from ACC-100544 and forwarded 59,900 KZT (130% of the received amount) to ACC-100788 within 52 minutes (transaction TXN000527 -> TXN000532).",
+      "Funds moved through 2 directed transfers from ACC-100544 to ACC-100788 within 52 minutes (initial 46,200 KZT, final 59,900 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 50; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 46,200 KZT from ACC-100544 and forwarded 59,900 KZT (130% of the received amount) to ACC-100788 within 52 minutes (transaction TXN000527 -> TXN000532). Funds moved through 2 directed transfers from ACC-100544 to ACC-100788 within 52 minutes (initial 46,200 KZT, final 59,900 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 50; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-026",
+    "account_sequence": [
+      "ACC-100551",
+      "ACC-100246",
+      "ACC-100988"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000861",
+      "TXN000864"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000861",
+        "sender_account": "ACC-100551",
+        "receiver_account": "ACC-100246",
+        "amount": 51200.0,
+        "timestamp": "2026-12-18 01:44:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 53,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 43 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Coordinated fan-in: receiver ACC-100246 received transfers from 3 distinct senders totaling 154,000 KZT within 24 hours up to this transaction (threshold: 3 senders).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000864",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100988",
+        "amount": 65100.0,
+        "timestamp": "2026-12-18 02:46:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 15,
+        "transaction_risk_level": "Low",
+        "explanation": "Recipient ACC-100988 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s). Transaction occurred at 02:46, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 62.0,
+        "amount_ratio_vs_previous": 1.2715
+      }
+    ],
+    "start_time": "2026-12-18 01:44:00",
+    "end_time": "2026-12-18 02:46:00",
+    "duration_minutes": 62.0,
+    "initial_amount": 51200.0,
+    "final_amount": 65100.0,
+    "retention_ratio": 1.2715,
+    "max_transaction_risk": 53,
+    "avg_transaction_risk": 34.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 55,
+    "max_relative_amount_difference": 0.2135,
+    "reasons": [
+      "Intermediary ACC-100246 received 51,200 KZT from ACC-100551 and forwarded 65,100 KZT (127% of the received amount) to ACC-100988 within 62 minutes (transaction TXN000861 -> TXN000864).",
+      "Funds moved through 2 directed transfers from ACC-100551 to ACC-100988 within 62 minutes (initial 51,200 KZT, final 65,100 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 53; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 51,200 KZT from ACC-100551 and forwarded 65,100 KZT (127% of the received amount) to ACC-100988 within 62 minutes (transaction TXN000861 -> TXN000864). Funds moved through 2 directed transfers from ACC-100551 to ACC-100988 within 62 minutes (initial 51,200 KZT, final 65,100 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 53; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-027",
+    "account_sequence": [
+      "ACC-100267",
+      "ACC-100668",
+      "ACC-100729"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000528",
+      "TXN000535"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000528",
+        "sender_account": "ACC-100267",
+        "receiver_account": "ACC-100668",
+        "amount": 49000.0,
+        "timestamp": "2026-12-11 11:38:00",
+        "channel": "mobile",
+        "city": "Astana",
+        "transaction_risk_score": 46,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 46 minutes (window 24h). Coordinated fan-in: receiver ACC-100668 received transfers from 4 distinct senders totaling 200,600 KZT within 24 hours up to this transaction (threshold: 3 senders). Recipient ACC-100668 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000535",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100729",
+        "amount": 56900.0,
+        "timestamp": "2026-12-11 12:38:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 34,
+        "transaction_risk_level": "Low",
+        "explanation": "Near-identical amount layering: this transfer's amount (56,900 KZT) differs by only 1.2% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100729 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s).",
+        "minutes_since_previous": 60.0,
+        "amount_ratio_vs_previous": 1.1612
+      }
+    ],
+    "start_time": "2026-12-11 11:38:00",
+    "end_time": "2026-12-11 12:38:00",
+    "duration_minutes": 60.0,
+    "initial_amount": 49000.0,
+    "final_amount": 56900.0,
+    "retention_ratio": 1.1612,
+    "max_transaction_risk": 46,
+    "avg_transaction_risk": 40.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 54,
+    "max_relative_amount_difference": 0.1388,
+    "reasons": [
+      "Intermediary ACC-100668 received 49,000 KZT from ACC-100267 and forwarded 56,900 KZT (116% of the received amount) to ACC-100729 within 60 minutes (transaction TXN000528 -> TXN000535).",
+      "Funds moved through 2 directed transfers from ACC-100267 to ACC-100729 within 60 minutes (initial 49,000 KZT, final 56,900 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 46; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 49,000 KZT from ACC-100267 and forwarded 56,900 KZT (116% of the received amount) to ACC-100729 within 60 minutes (transaction TXN000528 -> TXN000535). Funds moved through 2 directed transfers from ACC-100267 to ACC-100729 within 60 minutes (initial 49,000 KZT, final 56,900 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 46; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-028",
+    "account_sequence": [
+      "ACC-100267",
+      "ACC-100668",
+      "ACC-100977"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000528",
+      "TXN000536"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000528",
+        "sender_account": "ACC-100267",
+        "receiver_account": "ACC-100668",
+        "amount": 49000.0,
+        "timestamp": "2026-12-11 11:38:00",
+        "channel": "mobile",
+        "city": "Astana",
+        "transaction_risk_score": 46,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 46 minutes (window 24h). Coordinated fan-in: receiver ACC-100668 received transfers from 4 distinct senders totaling 200,600 KZT within 24 hours up to this transaction (threshold: 3 senders). Recipient ACC-100668 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000536",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100977",
+        "amount": 57800.0,
+        "timestamp": "2026-12-11 12:54:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 43,
+        "transaction_risk_level": "Medium",
+        "explanation": "Near-identical amount layering: this transfer's amount (57,800 KZT) differs by only 2.8% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100977 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Sender made 3 outgoing transfers totaling 174,600 KZT within a 60-minute window around this transaction (threshold: 3 transfers).",
+        "minutes_since_previous": 76.0,
+        "amount_ratio_vs_previous": 1.1796
+      }
+    ],
+    "start_time": "2026-12-11 11:38:00",
+    "end_time": "2026-12-11 12:54:00",
+    "duration_minutes": 76.0,
+    "initial_amount": 49000.0,
+    "final_amount": 57800.0,
+    "retention_ratio": 1.1796,
+    "max_transaction_risk": 46,
+    "avg_transaction_risk": 44.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 54,
+    "max_relative_amount_difference": 0.1522,
+    "reasons": [
+      "Intermediary ACC-100668 received 49,000 KZT from ACC-100267 and forwarded 57,800 KZT (118% of the received amount) to ACC-100977 within 76 minutes (transaction TXN000528 -> TXN000536).",
+      "Funds moved through 2 directed transfers from ACC-100267 to ACC-100977 within 76 minutes (initial 49,000 KZT, final 57,800 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 46; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 49,000 KZT from ACC-100267 and forwarded 57,800 KZT (118% of the received amount) to ACC-100977 within 76 minutes (transaction TXN000528 -> TXN000536). Funds moved through 2 directed transfers from ACC-100267 to ACC-100977 within 76 minutes (initial 49,000 KZT, final 57,800 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 2 are medium-risk (highest transaction score 46; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-029",
+    "account_sequence": [
+      "ACC-100407",
+      "ACC-100246",
+      "ACC-100358"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000860",
+      "TXN000863"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000860",
+        "sender_account": "ACC-100407",
+        "receiver_account": "ACC-100246",
+        "amount": 48500.0,
+        "timestamp": "2026-12-18 01:29:00",
+        "channel": "web",
+        "city": "Almaty",
+        "transaction_risk_score": 48,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 58 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 3 earlier outgoing transaction(s). Transaction occurred at 01:29, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000863",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100358",
+        "amount": 62800.0,
+        "timestamp": "2026-12-18 02:27:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 27,
+        "transaction_risk_level": "Low",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 51,800 KZT (82% of this transfer) within 9.5 hours (window 24h). Recipient ACC-100358 is new to this sender; this is the sender's first observed outgoing transfer in the dataset. Transaction occurred at 02:27, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 58.0,
+        "amount_ratio_vs_previous": 1.2948
+      }
+    ],
+    "start_time": "2026-12-18 01:29:00",
+    "end_time": "2026-12-18 02:27:00",
+    "duration_minutes": 58.0,
+    "initial_amount": 48500.0,
+    "final_amount": 62800.0,
+    "retention_ratio": 1.2948,
+    "max_transaction_risk": 48,
+    "avg_transaction_risk": 37.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 54,
+    "max_relative_amount_difference": 0.2277,
+    "reasons": [
+      "Intermediary ACC-100246 received 48,500 KZT from ACC-100407 and forwarded 62,800 KZT (129% of the received amount) to ACC-100358 within 58 minutes (transaction TXN000860 -> TXN000863).",
+      "Funds moved through 2 directed transfers from ACC-100407 to ACC-100358 within 58 minutes (initial 48,500 KZT, final 62,800 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 48; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 48,500 KZT from ACC-100407 and forwarded 62,800 KZT (129% of the received amount) to ACC-100358 within 58 minutes (transaction TXN000860 -> TXN000863). Funds moved through 2 directed transfers from ACC-100407 to ACC-100358 within 58 minutes (initial 48,500 KZT, final 62,800 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 48; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-030",
+    "account_sequence": [
+      "ACC-100267",
+      "ACC-100668",
+      "ACC-100788"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000528",
+      "TXN000532"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000528",
+        "sender_account": "ACC-100267",
+        "receiver_account": "ACC-100668",
+        "amount": 49000.0,
+        "timestamp": "2026-12-11 11:38:00",
+        "channel": "mobile",
+        "city": "Astana",
+        "transaction_risk_score": 46,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 46 minutes (window 24h). Coordinated fan-in: receiver ACC-100668 received transfers from 4 distinct senders totaling 200,600 KZT within 24 hours up to this transaction (threshold: 3 senders). Recipient ACC-100668 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000532",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100788",
+        "amount": 59900.0,
+        "timestamp": "2026-12-11 12:24:00",
+        "channel": "mobile",
+        "city": "Almaty",
+        "transaction_risk_score": 28,
+        "transaction_risk_level": "Low",
+        "explanation": "Near-identical amount layering: this transfer's amount (59,900 KZT) differs by only 6.2% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100788 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 46.0,
+        "amount_ratio_vs_previous": 1.2224
+      }
+    ],
+    "start_time": "2026-12-11 11:38:00",
+    "end_time": "2026-12-11 12:24:00",
+    "duration_minutes": 46.0,
+    "initial_amount": 49000.0,
+    "final_amount": 59900.0,
+    "retention_ratio": 1.2224,
+    "max_transaction_risk": 46,
+    "avg_transaction_risk": 37.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 53,
+    "max_relative_amount_difference": 0.182,
+    "reasons": [
+      "Intermediary ACC-100668 received 49,000 KZT from ACC-100267 and forwarded 59,900 KZT (122% of the received amount) to ACC-100788 within 46 minutes (transaction TXN000528 -> TXN000532).",
+      "Funds moved through 2 directed transfers from ACC-100267 to ACC-100788 within 46 minutes (initial 49,000 KZT, final 59,900 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 46; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 49,000 KZT from ACC-100267 and forwarded 59,900 KZT (122% of the received amount) to ACC-100788 within 46 minutes (transaction TXN000528 -> TXN000532). Funds moved through 2 directed transfers from ACC-100267 to ACC-100788 within 46 minutes (initial 49,000 KZT, final 59,900 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 46; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-031",
+    "account_sequence": [
+      "ACC-100407",
+      "ACC-100246",
+      "ACC-100988"
+    ],
+    "intermediary_accounts": [
+      "ACC-100246"
+    ],
+    "transaction_ids": [
+      "TXN000860",
+      "TXN000864"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000860",
+        "sender_account": "ACC-100407",
+        "receiver_account": "ACC-100246",
+        "amount": 48500.0,
+        "timestamp": "2026-12-18 01:29:00",
+        "channel": "web",
+        "city": "Almaty",
+        "transaction_risk_score": 48,
+        "transaction_risk_level": "Medium",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 187,700 KZT (100% of this transfer) within 58 minutes (window 24h). Recipient ACC-100246 is new to this sender: no prior outgoing transfer to this account among the sender's 3 earlier outgoing transaction(s). Transaction occurred at 01:29, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000864",
+        "sender_account": "ACC-100246",
+        "receiver_account": "ACC-100988",
+        "amount": 65100.0,
+        "timestamp": "2026-12-18 02:46:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 15,
+        "transaction_risk_level": "Low",
+        "explanation": "Recipient ACC-100988 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s). Transaction occurred at 02:46, inside the configured nighttime window (00:00-06:00); this is a supporting indicator only and requires review alongside other evidence.",
+        "minutes_since_previous": 77.0,
+        "amount_ratio_vs_previous": 1.3423
+      }
+    ],
+    "start_time": "2026-12-18 01:29:00",
+    "end_time": "2026-12-18 02:46:00",
+    "duration_minutes": 77.0,
+    "initial_amount": 48500.0,
+    "final_amount": 65100.0,
+    "retention_ratio": 1.3423,
+    "max_transaction_risk": 48,
+    "avg_transaction_risk": 31.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 53,
+    "max_relative_amount_difference": 0.255,
+    "reasons": [
+      "Intermediary ACC-100246 received 48,500 KZT from ACC-100407 and forwarded 65,100 KZT (134% of the received amount) to ACC-100988 within 77 minutes (transaction TXN000860 -> TXN000864).",
+      "Funds moved through 2 directed transfers from ACC-100407 to ACC-100988 within 77 minutes (initial 48,500 KZT, final 65,100 KZT).",
+      "Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 48; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100246 received 48,500 KZT from ACC-100407 and forwarded 65,100 KZT (134% of the received amount) to ACC-100988 within 77 minutes (transaction TXN000860 -> TXN000864). Funds moved through 2 directed transfers from ACC-100407 to ACC-100988 within 77 minutes (initial 48,500 KZT, final 65,100 KZT). Intermediary ACC-100246 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100246 (10 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 48; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-032",
+    "account_sequence": [
+      "ACC-100722",
+      "ACC-100668",
+      "ACC-100977"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000525",
+      "TXN000536"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000525",
+        "sender_account": "ACC-100722",
+        "receiver_account": "ACC-100668",
+        "amount": 49200.0,
+        "timestamp": "2026-12-11 11:14:00",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 38,
+        "transaction_risk_level": "Low",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 1.2 hours (window 24h). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000536",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100977",
+        "amount": 57800.0,
+        "timestamp": "2026-12-11 12:54:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 43,
+        "transaction_risk_level": "Medium",
+        "explanation": "Near-identical amount layering: this transfer's amount (57,800 KZT) differs by only 2.8% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100977 is new to this sender: no prior outgoing transfer to this account among the sender's 2 earlier outgoing transaction(s). Sender made 3 outgoing transfers totaling 174,600 KZT within a 60-minute window around this transaction (threshold: 3 transfers).",
+        "minutes_since_previous": 100.0,
+        "amount_ratio_vs_previous": 1.1748
+      }
+    ],
+    "start_time": "2026-12-11 11:14:00",
+    "end_time": "2026-12-11 12:54:00",
+    "duration_minutes": 100.0,
+    "initial_amount": 49200.0,
+    "final_amount": 57800.0,
+    "retention_ratio": 1.1748,
+    "max_transaction_risk": 43,
+    "avg_transaction_risk": 40.5,
+    "max_account_risk": 82,
+    "chain_risk_score": 52,
+    "max_relative_amount_difference": 0.1488,
+    "reasons": [
+      "Intermediary ACC-100668 received 49,200 KZT from ACC-100722 and forwarded 57,800 KZT (117% of the received amount) to ACC-100977 within 100 minutes (transaction TXN000525 -> TXN000536).",
+      "Funds moved through 2 directed transfers from ACC-100722 to ACC-100977 within 100 minutes (initial 49,200 KZT, final 57,800 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 43; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 49,200 KZT from ACC-100722 and forwarded 57,800 KZT (117% of the received amount) to ACC-100977 within 100 minutes (transaction TXN000525 -> TXN000536). Funds moved through 2 directed transfers from ACC-100722 to ACC-100977 within 100 minutes (initial 49,200 KZT, final 57,800 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 1 are medium-risk (highest transaction score 43; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-033",
+    "account_sequence": [
+      "ACC-100722",
+      "ACC-100668",
+      "ACC-100729"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000525",
+      "TXN000535"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000525",
+        "sender_account": "ACC-100722",
+        "receiver_account": "ACC-100668",
+        "amount": 49200.0,
+        "timestamp": "2026-12-11 11:14:00",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 38,
+        "transaction_risk_level": "Low",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 1.2 hours (window 24h). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000535",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100729",
+        "amount": 56900.0,
+        "timestamp": "2026-12-11 12:38:00",
+        "channel": "mobile",
+        "city": "Aktobe",
+        "transaction_risk_score": 34,
+        "transaction_risk_level": "Low",
+        "explanation": "Near-identical amount layering: this transfer's amount (56,900 KZT) differs by only 1.2% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100729 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s).",
+        "minutes_since_previous": 84.0,
+        "amount_ratio_vs_previous": 1.1565
+      }
+    ],
+    "start_time": "2026-12-11 11:14:00",
+    "end_time": "2026-12-11 12:38:00",
+    "duration_minutes": 84.0,
+    "initial_amount": 49200.0,
+    "final_amount": 56900.0,
+    "retention_ratio": 1.1565,
+    "max_transaction_risk": 38,
+    "avg_transaction_risk": 36.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 50,
+    "max_relative_amount_difference": 0.1353,
+    "reasons": [
+      "Intermediary ACC-100668 received 49,200 KZT from ACC-100722 and forwarded 56,900 KZT (116% of the received amount) to ACC-100729 within 84 minutes (transaction TXN000525 -> TXN000535).",
+      "Funds moved through 2 directed transfers from ACC-100722 to ACC-100729 within 84 minutes (initial 49,200 KZT, final 56,900 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 0 are medium-risk (highest transaction score 38; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 49,200 KZT from ACC-100722 and forwarded 56,900 KZT (116% of the received amount) to ACC-100729 within 84 minutes (transaction TXN000525 -> TXN000535). Funds moved through 2 directed transfers from ACC-100722 to ACC-100729 within 84 minutes (initial 49,200 KZT, final 56,900 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 0 are medium-risk (highest transaction score 38; highest account score along the chain 82)."
+  },
+  {
+    "chain_id": "CHAIN-034",
+    "account_sequence": [
+      "ACC-100722",
+      "ACC-100668",
+      "ACC-100788"
+    ],
+    "intermediary_accounts": [
+      "ACC-100668"
+    ],
+    "transaction_ids": [
+      "TXN000525",
+      "TXN000532"
+    ],
+    "hops": [
+      {
+        "hop_number": 1,
+        "transaction_id": "TXN000525",
+        "sender_account": "ACC-100722",
+        "receiver_account": "ACC-100668",
+        "amount": 49200.0,
+        "timestamp": "2026-12-11 11:14:00",
+        "channel": "web",
+        "city": "Aktobe",
+        "transaction_risk_score": 38,
+        "transaction_risk_level": "Low",
+        "explanation": "Possible intermediary behavior — possible rapid pass-through: the receiver forwarded 174,600 KZT (100% of this transfer) within 1.2 hours (window 24h). Recipient ACC-100668 is new to this sender: no prior outgoing transfer to this account among the sender's 1 earlier outgoing transaction(s).",
+        "minutes_since_previous": 0.0,
+        "amount_ratio_vs_previous": null
+      },
+      {
+        "hop_number": 2,
+        "transaction_id": "TXN000532",
+        "sender_account": "ACC-100668",
+        "receiver_account": "ACC-100788",
+        "amount": 59900.0,
+        "timestamp": "2026-12-11 12:24:00",
+        "channel": "mobile",
+        "city": "Almaty",
+        "transaction_risk_score": 28,
+        "transaction_risk_level": "Low",
+        "explanation": "Near-identical amount layering: this transfer's amount (59,900 KZT) differs by only 6.2% from matched transfer TXN000526 (56,200 KZT) on the adjacent hop within the configured 24-hour window (threshold 10%). Recipient ACC-100788 is new to this sender; this is the sender's first observed outgoing transfer in the dataset.",
+        "minutes_since_previous": 70.0,
+        "amount_ratio_vs_previous": 1.2175
+      }
+    ],
+    "start_time": "2026-12-11 11:14:00",
+    "end_time": "2026-12-11 12:24:00",
+    "duration_minutes": 70.0,
+    "initial_amount": 49200.0,
+    "final_amount": 59900.0,
+    "retention_ratio": 1.2175,
+    "max_transaction_risk": 38,
+    "avg_transaction_risk": 33.0,
+    "max_account_risk": 82,
+    "chain_risk_score": 49,
+    "max_relative_amount_difference": 0.1786,
+    "reasons": [
+      "Intermediary ACC-100668 received 49,200 KZT from ACC-100722 and forwarded 59,900 KZT (122% of the received amount) to ACC-100788 within 70 minutes (transaction TXN000525 -> TXN000532).",
+      "Funds moved through 2 directed transfers from ACC-100722 to ACC-100788 within 70 minutes (initial 49,200 KZT, final 59,900 KZT).",
+      "Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding.",
+      "Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only.",
+      "0 of 2 transfers in the chain are high-risk and 0 are medium-risk (highest transaction score 38; highest account score along the chain 82)."
+    ],
+    "explanation": "Intermediary ACC-100668 received 49,200 KZT from ACC-100722 and forwarded 59,900 KZT (122% of the received amount) to ACC-100788 within 70 minutes (transaction TXN000525 -> TXN000532). Funds moved through 2 directed transfers from ACC-100722 to ACC-100788 within 70 minutes (initial 49,200 KZT, final 59,900 KZT). Intermediary ACC-100668 received transfers from up to 4 distinct senders within a 24-hour window, indicating coordinated collection before forwarding. Newly opened intermediary account(s) in the chain: ACC-100668 (7 days old); account age is supporting context only. 0 of 2 transfers in the chain are high-risk and 0 are medium-risk (highest transaction score 38; highest account score along the chain 82)."
+  }
+]
