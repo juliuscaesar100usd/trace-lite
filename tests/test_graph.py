@@ -160,3 +160,39 @@ def test_graph_edge_attributes_include_risk_scores_after_pipeline(sample_result)
     assert data["transaction_id"].startswith("TXN")
     assert "risk_score" in data and "timestamp" in data and "amount" in data
     assert "risk_score" in graph.nodes[next(iter(graph.nodes))]
+
+
+def test_weighted_pagerank_is_variable_deterministic_and_normalized():
+    from graph.network_analysis import compute_network_metrics, weighted_pagerank
+
+    rows = [
+        make_row("T1", sender="A", receiver="B", amount=1000),
+        make_row("T2", sender="B", receiver="C", amount=1000),
+        make_row("T3", sender="A", receiver="C", amount=50),
+        make_row("T4", sender="C", receiver="D", amount=500),
+    ]
+    graph = build_transaction_graph(normalized_df(rows))
+    metrics = compute_network_metrics(graph).set_index("account")
+    assert metrics["pagerank"].nunique() > 1
+    assert metrics["pagerank"].sum() == pytest.approx(1.0, abs=1e-6)
+    again = weighted_pagerank(graph)
+    values = {str(k): float(v) for k, v in again.items()}
+    assert len(set(round(v, 8) for v in values.values())) > 1
+    # Upstream accounts receive less PageRank mass than downstream connectors/sink.
+    assert metrics.loc["C", "pagerank"] > metrics.loc["A", "pagerank"]
+    assert metrics.loc["B", "pagerank"] > metrics.loc["A", "pagerank"]
+
+
+def test_pagerank_handles_empty_and_edgeless_graphs():
+    from graph.network_analysis import weighted_pagerank
+
+    empty = nx.DiGraph()
+    assert weighted_pagerank(empty) == {}
+    single = nx.DiGraph()
+    single.add_node("A")
+    assert weighted_pagerank(single) == {"A": 1.0}
+    disconnected = nx.DiGraph()
+    disconnected.add_nodes_from(["A", "B"])
+    result = weighted_pagerank(disconnected)
+    assert result["A"] == pytest.approx(0.5)
+    assert result["B"] == pytest.approx(0.5)

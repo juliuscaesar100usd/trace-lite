@@ -20,9 +20,15 @@ from services.analysis_service import run_analysis_from_transactions
 
 
 def main() -> None:
+    root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser()
+    organizer = root / "transactions.csv"
+    sample = root / "data" / "sample_transactions.csv"
+    default_input = str(
+        (organizer if organizer.exists() else sample).relative_to(root)
+    )
     parser.add_argument(
-        "--input", default="data/sample_transactions.csv", help="CSV to profile"
+        "--input", default=default_input, help="CSV to profile"
     )
     parser.add_argument(
         "--markdown", default="docs/DATA_ANALYSIS.md", help="Markdown output path"
@@ -32,7 +38,6 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    root = Path(__file__).resolve().parents[1]
     input_path = Path(args.input)
     if not input_path.is_absolute():
         input_path = root / input_path

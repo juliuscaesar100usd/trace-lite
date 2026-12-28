@@ -17,8 +17,10 @@ sample:
 profile:
 	.venv/bin/python scripts/profile_dataset.py
 
+INPUT ?= $(if $(wildcard transactions.csv),transactions.csv,data/sample_transactions.csv)
+
 pipeline:
-	.venv/bin/python scripts/run_pipeline.py --input data/sample_transactions.csv --output results.csv
+	.venv/bin/python scripts/run_pipeline.py --input $(INPUT) --output results.csv
 
 clean:
 	rm -rf .pytest_cache __pycache__ */__pycache__ */*/__pycache__

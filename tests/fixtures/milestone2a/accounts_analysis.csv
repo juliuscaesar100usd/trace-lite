@@ -1,0 +1,206 @@
+account,risk_score,risk_level,primary_role,account_roles,potential_intermediary,incoming_count,outgoing_count,triggered_features,pattern_ids
+ACC0001,6,Low,source,source,False,1,10,amount_deviation_history; network_intermediary_position,PAT-CAM-001
+ACC0002,6,Low,destination,destination,False,5,3,network_intermediary_position,
+ACC0003,22,Low,destination,destination,False,3,12,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-TOB-002
+ACC0005,87,High,circular,circular; intermediary,True,3,9,intermediary_behavior; transaction_risk_exposure; amount_deviation_history; network_intermediary_position; circular_flow_participation; linear_flow_participation,PAT-CIR-002; PAT-LIN-010
+ACC0006,7,Low,destination,destination,False,35,0,counterparty_funneling,
+ACC0007,50,Medium,circular,circular; source,False,5,4,transaction_risk_exposure; amount_deviation_history; network_intermediary_position; circular_flow_participation,PAT-CIR-002; PAT-LIN-010
+ACC0008,16,Low,destination,destination,False,3,1,network_intermediary_position,
+ACC0009,8,Low,destination,destination,False,3,3,amount_deviation_history; network_intermediary_position,
+ACC0010,2,Low,destination,destination,False,3,1,network_intermediary_position,
+ACC0011,16,Low,destination,destination,False,6,11,network_intermediary_position,
+ACC0012,65,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-009
+ACC0013,20,Low,source,source,False,8,8,transaction_risk_exposure; network_intermediary_position,PAT-CAM-002
+ACC0014,9,Low,destination,destination,False,5,1,network_intermediary_position,
+ACC0015,7,Low,source,source,False,3,11,amount_deviation_history; network_intermediary_position,
+ACC0016,3,Low,destination,destination,False,3,4,network_intermediary_position,
+ACC0017,11,Low,destination,destination,False,5,3,network_intermediary_position,
+ACC0018,85,High,circular,circular; intermediary,True,3,8,intermediary_behavior; transaction_risk_exposure; amount_deviation_history; network_intermediary_position; circular_flow_participation; linear_flow_participation,PAT-CIR-002; PAT-LIN-010
+ACC0019,6,Low,source,source,False,0,5,amount_deviation_history; new_account_context,
+ACC0020,3,Low,source,source,False,0,6,transaction_risk_exposure,PAT-AGG-001
+ACC0021,11,Low,destination,destination,False,30,0,counterparty_funneling,
+ACC0022,11,Low,destination,destination,False,28,0,transaction_risk_exposure; counterparty_funneling,PAT-LIN-006; PAT-SPL-001
+ACC0023,70,High,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-005
+ACC0024,15,Low,source,source,False,2,6,transaction_risk_exposure; network_intermediary_position,PAT-AGG-002
+ACC0025,3,Low,destination,destination,False,1,1,transaction_risk_exposure; network_intermediary_position,PAT-TOB-002
+ACC0026,22,Low,destination,destination,False,3,11,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-LIN-004
+ACC0027,23,Low,source,source,False,4,7,amount_deviation_history; network_intermediary_position,
+ACC0028,7,Low,destination,destination,False,4,2,network_intermediary_position,
+ACC0029,2,Low,source,source,False,1,4,network_intermediary_position,PAT-CAM-002
+ACC0030,2,Low,source,source,False,1,5,network_intermediary_position,
+ACC0031,16,Low,source,source,False,5,5,network_intermediary_position,
+ACC0032,19,Low,source,source; destination,False,2,5,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-001; PAT-TOB-003
+ACC0033,10,Low,source,source,False,0,16,rapid_activity_burst,
+ACC0034,16,Low,destination,destination,False,10,2,network_intermediary_position,
+ACC0035,6,Low,destination,destination,False,3,2,amount_deviation_history; network_intermediary_position,
+ACC0036,5,Low,source,source,False,2,6,network_intermediary_position,
+ACC0037,16,Low,source,source,False,1,5,amount_deviation_history; network_intermediary_position,
+ACC0039,19,Low,exposure,exposure,False,8,7,transaction_risk_exposure; network_intermediary_position,
+ACC0040,18,Low,destination,destination,False,3,12,amount_deviation_history; network_intermediary_position,
+ACC0041,16,Low,destination,destination,False,6,5,amount_deviation_history; network_intermediary_position,
+ACC0043,53,Medium,intermediary,intermediary; destination,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; linear_flow_participation,PAT-LIN-012; PAT-SPL-004
+ACC0044,24,Low,source,source,False,3,7,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-CAM-001
+ACC0045,7,Low,source,source,False,3,7,amount_deviation_history; network_intermediary_position,
+ACC0046,17,Low,destination,destination,False,25,0,transaction_risk_exposure; counterparty_funneling,PAT-LIN-011
+ACC0047,8,Low,destination,destination,False,1,11,amount_deviation_history; network_intermediary_position,
+ACC0048,13,Low,destination,destination,False,4,4,network_intermediary_position,
+ACC0049,4,Low,destination,destination,False,8,4,network_intermediary_position,
+ACC0050,18,Low,destination,destination,False,9,3,transaction_risk_exposure; network_intermediary_position,PAT-SPL-002; PAT-TOB-003
+ACC0051,0,Low,destination,destination,False,3,1,network_intermediary_position,
+ACC0052,68,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-015
+ACC0054,27,Low,source,source; destination,False,3,5,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-LIN-005; PAT-SPL-002
+ACC0055,4,Low,destination,destination,False,1,0,transaction_risk_exposure,PAT-LIN-015
+ACC0056,10,Low,source,source,False,0,16,rapid_activity_burst,
+ACC0057,14,Low,source,source; destination,False,3,1,transaction_risk_exposure; network_intermediary_position,PAT-LIN-003; PAT-TOB-002
+ACC0058,55,Medium,collection,collection; destination,False,16,5,transaction_risk_exposure; amount_deviation_history; counterparty_funneling; network_intermediary_position; coordinated_amount_collection,PAT-CAM-001; PAT-CAM-002; PAT-LIN-003; PAT-TOB-003
+ACC0059,23,Low,source,source,False,4,10,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-001
+ACC0060,4,Low,destination,destination,False,1,0,transaction_risk_exposure,PAT-LIN-002
+ACC0061,16,Low,destination,destination,False,5,4,network_intermediary_position,
+ACC0062,17,Low,source,source,False,3,7,amount_deviation_history; network_intermediary_position,
+ACC0063,20,Low,source,source,False,9,8,counterparty_funneling; network_intermediary_position,
+ACC0064,53,Medium,intermediary,intermediary; destination,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; linear_flow_participation,PAT-LIN-013; PAT-SPL-004
+ACC0065,14,Low,destination,destination,False,5,4,network_intermediary_position,
+ACC0066,69,Medium,circular,circular; intermediary; destination,True,3,4,intermediary_behavior; transaction_risk_exposure; amount_deviation_history; network_intermediary_position; circular_flow_participation,PAT-CIR-001; PAT-LIN-001; PAT-TOB-002
+ACC0067,18,Low,source,source,False,4,3,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-002
+ACC0068,0,Low,destination,destination,False,5,0,,
+ACC0069,40,Medium,distribution,distribution; source,False,6,6,transaction_risk_exposure; amount_deviation_history; network_intermediary_position; split_flow_behavior,PAT-AGG-002; PAT-SPL-001
+ACC0070,14,Low,source,source,False,3,3,network_intermediary_position,
+ACC0071,50,Medium,circular,circular; source,False,8,5,transaction_risk_exposure; amount_deviation_history; network_intermediary_position; circular_flow_participation,PAT-CIR-001; PAT-LIN-001; PAT-LIN-011
+ACC0072,9,Low,source,source,False,2,6,transaction_risk_exposure; network_intermediary_position,PAT-LIN-008
+ACC0073,68,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-007
+ACC0074,10,Low,source,source,False,1,3,network_intermediary_position,
+ACC0075,3,Low,source,source,False,0,5,new_account_context,
+ACC0076,61,Medium,source,source,False,1,12,transaction_risk_exposure; amount_deviation_history; rapid_activity_burst; network_intermediary_position; account_takeover_burst,PAT-LIN-007; PAT-TOB-002
+ACC0078,51,Medium,source,source,False,2,10,transaction_risk_exposure; rapid_activity_burst; network_intermediary_position; account_takeover_burst,PAT-TOB-001
+ACC0079,0,Low,source,source,False,0,2,,
+ACC0080,64,Medium,source,source,False,7,16,intermediary_behavior; transaction_risk_exposure; amount_deviation_history; rapid_activity_burst; network_intermediary_position; repeated_transfer_activity; structuring_round_activity,PAT-REP-002
+ACC0082,11,Low,source,source,False,4,5,network_intermediary_position,
+ACC0083,12,Low,source,source,False,1,3,network_intermediary_position,
+ACC0084,8,Low,source,source,False,0,3,amount_deviation_history; new_account_context,
+ACC0085,12,Low,source,source,False,2,7,network_intermediary_position,
+ACC0086,15,Low,source,source,False,2,4,network_intermediary_position,
+ACC0087,67,Medium,intermediary,intermediary; source,True,3,4,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; linear_flow_participation,PAT-CAM-001; PAT-LIN-003; PAT-LIN-004; PAT-LIN-008
+ACC0088,7,Low,destination,destination,False,23,0,counterparty_funneling,
+ACC0089,63,Medium,collection,collection; intermediary,True,11,1,intermediary_behavior; transaction_risk_exposure; counterparty_funneling; network_intermediary_position; new_account_context; aggregation_hub_behavior,PAT-AGG-002
+ACC0090,59,Medium,source,source; destination,False,10,9,transaction_risk_exposure; network_intermediary_position; repeated_transfer_activity; structuring_round_activity,PAT-REP-002; PAT-REP-003
+ACC0091,3,Low,source,source,False,0,3,new_account_context,
+ACC0092,20,Low,source,source,False,2,4,amount_deviation_history; network_intermediary_position,
+ACC0093,4,Low,destination,destination,False,1,0,transaction_risk_exposure,PAT-LIN-009
+ACC0094,10,Low,source,source,False,0,16,rapid_activity_burst,
+ACC0095,0,Low,source,source,False,0,14,,
+ACC0096,37,Low,distribution,distribution; destination,False,5,10,transaction_risk_exposure; network_intermediary_position; split_flow_behavior,PAT-SPL-003; PAT-TOB-003
+ACC0097,16,Low,source,source,False,5,7,network_intermediary_position,PAT-AGG-001
+ACC0098,19,Low,source,source,False,4,8,transaction_risk_exposure; network_intermediary_position,PAT-CAM-001
+ACC0099,14,Low,source,source,False,7,6,network_intermediary_position,
+ACC0100,18,Low,source,source; destination,False,3,6,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-001; PAT-TOB-003
+ACC0101,15,Low,destination,destination,False,3,6,network_intermediary_position,
+ACC0102,20,Low,source,source,False,4,12,transaction_risk_exposure; network_intermediary_position,PAT-CAM-001
+ACC0103,29,Low,source,source,False,1,14,intermediary_behavior; network_intermediary_position,
+ACC0104,57,Medium,intermediary,intermediary; destination,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; linear_flow_participation,PAT-LIN-014; PAT-SPL-004
+ACC0105,4,Low,destination,destination,False,1,0,transaction_risk_exposure,PAT-AGG-001
+ACC0106,70,High,intermediary,intermediary,True,4,13,intermediary_behavior; transaction_risk_exposure; amount_deviation_history; network_intermediary_position; linear_flow_participation,PAT-LIN-006
+ACC0107,14,Low,destination,destination,False,4,4,network_intermediary_position,
+ACC0108,64,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-002
+ACC0109,14,Low,destination,destination,False,36,0,counterparty_funneling,PAT-SPL-001; PAT-SPL-003
+ACC0110,24,Low,source,source,False,4,4,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-001
+ACC0112,7,Low,destination,destination,False,6,4,network_intermediary_position,
+ACC0113,20,Low,source,source,False,5,10,transaction_risk_exposure; network_intermediary_position,PAT-AGG-002
+ACC0114,18,Low,source,source,False,2,6,amount_deviation_history; network_intermediary_position,
+ACC0115,12,Low,destination,destination,False,2,1,network_intermediary_position,
+ACC0116,0,Low,destination,destination,False,1,1,network_intermediary_position,
+ACC0117,7,Low,destination,destination,False,24,0,counterparty_funneling,
+ACC0118,20,Low,source,source,False,4,13,transaction_risk_exposure; network_intermediary_position,PAT-AGG-001; PAT-LIN-006
+ACC0119,15,Low,source,source,False,2,9,intermediary_behavior; network_intermediary_position,
+ACC0120,13,Low,source,source,False,2,4,network_intermediary_position,
+ACC0122,17,Low,destination,destination,False,3,6,transaction_risk_exposure; network_intermediary_position,PAT-TOB-001
+ACC0123,27,Low,source,source,False,3,4,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-CAM-001
+ACC0124,1,Low,destination,destination,False,1,9,network_intermediary_position,
+ACC0125,42,Medium,source,source,False,2,9,intermediary_behavior; transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-002
+ACC0126,67,Medium,collection,collection; intermediary,True,11,1,intermediary_behavior; transaction_risk_exposure; counterparty_funneling; network_intermediary_position; new_account_context; aggregation_hub_behavior,PAT-AGG-001
+ACC0127,69,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-002
+ACC0128,1,Low,destination,destination,False,1,6,network_intermediary_position,
+ACC0129,15,Low,source,source,False,2,4,transaction_risk_exposure; network_intermediary_position,PAT-AGG-002
+ACC0130,10,Low,destination,destination,False,6,3,transaction_risk_exposure; network_intermediary_position,PAT-TOB-001
+ACC0131,4,Low,destination,destination,False,3,3,network_intermediary_position,
+ACC0132,4,Low,source,source,False,3,7,network_intermediary_position,
+ACC0133,23,Low,source,source,False,3,6,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-001
+ACC0135,34,Low,distribution,distribution,False,3,6,transaction_risk_exposure; network_intermediary_position; split_flow_behavior,PAT-SPL-002
+ACC0137,11,Low,destination,destination,False,3,0,transaction_risk_exposure; counterparty_funneling,PAT-LIN-012; PAT-LIN-013; PAT-LIN-014
+ACC0138,0,Low,destination,destination,False,3,0,,
+ACC0139,16,Low,destination,destination,False,3,3,network_intermediary_position,
+ACC0140,20,Low,destination,destination,False,4,3,amount_deviation_history; network_intermediary_position,
+ACC0141,71,High,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-005
+ACC0142,20,Low,destination,destination,False,6,6,amount_deviation_history; network_intermediary_position,
+ACC0143,3,Low,source,source,False,0,9,new_account_context,
+ACC0144,77,High,circular,circular; intermediary,True,7,8,intermediary_behavior; transaction_risk_exposure; amount_deviation_history; network_intermediary_position; circular_flow_participation; linear_flow_participation,PAT-CIR-001; PAT-LIN-001; PAT-LIN-011
+ACC0145,11,Low,destination,destination,False,31,0,counterparty_funneling,
+ACC0146,3,Low,source,source,False,0,1,new_account_context,
+ACC0148,72,High,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-009
+ACC0149,16,Low,destination,destination,False,4,5,network_intermediary_position,
+ACC0150,68,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-005
+ACC0155,4,Low,destination,destination,False,4,2,network_intermediary_position,
+ACC0156,3,Low,source,source,False,0,8,new_account_context,
+ACC0158,27,Low,source,source,False,3,5,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-LIN-009
+ACC0159,14,Low,destination,destination,False,8,3,network_intermediary_position,
+ACC0160,4,Low,destination,destination,False,1,0,transaction_risk_exposure,PAT-AGG-002
+ACC0161,1,Low,destination,destination,False,9,3,network_intermediary_position,
+ACC0162,70,High,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-009
+ACC0164,4,Low,destination,destination,False,1,0,transaction_risk_exposure,PAT-LIN-007
+ACC0165,26,Low,destination,destination,False,5,11,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-TOB-001
+ACC0166,21,Low,source,source,False,4,14,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-CAM-002
+ACC0167,25,Low,exposure,exposure,False,7,2,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,
+ACC0168,7,Low,source,source,False,3,3,network_intermediary_position,
+ACC0170,8,Low,destination,destination,False,6,5,network_intermediary_position,
+ACC0171,9,Low,destination,destination,False,6,4,transaction_risk_exposure; network_intermediary_position,PAT-LIN-008
+ACC0172,11,Low,source,source,False,1,4,network_intermediary_position,
+ACC0173,7,Low,destination,destination,False,25,0,counterparty_funneling,
+ACC0174,21,Low,destination,destination,False,5,7,amount_deviation_history; network_intermediary_position,
+ACC0175,11,Low,destination,destination,False,23,0,counterparty_funneling,
+ACC0176,24,Low,source,source,False,5,2,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-CAM-001
+ACC0177,4,Low,destination,destination,False,1,0,transaction_risk_exposure,PAT-LIN-005
+ACC0178,15,Low,destination,destination,False,4,7,network_intermediary_position,
+ACC0179,7,Low,destination,destination,False,22,0,counterparty_funneling,
+ACC0181,21,Low,source,source,False,4,8,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-001
+ACC0182,16,Low,source,source; destination,False,4,6,network_intermediary_position,PAT-CAM-002; PAT-SPL-003
+ACC0183,3,Low,destination,destination,False,6,3,network_intermediary_position,
+ACC0184,20,Low,source,source,False,4,18,transaction_risk_exposure; network_intermediary_position,PAT-AGG-002; PAT-SPL-001
+ACC0185,20,Low,destination,destination,False,3,1,intermediary_behavior; network_intermediary_position,
+ACC0187,3,Low,source,source,False,0,5,new_account_context,
+ACC0188,72,High,circular,circular; source; destination,False,5,16,transaction_risk_exposure; amount_deviation_history; rapid_activity_burst; network_intermediary_position; account_takeover_burst; circular_flow_participation,PAT-CIR-002; PAT-LIN-010; PAT-SPL-003; PAT-TOB-001; PAT-TOB-003
+ACC0189,5,Low,destination,destination,False,1,1,network_intermediary_position,
+ACC0190,14,Low,destination,destination,False,2,8,transaction_risk_exposure; network_intermediary_position,PAT-TOB-002
+ACC0192,65,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-015
+ACC0193,71,High,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-007
+ACC0195,19,Low,source,source,False,2,7,transaction_risk_exposure; network_intermediary_position,PAT-SPL-002
+ACC0196,13,Low,destination,destination,False,5,3,network_intermediary_position,
+ACC0197,64,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-005
+ACC0198,16,Low,destination,destination,False,5,2,network_intermediary_position,
+ACC0199,56,Medium,destination,destination,False,7,8,transaction_risk_exposure; network_intermediary_position; repeated_transfer_activity; structuring_round_activity,PAT-REP-003
+ACC0200,71,High,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-015
+ACC0201,1,Low,destination,destination,False,7,3,network_intermediary_position,
+ACC0202,11,Low,destination,destination,False,3,4,network_intermediary_position,
+ACC0204,17,Low,source,source,False,1,18,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-CAM-001
+ACC0205,61,Medium,destination,destination,False,10,6,transaction_risk_exposure; network_intermediary_position; repeated_transfer_activity; structuring_round_activity,PAT-REP-001; PAT-TOB-001
+ACC0206,19,Low,source,source,False,4,5,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-AGG-001
+ACC0207,27,Low,source,source,False,4,2,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-LIN-015
+ACC0208,24,Low,source,source,False,5,8,amount_deviation_history; network_intermediary_position,
+ACC0209,16,Low,destination,destination,False,2,13,network_intermediary_position,
+ACC0210,45,Medium,source,source,False,0,9,transaction_risk_exposure; repeated_transfer_activity; structuring_round_activity,PAT-REP-001
+ACC0211,11,Low,destination,destination,False,28,0,counterparty_funneling,
+ACC0212,14,Low,destination,destination,False,2,3,amount_deviation_history; network_intermediary_position,
+ACC0214,27,Low,source,source,False,5,9,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-LIN-002
+ACC0215,1,Low,destination,destination,False,1,9,network_intermediary_position,
+ACC0216,65,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-002
+ACC0217,27,Low,source,source,False,5,6,transaction_risk_exposure; amount_deviation_history; network_intermediary_position,PAT-LIN-012; PAT-LIN-013; PAT-LIN-014; PAT-SPL-004
+ACC0218,68,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-009
+ACC0220,16,Low,source,source,False,2,3,network_intermediary_position,
+ACC0221,7,Low,source,source,False,2,4,network_intermediary_position,
+ACC0222,3,Low,source,source,False,0,2,transaction_risk_exposure,PAT-LIN-004
+ACC0223,85,High,distribution,distribution; intermediary,True,1,3,intermediary_behavior; transaction_risk_exposure; rapid_activity_burst; network_intermediary_position; new_account_context; split_flow_behavior; linear_flow_participation,PAT-LIN-012; PAT-LIN-013; PAT-LIN-014; PAT-SPL-004
+ACC0224,6,Low,source,source,False,1,7,network_intermediary_position,
+ACC0225,14,Low,destination,destination,False,30,0,counterparty_funneling,
+ACC0226,17,Low,destination,destination,False,2,6,amount_deviation_history; network_intermediary_position,
+ACC0227,0,Low,source,source,False,1,5,network_intermediary_position,PAT-CAM-001
+ACC0228,11,Low,destination,destination,False,26,0,counterparty_funneling,
+ACC0229,61,Medium,intermediary,intermediary,True,1,1,intermediary_behavior; transaction_risk_exposure; network_intermediary_position; new_account_context; linear_flow_participation,PAT-LIN-007
+ACC0230,13,Low,source,source,False,1,6,network_intermediary_position,

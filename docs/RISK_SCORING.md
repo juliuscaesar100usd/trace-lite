@@ -1,114 +1,94 @@
-# Risk Scoring & Explainability — TRACE Lite Milestone 1
+# Risk Scoring & Explainability — Release Candidate 1 (scoring frozen)
 
-> Risk scores indicate potentially suspicious activity and are not proof of fraud. All flagged activity requires human review. No precision, recall or accuracy is claimed: hidden ground-truth labels were not provided and the bundled sample dataset is synthetic and unlabelled.
+> Risk scores indicate potentially suspicious activity and are not proof of fraud, fund tracing or account control. All flagged activity requires human review. No precision, recall or accuracy is claimed.
 
-## 1. Score contract
+## 1. Risk levels
 
-- Integer scores **0–100**, computed deterministically with half-up rounding and clamped to `[0, 100]`.
-- Exact risk levels:
+| Score | Level |
+|---:|---|
+| 0–39 | Low |
+| 40–69 | Medium |
+| 70–100 | High |
 
-| Score | Risk level |
-|---|---|
-| 0–39 | **Low** |
-| 40–69 | **Medium** |
-| 70–100 | **High** |
+Scores are integers produced by half-up rounding, clamped to 0–100, and classified consistently everywhere (`classify_risk_level`).
 
-- Implemented in `analytics/risk_scoring.py`: `classify_risk_level`, `score_from_indicators`, `calculate_transaction_risk`, `calculate_account_risk`, `score_transactions`, `score_accounts`.
-- The dashboard displays and `results.csv` exports the exact same integer `risk_score` from the canonical `AnalysisResult`. No separate logic exists anywhere else.
+## 2. Candidate scoring approaches compared (Stage 4/6)
 
-## 2. Transaction risk scoring
+`analytics/risk_scoring.py` implements three methods:
 
-```
-risk_score = round_half_up( min(100, Σ_triggered weight_i × severity_i ) )
-```
+1. **`legacy_additive`** — original Milestone 1 indicators and weights, plain weighted sum (baseline comparison only).
+2. **`weighted_additive`** — Release Candidate 1 baseline indicators/weights, plain weighted sum.
+3. **`evidence_family`** (selected default) — Release Candidate 1 baseline indicators/weights with diminishing returns within each evidence family.
 
-Weights (`core/constants.py`, `TRANSACTION_WEIGHTS`, sum 142):
+For a triggered indicator, raw contribution = `weight × severity`. Under `evidence_family`, indicators are grouped by evidence family, sorted by raw contribution descending, and effective contribution = `raw × family_decay^rank` (default decay 0.50). Score = half-up rounded capped sum of effective contributions. Each indicator stores both `raw_weighted_contribution` and effective `contribution` (plus `effective_contribution`, `evidence_family`, `family_rank`, `family_decay_factor`). The sum of effective contributions reconstructs the score exactly up to the 100 cap and final rounding.
 
-| Indicator | Weight | Trigger / severity summary |
-|---|---:|---|
-| `fast_forwarding` | **34** | Sender-side or receiver-side forwarding ≥50% in 24 h window; `max(severity)` × speed factor |
-| `amount_deviation` | **30** | Ratio vs sender median ≥3×; `min(1, 0.30+(ratio-3)/8)` |
-| `layering_similarity` (original) | **26** | Adjacent-hop amount difference ≤10% in 24 h; `1 − 0.3·(diff/threshold)` (0.7–1.0) |
-| `rapid_outgoing` | **18** | ≥3 sender outgoing transfers in trailing 60 min; `min(1, 0.45+0.2·(count-3))` |
-| `new_recipient` | **14** | Recipient absent from sender's earlier transfers; `min(1, 0.5+0.15·prior_out)` |
-| `coordinated_fanin` (original) | **14** | ≥3 distinct senders into receiver within 24 h; `min(1, 0.5+0.25·(senders-3))` |
-| `nighttime_activity` | **6** | Hour inside configured night window (00:00–06:00 default); severity 1.0, supporting only |
+### Organizer comparison summary
 
-### Built-in combination safeguard
-The two largest transaction weights are `34 + 30 = 64 < 70`. Therefore **no transaction can reach High unless at least three independent indicators are triggered**. The largest single weight is 34, so no single indicator can even reach Medium. A transaction scoring 70+ always has multiple meaningful, independently computed evidence types supporting review.
+| Method | Tx High/Med/Low | Account High/Med/Low | Pattern tx elevated | Pattern tx High | Single-burst controls max | Top-3 effective contribution share |
+|---|---:|---:|---:|---:|---:|---:|
+| legacy_additive | 19 / 60 / 921 | 3 / 30 / 172 | 51.7% | 16.4% | 12 | 99.6% |
+| weighted_additive | 55 / 58 / 887 | 19 / 23 / 163 | 90.5% | 47.4% | 10 | 98.8% |
+| **evidence_family** | **42 / 66 / 892** | **12 / 30 / 163** | **90.5%** | **36.2%** | **10** | **99.1%** |
 
-### Anti-double-counting design
-- Fast forwarding takes `max(sender_side, receiver_side)` rather than summing both views of the same pass-through event.
-- Layering similarity is separate from forwarding: it checks near-identical amount preservation rather than forwarded value share; weights are bounded and the combination rule above prevents two correlated indicators from reaching High alone (34+26=60 < 70).
-- Nighttime is capped at 6 points; account age is capped at 4 points on the account side and never used as a transaction trigger.
-- Channel and city are not used as risk indicators at all (no geographic or channel discrimination).
+Selection basis: plausibility of evidence combinations, strong pattern coverage (legacy under-scores repeated/coordinated/takeover patterns), false-positive resistance (legitimate high-frequency single-burst controls remain Low), robustness (diminishing returns limit correlated forwarding+layering stacking while preserving independent families), and explainability (exact contribution reconstruction, concise reasons, pattern links). Selection was **not** based on maximising high-risk counts.
 
-## 3. Account risk scoring
+## 3. Final transaction indicators and weights
 
-Account risk is **not** a copy of the maximum transaction risk; it uses separate account-level indicators computed from account behaviour, graph position, and an explicit aggregate of related transaction risk.
+| Indicator | Family | Weight | Trigger / severity summary |
+|---|---|---:|---|
+| `amount_deviation` | sender_behavior | 30 | LOO sender ratio ≥ 3.0× with baseline confidence; severity × confidence (single history 0.55) |
+| `nighttime_activity` | context | 6 | Configured night window; severity 1.0; context only |
+| `rapid_outgoing` | sender_behavior | 16 | ≥3 outgoing in trailing 60 min; severity 0.45 + 0.2·(count−threshold), cap 1 |
+| `new_recipient` | context | 8 | First chronological sender→recipient transfer; severity 0.5 + 0.15·prior_out, cap 1; context only |
+| `fast_forwarding` | flow_dynamics | 34 | FIFO-matched forwarding coverage/share ≥50% within 24h with strict earlier inflow; severity max(sender, receiver) × speed |
+| `layering_similarity` | flow_dynamics | 26 | Adjacent chronological hop relative amount difference ≤10% within 24h; severity 0.7–1.0 |
+| `coordinated_fanin` | network_structure | 12 | ≥3 distinct non-self senders to receiver in trailing 24h; severity 0.5 + 0.25·(distinct−3) |
+| `repeated_near_identical` | behavioral_pattern | 32 | Repeated same-pair group ≥4 near-identical amounts within 24h; severity 0.65 + 0.1·extra + round bonus |
+| `structuring_round_amounts` | amount_structure | 24 | Repeated group also ≥80% near multiples of 10,000 within 2%; severity = group severity |
+| `coordinated_amount_similarity` | behavioral_pattern | 30 | ≥4 distinct senders / ≥4 near-identical amounts to receiver within 24h; severity 0.65 + 0.08·extra senders + 0.04·extra tx + share bonus |
+| `account_takeover_burst` | behavioral_pattern | 32 | ≥4 outgoing in ≤30 min, night fraction ≥0.5, new-recipient fraction ≥0.6; severity structural + amount-anomaly boost |
+| `linear_flow` | network_structure | 30 | Membership in validated linear temporal flow; severity = pattern strength × role factor (0.95 internal / 0.85 source-destination) |
+| `circular_flow` | network_structure | 28 | Membership in timed amount-consistent cycle; severity = strength × 0.95 |
+| `aggregation_flow` | network_structure | 24 | Membership in aggregation pattern; hub outflow factor 1.0, inflow factor 0.75 |
+| `split_flow` | network_structure | 22 | Membership in split-flow pattern; hub outflow factor 1.0, inflow factor 0.85 |
 
-```
-account_risk_score = round_half_up( min(100, Σ_triggered account_weight_j × severity_j ) )
-```
+Largest two weights: 34 + 32 = **66 < 70**; largest single weight 34 < 40 ⇒ no single indicator reaches Medium/High and High requires at least three triggered indicators before family diminishing returns. Removal ablation shows High scores depend materially on forwarding and linear-flow evidence (each −27 / −21 High when removed) rather than new-recipient context alone (−13 High; context weight 8); single-burst legitimate controls remain Low (max 10).
 
-Weights (`ACCOUNT_WEIGHTS`, sum 122):
+## 4. Final account indicators and weights
 
-| Indicator | Weight | Trigger / severity summary |
-|---|---:|---|
-| `intermediary_behavior` | **44** | Incoming & outgoing ≥1, forwarded incoming ≥1, forwarded volume ratio ≥0.5, pass-through ratio ≥0.5; severity = `min(1, 0.75·(fwd_ratio·speed) + 0.20·min(1, layering_events/2) + 0.05·min(1,(fan_in−1)/3))` |
-| `transaction_risk_exposure` | **20** | Max related transaction risk ≥40 or any High related tx; severity = `0.6·(max_tx/100) + 0.4·(mean_top3_tx/100)` (aggregation, not max only) |
-| `network_intermediary_position` | **16** | Both in/out unique neighbors and betweenness >0; severity = `min(1, log10(1 + 500·betweenness))` (absolute log scale, avoids one hub suppressing all others) |
-| `amount_deviation_history` | **14** | ≥1 high-deviation outgoing transfer and outgoing ≥2; severity = `0.5·outgoing_fraction + 0.5·max_deviation_severity` |
-| `rapid_activity_burst` | **12** | Max outgoing in window ≥3; severity = `min(1, 0.25·(max_out−2))` |
-| `counterparty_funneling` | **12** | Sliding 24 h max distinct senders ≥3; severity = `min(1, 0.5+0.25·(fan_in−3))` |
-| `new_account_context` | **4** | Account sender age <30 days; severity 1.0; **context only** |
-| `layering_event_count` | — | Evidence component inside `intermediary_behavior` (no separate double-count) |
+| Indicator | Family | Weight | Trigger / severity summary |
+|---|---|---:|---|
+| `intermediary_behavior` | behavior | 38 | In/out ≥1, FIFO forwarded ratio ≥0.5, pass-through ≥0.5, matched inflow ≥1; severity 0.75·(fwd_ratio·speed) + 0.20·layering + 0.05·fan-in |
+| `transaction_risk_exposure` | context | 8 | Related tx score ≥40 or any High; severity **capped at 0.5** ⇒ max **4 points**; retrospective cluster exposure only, no neighbour-risk propagation to Medium/High |
+| `amount_deviation_history` | behavior | 12 | ≥1 outgoing outlier with LOO confidence among ≥2 outgoing; 0.5·fraction + 0.5·deviation severity |
+| `rapid_activity_burst` | behavior | 10 | Max outgoing in window ≥ configured threshold; severity 0.25·(max − threshold + 1), cap 1 (anchored to config) |
+| `counterparty_funneling` | network | 14 | ≥3 distinct senders in trailing 24h; severity 0.5 + 0.25·(fan-in − 3), cap 1 |
+| `network_intermediary_position` | network | 16 | In/out neighbors ≥1 and betweenness >0; severity min(1, log10(1 + 500·betweenness)) |
+| `new_account_context` | context | 3 | Sender age <30d; context only |
+| `repeated_transfer_activity` | behavior | 30 | ≥1 repeated same-pair cluster; max severity + 0.05·(clusters−1) |
+| `structuring_round_activity` | amount_structure | 16 | ≥1 round-amount repeated cluster; same severity logic |
+| `coordinated_amount_collection` | pattern | 30 | Receiver collection pattern ≥4 distinct senders; pattern severity |
+| `account_takeover_burst` | pattern | 30 | Sender takeover-like burst pattern; pattern severity |
+| `aggregation_hub_behavior` | pattern | 26 | Account is collection hub of aggregation pattern; pattern strength |
+| `split_flow_behavior` | pattern | 22 | Account is distribution hub of split-flow pattern; pattern strength |
+| `circular_flow_participation` | pattern | 24 | Account participates in circular pattern; pattern strength |
+| `linear_flow_participation` | pattern | 20 | Account is internal intermediary of linear flow pattern; pattern strength |
 
-### Built-in combination safeguard (accounts)
-Largest two weights: `44 + 20 = 64 < 70`. Reaching High requires **at least three triggered account indicators**; a single indicator can reach at most 44 (Medium), never High. New account age alone contributes at most 4 points.
+Largest two account weights: 38 + 30 = **68 < 70**; single max 38 < 40.
 
-### Ability to rank accounts
-- Low-risk accounts: no indicators triggered → score 0 (e.g., “no account-level anomaly indicators were triggered” reason).
-- Medium: one strong indicator (e.g., 40–69) or several weak-to-moderate indicators.
-- High: e.g., an intermediary with strong forwarding + high related transaction exposure + network connector position + new-account context (sample example ACC-100246: 82 High).
+## 5. Account roles
 
-## 4. Deterministic explainability
+Account roles are derived from patterns + base intermediary criteria + retrospective exposure: `source` (flow origin/net sender), `intermediary` (internal flow node/potential intermediary), `collection` (aggregation hub / coordinated amount collector), `distribution` (split-flow hub), `circular` (cycle participant), `destination` (flow recipient/net receiver), `exposure` (only retrospective cluster exposure context). `primary_role` priority: circular > collection > distribution > intermediary > source > destination > exposure. Roles and `role_evidence` are visible in UI and exports; exposure never substitutes for direct behavioural evidence.
 
-Implemented in `analytics/explanations.py`.
+## 6. Explanations (Stage 5)
 
-```
-Computed features -> structured indicators (feature, triggered, severity, weight, contribution, evidence)
-                  -> deterministic template per indicator using evidence values
-                  -> top 1–3 triggered indicators sorted by contribution desc, severity desc, fixed feature order
-                  -> reasons (1–3 strings) + explanation (joined)
-```
+Every transaction and account has `reasons` (1–3 strings), joined `explanation`, `additional_triggered_features` (triggered indicators beyond top 3), and per-indicator structured records containing:
 
-- **Every transaction** gets 1–3 reasons (`reasons` list, `explanation` joined). If no indicator is triggered, the single reason states that the amount is consistent with baseline and no forwarding/burst/layering/fan-in was observed (including median values where available).
-- **Every account** gets 1–3 reasons. No indicator → baseline reason states incoming/outgoing counts, counterparties, received/sent amounts. Triggered → top 3 indicator reasons with real numbers (forwarded %, fastest delay, layering events, fan-in, betweenness, related risk counts, age caveat).
-- Explanations contain actual computed numbers (amounts, ratios, delays, percentages, counts, transaction IDs) and use cautious language: “possible intermediary behavior”, “potentially suspicious”, “requires review”, “supporting indicator only”. Forbidden/accusatory phrases are tested absent (`confirmed fraud`, `criminal account`, `guilty customer`).
-- No DeepSeek or generative model is used in Milestone 1; explanations are fully deterministic and testable. UI shows the top reasons, indicator contribution table, and raw evidence JSON.
+`feature`, `label`, `triggered`, `trigger`, `severity`, `weight`, `raw_weighted_contribution`, `contribution` (effective), `effective_contribution`, `evidence_family`, `family_rank`, `family_decay_factor`, `related_ids`, `pattern_ids`, `evidence`, `explanation`.
 
-## 5. Calibration process and reasoning (no labels)
+Templates distinguish sender-side baseline/burst evidence, receiver-side forwarding/fan-in evidence, network pattern membership, behavioural pattern evidence and retrospective cluster exposure. Pattern-linked reasons include pattern ID, strength, overlap disclosure and limitations. Wording is cautious (“possible”, “consistent with”, “not proof of fund provenance/illicit intent”) and avoids definitive fraud/tracing/guilt claims; forbidden accusatory phrases are tested absent. Reasons are sorted by effective contribution so the displayed top 3 reflect the final scoring formula.
 
-Because hidden labels were unavailable, calibration used analytical review of the sample data and score distribution rather than an invented accuracy metric:
 
-1. **Initial scoring run:** high-risk transactions were concentrated on chain source transfers; intermediary-account scores topped out at 68 (Medium). Inspection showed concrete causes: first-time sender new-recipient severity was too low for mules (their first outgoing transfer is trivially to a new recipient), layering severity at threshold was low, network centrality relative to the single largest hub in the dataset suppressed real connector positions, forwarded volume for multi-inflow hubs could be double-counted across overlapping inflows, and account weights made High unreachable for strong intermediaries.
-2. **Analytical fixes:** raised the first-time new-recipient floor from 0.2 to 0.5 (while keeping established-sender severity stronger), adjusted layering severity curve to 0.7–1.0, capped `forwarded_matched_amount` by actual `total_sent` (fixing double counting), switched network position to absolute log-scaled betweenness, adjusted account weights to 44/20/16/14/12/12/4 while preserving the `top-2 < 70` rule, and required sender-side fast-forwarding to satisfy both inflow coverage and substantial forwarded share.
-3. **Post-tuning distribution on the bundled sample (default config):**
-   - Transactions: **10 High (1.0%)**, **52 Medium (5.2%)**, **938 Low (93.8%)**; mean score 17.0; max 98.
-   - Accounts: **4 High**, **26 Medium**, **238 Low**.
-   - High-risk transactions are reviewed manually below; all involve 3–5 triggered indicators.
-4. **Representative manual review:**
-   - `TXN000556` (High 98): 621,300 KZT night transfer, 19.7× sender median, receiver forwarded 95% in 36 min, 5.4% amount layering match. Five indicators triggered; clear pass-through evidence.
-   - `TXN000526` (High 80): sender-side recent-inflow forwarding + amount deviation + layering + new recipient; day-time, showing the score does not depend on nighttime.
-   - `TXN000673` (Medium 69): 4 indicators (night, new recipient, forwarding, layering) just below high threshold; listed for review rather than overstated as high.
-   - High-risk account `ACC-100246` (82 High): 4 incoming / 3 outgoing, 93% forwarded, fastest 37 min, 4 distinct senders within 24 h, layering matches, connector position, 10 days old. Account has all expected collector/intermediary evidence.
-   - Fan-in hubs ACC-100668 and ACC-100246 score High; single-chain intermediaries range Medium–High depending on number of supporting indicators (e.g., 70 High for strong 2-hop case; 51–67 Medium where exposure/centrality weaker). This is intentionally evidence-proportional rather than forcing a fixed high-risk share.
-5. **False-positive review:** Ordinary large business payments have matched baselines/repeat recipients and do not score High; new ordinary accounts receive only 4 context points; a nighttime transfer alone scores below 40; new recipients are extremely common (975/1000) and carry only 14 max weight with chronologically computed severity. Medium scores include some ordinary accounts affected by chain-related risk exposure (e.g., chain sources/fan-in participants), which is appropriate investigation prioritisation, not an accusation.
-6. **No forced percentage thresholds:** Classification depends only on documented fixed weights/severities; no quantile or target-rate forcing is used. The distribution above is an observed outcome on the synthetic sample, not an optimization target or accuracy claim.
+## 7. Milestone 2B invariance note
 
-## 6. Determinism, consistency and re-calibration
-
-- Scores depend only on normalized transaction values and `AnalysisConfig`; identical inputs produce identical output (tested). No random seed is needed for scoring; Plotly layout uses fixed seed 42 for display only.
-- Changing analysis settings in the sidebar (night window, rapid window, fast-forward window, layering difference, amount deviation threshold) deterministically reruns the canonical pipeline; Export page and sidebar clearly indicate whether root `results.csv` still matches the current canonical analysis and regenerate on demand.
-- If the organizer CSV becomes available, rerun `scripts/profile_dataset.py` and `scripts/run_pipeline.py --input <organizer.csv>`; review score distribution and representative cases before submission, updating `AnalysisConfig`/weights only with documented reasoning.
+Milestone 2B does **not** change default scoring weights, thresholds, evidence-family decay, risk levels, canonical scores or patterns. It adds evidence packets, AI drafting (validated/read-only), review workflow, reports and optional communities around the existing `AnalysisResult`. Canonical organizer results remain 42 High / 66 Medium / 892 Low transactions, 12 High / 30 Medium / 163 Low accounts, 31 patterns and official `results.csv` SHA-256 `3ed35b6895d7afcef27b5d86de6e6d1ebb2a57645b8041e8f499f6b99dcbfe66`.

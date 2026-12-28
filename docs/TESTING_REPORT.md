@@ -1,81 +1,52 @@
-# Testing Report — TRACE Lite Milestone 1
+# Testing Report — TRACE Lite Release Candidate 1
 
-## 1. Summary
+## 1. Automated suite
 
-- **Automated test suite:** `60 passed` (`pytest`, Python 3.12.3, ~15–16 s including Streamlit AppTest page runs).
-- **Test files:** `tests/test_ingestion.py` (15), `tests/test_features.py` (9), `tests/test_scoring.py` (16), `tests/test_graph.py` (9), `tests/test_exports.py` (8), `tests/test_ui_integration.py` (3), plus shared fixtures in `tests/conftest.py`.
-- **Real-browser QA:** performed with Playwright/Chromium against a live Streamlit server; all pages, filters, links, graph views, invalid upload handling, valid upload handling and export regeneration completed with **0 page errors and 0 console errors** (details in §4).
-- **No accuracy/precision/recall tests** are reported: hidden organizer labels were unavailable and the bundled dataset is synthetic/unlabelled. Tests verify correctness of deterministic mechanics, schema, evidence consistency, graph directions, chains and export integrity.
+Command: `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider`
 
-Run command:
+Final release result: **102 passed in 58.70 s** from a clean release copy using a fresh Python 3.12.3 virtual environment installed only from `requirements.txt` (exact commands/log in `FINAL_RELEASE_REPORT.md`). Suite covers:
+- ingestion/validation/normalization;
+- transaction/account features, FIFO monetary matching, leave-one-out baselines, self-transfer/identical-timestamp semantics, `night_end_hour=24`;
+- deterministic risk scoring boundaries, evidence-family contributions, explanations and forbidden language;
+- graph direction/parallel edges, 1–2 hop neighborhoods, pure-Python weighted PageRank;
+- results.csv schema/completeness/canonical equality and organizer root results;
+- Milestone 2A pattern schema/roles/limitations/overlap, positive/negative controls, row-order invariance, organizer patterns/roles/controls;
+- Milestone 2B publication policy/CLI protection, investigation evidence service, LLM provider adapter/grounding/fallback/provider failures/prompt-injection resistance, review queue, CSV/PDF reports, seven pattern topology visualizations, deterministic community detection, adversarial ambiguity diagnostics, submission validator, UI AppTest;
+- Milestone 3 clean-clone canonical invariance against **tracked regression fixtures** in `tests/fixtures/milestone2a/` (`final_results.csv`, compact canonical `accounts_analysis.csv`, `patterns.json`) — tests do not read ignored audit/handover directories or absolute development paths.
 
-```bash
-.venv/bin/python -m pytest -q
-# ............................................................ [100%]
-# 60 passed in 15.51s
-```
+## 2. Regression fixtures (`tests/fixtures/milestone2a/`)
 
-## 2. Mapping to the 20 required test cases
+| File | Provenance / checksum |
+|---|---|
+| `final_results.csv` | Genuine verified Milestone 2A official results copy; SHA-256 `3ed35b6895d7afcef27b5d86de6e6d1ebb2a57645b8041e8f499f6b99dcbfe66` |
+| `patterns.json` | Genuine verified Milestone 2A 31-pattern baseline copy; SHA-256 `0951da6e2dbad3e3e1b6fc495f38988b6dfe11d58bdf78bb3708de0b02a31418` |
+| `accounts_analysis.csv` | Compact canonical account-score fixture (205 rows) extracted verbatim from genuine Milestone 2A account analysis (`965ad397…`); fixture SHA-256 `4cf61d143c1b7531665767330432ebd063ffe0329927e97cf7289d6e8ce56bd0` |
 
-| # | Required case | Test(s) | Result |
-|---:|---|---|---|
-| 1 | Valid CSV loads all organizer-equivalent transactions | `test_ingestion.py::test_valid_organizer_schema_dataset_loaded_completely` (1,000 accepted, 0 rejected, exact schema) | PASS |
-| 2 | Missing columns clear validation error | `test_ingestion.py::test_missing_required_column_raises_clear_error` (mentions `amount`) | PASS |
-| 3 | Invalid amount (negative) rejected/marked | `test_ingestion.py::test_negative_amount_is_rejected_and_reported`, `test_non_numeric_amount_rejected` | PASS |
-| 4 | Duplicate transaction IDs detected/reported | `test_ingestion.py::test_duplicate_transaction_ids_detected_and_reported` | PASS |
-| 5 | Missing account identifier handled safely | `test_ingestion.py::test_missing_account_identifier_handled_safely` | PASS |
-| 6 | Transaction features match manual calculations | `test_features.py` (amount deviation, nighttime/rapid window, chronological new recipient, fast-forward timing/ratio, layering similarity, coordinated fan-in) | PASS |
-| 7 | Account aggregation known incoming/outgoing stats | `test_features.py::test_account_aggregation_known_values`, `test_account_features_do_not_require_explicit_ftransaction_features` | PASS |
-| 8 | Risk score boundaries 0/39/40/69/70/100 | `test_scoring.py::test_risk_level_boundaries`, `test_risk_level_rejects_out_of_range_scores` | PASS |
-| 9 | Deterministic scoring (same dataset twice) | `test_scoring.py::test_deterministic_scoring_same_data_twice` | PASS |
-| 10 | Explanation validity for known triggered feature | `test_scoring.py::test_explanation_describes_triggered_feature_with_actual_evidence`, `test_every_transaction_and_account_has_1_to_3_reasons_and_ethical_language`, `test_single_weak_indicator_never_produces_high_score`, `test_suspicious_chain_transaction_reaches_high_with_multiple_indicators` | PASS |
-| 11 | Directed graph A→B→C | `test_graph.py::test_directed_graph_preserves_edge_direction` | PASS |
-| 12 | Intermediary chain A→B→C with fast forwarding | `test_graph.py::test_intermediary_chain_detected_with_evidence`; negative controls `test_non_intermediary_with_both_sides_and_partial_forwarding_not_flagged`, `test_slow_forwarding_outside_window_does_not_form_chain` | PASS |
-| 13 | Two-hop neighborhood | `test_graph.py::test_two_hop_neighborhood_extraction` | PASS |
-| 14 | Multiple transactions between same accounts preserved | `test_graph.py::test_multiple_transactions_between_same_accounts_are_preserved` | PASS |
-| 15 | results.csv schema exactly two columns | `test_exports.py::test_results_csv_schema_exact_two_columns`, `test_results_csv_bytes_match_written_file` | PASS |
-| 16 | results.csv completeness (1,000 rows) | `test_exports.py::test_results_csv_completeness_one_row_per_valid_transaction`, `test_root_results_csv_exists_and_is_valid_for_sample` | PASS |
-| 17 | results.csv consistency with canonical results | `test_exports.py::test_results_csv_consistency_with_canonical_scores_exact`, `test_generate_results_csv_refuses_invalid_canonical_frame` | PASS |
-| 18 | Empty dataset controlled error | `test_ingestion.py::test_empty_dataset_and_header_only_file_raise_controlled_errors`, `test_all_rows_invalid_raises_controlled_empty_dataset_error` | PASS |
-| 19 | Graph with isolated accounts valid | `test_graph.py::test_graph_with_isolated_accounts_remains_valid` | PASS |
-| 20 | UI integration all sections no uncaught exceptions | `test_ui_integration.py::test_ui_starts_and_all_sections_navigate_without_exceptions`, `test_ui_uploaded_dataset_flow_via_canonical_pipeline`, `test_ui_invalid_upload_shows_controlled_error_not_traceback`; plus live-browser QA in §4 | PASS |
+The fixture README documents provenance/checksums. Fixtures were not regenerated from the current implementation.
 
-Additional tests beyond the 20 required cases:
+## 3. Key invariants asserted
 
-- Ingestion: column header normalization (`Transaction ID` → `transaction_id`), unexpected channel warning (`crypto`), missing city/age warnings, missing channel rejection, invalid timestamp rejection, negative age rejection, naive timestamp preservation, timezone-aware conversion consistency, file size limit, binary content rejection.
-- Features: single-outgoing sender baseline neutral (no false deviation), fast-forward negative tests for slow and small transfers, row-order invariance of chronological new-recipient computation.
-- Scoring: score clamping and `score_from_indicators` exact arithmetic, weights property (`top two weights sum < 70`), account score not simply max transaction risk, all scores bounds/integer/level consistency, forbidden accusatory phrases absent.
-- Graph: chain record integrity and edge attributes include canonical risk attributes.
-- Export: validation rejects extra column, wrong header, wrong delimiter, missing row, duplicate IDs, out-of-range/non-numeric scores, score mismatch, missing file; atomic regeneration checked; root file checked for exact header/data row counts.
+- Organizer dataset checksum `f57d66c7…ce6ef98` unchanged; official results checksum `3ed35b68…bfe66` unchanged.
+- Canonical transaction scores identical to tracked Milestone 2A fixture (`0` mismatches); levels **42 High / 66 Medium / 892 Low**.
+- Canonical account scores/levels identical to tracked compact account fixture (`0` mismatches); levels **12 High / 30 Medium / 163 Low**.
+- All 31 patterns identical IDs/types/membership/strength/explanation/limitations; 116 unique pattern transactions; 15 linear chains; 29 intermediaries; 15 communities (Milestone 2B structural addition; never affects scores).
+- Shuffled organizer row order yields identical tx/account features/scores/roles/chains/patterns.
+- Effective contribution sum reconstructs canonical integer scores exactly; family decay 50% verified.
+- Publication protection: sample/arbitrary uploads/custom config/non-default outputs cannot overwrite official `results.csv` or `data/processed`; failed validation leaves existing file unchanged; official CLI command validates atomically.
+- Risk scores/patterns use cautious non-accusatory wording; prohibited definitive fraud/guilt claims rejected in text/AI output; AI grounding rejects unknown IDs, score overrides, prohibited claims; deterministic fallback works with no key; external AI gated by consent + verified organizer dataset.
 
-## 3. Fixtures and determinism
+## 4. Synthetic validation & diagnostics
 
-- `tests/conftest.py` builds small raw CSV fixtures through the real `ingest_transactions` pipeline and a session-scoped canonical `sample_result = run_pipeline(data/sample_transactions.csv)`.
-- Determinism is verified by running the full pipeline twice and comparing transaction/account risk scores/levels and chain sequences for exact equality.
-- Tests do not modify original data or root `results.csv` (export tests write to `tmp_path`; the root check is read-only).
+- **Milestone 2A scenarios:** 20/20 pass (positive typologies + negative controls); scoring methods compared, sensitivity (21 configs) and ablation artifacts retained in development archives; `scripts/m2a_validation.py` default baseline now uses the tracked fixture.
+- **Milestone 2B adversarial diagnostics (`scripts/m2b_diagnostics.py`):** 7 documented ambiguity scenarios — equal-amount merchant collections (coordinated_amount), same-day installments (repeated_transfer), payroll split, circular settlement/refund (can reach High), amount-matched unrelated (no patterns), sparse-history accounts (no deviation claim), overlapping aggregation/split hub. Production scores deliberately not recalibrated; false-positive mechanisms and remaining ambiguity reported honestly. Synthetic validation is **not** organizer-dataset accuracy.
 
-## 4. Live browser QA (manual automated run)
+## 5. Browser QA
 
-Tools: Streamlit server on `127.0.0.1:8501` + Playwright Chromium headless (`--no-sandbox`) at viewport 1440×1100/1150. The gstack `browse` helper could not launch Chromium in this environment due to a Chromium sandbox failure, so the locally installed Playwright module was used directly.
+Milestone 2B live Playwright QA (recorded in development handover, not required runtime): **26 passed, 1 skipped (live LLM unavailable without API key), 0 failed; 0 page errors; 0 console errors; 19 screenshots**, primary 1440×950 + narrower 1024×768. Verified default organizer load, upload/invalid upload, overview, transaction/account investigation, 1/2-hop networks, linear/circular/aggregation/split pattern graphs, timeline, community view, copilot deterministic brief/follow-up, provider-failure fallback, mark-for-review, queue status/note, CSV/PDF reports, official results download checksum, export lock, dataset-switch isolation.
 
-Verified flows and evidence:
+Final clean-release browser smoke verification (fresh venv, clean directory): **9/9 checks passed, 0 page errors, 0 console errors** — default organizer metrics, explicit CSV upload (small valid CSV), explicit organizer CSV upload, transaction T000619, account ACC0005, network pattern topology, copilot deterministic fallback without key, Export root CURRENT & VALID, invalid-upload controlled error. Full log in `FINAL_RELEASE_REPORT.md`.
 
-1. **Initial load (bundled sample):** title “Investigation Overview”, 7 metric cards, 4 Plotly charts render (`risk level distribution`, `amount distribution` with log-binned bars, `activity and volume over time`, `channel distribution`); 0 page/console errors.
-2. **Navigation:** clicked every sidebar page (Overview, Transaction Analysis, Account Investigation, Network Analysis, Export) — all render expected titles/sections, no exceptions.
-3. **Transactions:** search `TXN000250` returns the matching high-risk transaction; filtered table/filters and detail panel show score, reasons, indicator breakdown and raw evidence.
-4. **Account Investigation:** search `ACC-100246`, shows High 82/100, 4 incoming / 3 outgoing, 201,800 KZT received, 187,700 KZT sent, 93% forwarded volume, 7 counterparties, reasons, indicator table.
-5. **Account → Network link:** button “Open in Network Analysis →” navigates to Network Analysis with `ACC-100246` selected; graph shows 8 nodes / 7 edges with directed arrows, risk-coloured nodes (center red high-risk), legend, and hover markers.
-6. **Network interactions:** 2-hop toggle works; “Medium/high-risk subgraph” view renders (79 accounts, 62 transactions scored ≥40); “Open Account Investigation →” callback navigates back to the selected account; chain section shows CHAIN-001 details, chain graph and hop evidence table.
-7. **Invalid upload:** uploaded CSV missing `amount` → controlled “Dataset could not be analysed” screen with explicit missing-column message and schema hint; no crash or traceback.
-8. **Valid upload:** uploaded 3-row valid CSV (`valid_small.csv`) → sidebar shows “Uploaded dataset · valid_small.csv · Accepted: 3 · Rejected: 0 · Accounts: 5 · Chains: 1”; Overview updates to 3 transactions; Network shows ACC-B High 72/100 and 1 chain; Export correctly warns root `results.csv` is stale relative to the uploaded dataset.
-9. **Export:** on default sample, clicked “Generate / regenerate root results.csv” → success message “Validated and wrote … — 1000 rows, scores match canonical analysis.” Root status badge “CURRENT & VALID”; in-memory validation shows 5 PASS checks.
-10. **Visual checks:** reviewed screenshots of Overview, Transactions, Account Investigation, Network neighborhood, chain visualization, Export, invalid upload error. Found and fixed during QA: empty HTML wrapper boxes around indicator tables, transient initial static-chunk load failure (resolved by normal page load; not reproducible after server warm-up), log-axis histogram rendering empty (replaced with precomputed log-binned bar chart), time-chart legend/title overlap (spacing fixed), chain plot label padding.
+## 6. Submission validator
 
-Screenshots were saved under `/tmp/opencode/qa*.png` for the QA session; they are not part of the repository.
-
-## 5. Known testing gaps / limitations
-
-- The organizer dataset and hidden labels were absent, so tests validate the full pipeline on the bundled synthetic sample and independent small fixtures; no organizer accuracy can be measured or claimed.
-- Browser upload automation is not part of `pytest` (performed separately with Playwright); automated app-shell tests use Streamlit `AppTest` for all page navigation and canonical upload-pipeline simulation.
-- No load/performance regression test for very large datasets; 1,000-row analysis completes in ~1.1–3.1 s cold/warm UI cache and is comfortably within requirements.
-- Streamlit requires a server restart/cache refresh to pick up Python module edits during development; normal user workflow is unaffected.
+Command: `.venv/bin/python scripts/validate_submission.py`
+Result: **PASS 15/15** (organizer checksum, official results schema/IDs/integer scores/checksum/canonical equality, canonical export checksum, required files, README, requirements, no accidental credential files, official processed summary). Read-only: never regenerates/repairs official files.

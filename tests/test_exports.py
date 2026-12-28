@@ -77,7 +77,7 @@ def test_validation_detects_extra_column_wrong_header_and_wrong_delimiter():
         assert report["issues"]
 
 
-def test_validation_detects_missing_duplicate_out_of_range_and_score_mismatch():
+def test_validation_detects_missing_duplicate_out_of_range_and_score_mismatch(tmp_path):
     ids = ["T1", "T2"]
     scores = [10, 80]
     # Missing row
@@ -104,7 +104,7 @@ def test_validation_detects_missing_duplicate_out_of_range_and_score_mismatch():
     )
     assert r["valid"] is False and r["scores_match_canonical"] is False
     # Missing file
-    r = validate_results_csv("/tmp/does-not-exist-trace-results.csv")
+    r = validate_results_csv(tmp_path / "does-not-exist-trace-results.csv")
     assert r["valid"] is False
 
 
@@ -123,12 +123,40 @@ def test_generate_results_csv_refuses_invalid_canonical_frame(tmp_path, sample_r
         generate_results_csv(empty, tmp_path / "empty.csv")
 
 
-def test_root_results_csv_exists_and_is_valid_for_sample(repo_root: Path, sample_result):
+def test_root_results_csv_exists_and_matches_organizer_canonical_analysis(
+    repo_root: Path, organizer_result
+):
     root_file = repo_root / "results.csv"
     assert root_file.exists(), "Root results.csv must be present"
-    report = validate_canonical_against_file(sample_result.transactions, root_file)
+    report = validate_canonical_against_file(
+        organizer_result.transactions, root_file
+    )
     assert report["valid"] is True, report["issues"]
     assert report["row_count"] == 1000
+    assert report["columns_exact"] is True
+    assert report["scores_in_range"] is True
+    assert report["scores_match_canonical"] is True
+    assert report["ids_match_canonical"] is True
     lines = root_file.read_text(encoding="utf-8").splitlines()
     assert lines[0] == "transaction_id,risk_score"
     assert len(lines) == 1001
+    # Every organizer ID is represented with integer scores 0-100.
+    ids = [line.split(",")[0] for line in lines[1:]]
+    scores = [int(line.split(",")[1]) for line in lines[1:]]
+    assert set(ids) == {
+        str(x) for x in organizer_result.transactions["transaction_id"]
+    }
+    assert all(0 <= s <= 100 for s in scores)
+
+
+def test_organizer_canonical_results_export_is_deterministic(
+    tmp_path, organizer_result
+):
+    out = tmp_path / "organizer_results.csv"
+    report = generate_results_csv(organizer_result.transactions, out)
+    assert report["valid"] is True
+    assert report["row_count"] == 1000
+    report_again = validate_canonical_against_file(
+        organizer_result.transactions, out
+    )
+    assert report_again["valid"] is True

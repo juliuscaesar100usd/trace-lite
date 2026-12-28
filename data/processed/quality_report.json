@@ -1,5 +1,5 @@
 {
-  "source_name": "sample_transactions.csv",
+  "source_name": "transactions.csv",
   "quality": {
     "total_rows": 1000,
     "accepted_rows": 1000,

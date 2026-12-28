@@ -2,19 +2,23 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-from components.theme import format_int, format_kzt, render_disclaimer, section_title
+from components.theme import esc, format_int, format_kzt, render_disclaimer, section_title
 from core.exceptions import ExportValidationError
 from services.analysis_service import AnalysisResult
 from services.export_service import (
-    generate_results_csv,
     results_csv_bytes,
     validate_canonical_against_file,
     validate_results_csv,
+)
+from services.publication_policy import (
+    PublicationPolicyError,
+    publish_official_results,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +30,11 @@ def _status_pill(ok: bool, ok_text: str = "PASS", bad_text: str = "CHECK") -> st
     return f'<span class="trace-status-pill {cls}">{ok_text if ok else bad_text}</span>'
 
 
-def render_exports(result: AnalysisResult) -> None:
+def render_exports(
+    result: AnalysisResult,
+    can_publish_root: bool = False,
+    source_bytes: bytes | None = None,
+) -> None:
     tx = result.transactions
     st.markdown(
         '<div class="trace-page-title">Export</div>'
@@ -49,7 +57,7 @@ def render_exports(result: AnalysisResult) -> None:
     st.markdown(
         f'<div class="trace-note">Scores shown in the dashboard and written to '
         f'<code>results.csv</code> come from the same canonical analysis result. '
-        f'Current dataset: <b>{result.source_name}</b> · '
+        f'Current dataset: <b>{esc(result.source_name)}</b> · '
         f'{format_int(len(tx))} transactions · '
         f'root file: <code>{ROOT_RESULTS}</code>.</div>',
         unsafe_allow_html=True,
@@ -57,23 +65,45 @@ def render_exports(result: AnalysisResult) -> None:
 
     col_a, col_b = st.columns([1.15, 1.0])
     with col_a:
-        section_title("Generate results.csv")
+        section_title("Publish / download results.csv")
         st.write(
-            "The root-level `results.csv` must be regenerated from the canonical "
-            "pipeline whenever the input dataset or analysis configuration changes."
+            "Download always exports the exact canonical CSV for the currently "
+            "loaded dataset and configuration. Publishing to the root "
+            "`results.csv` is **protected**: it is enabled only for the "
+            "organizer `transactions.csv` dataset with the default analysis "
+            "configuration, and requires explicit confirmation."
+        )
+        if not can_publish_root:
+            st.info(
+                "Root publishing is locked for uploaded datasets or non-default "
+                "settings. Switch to the organizer default dataset and default "
+                "settings to publish, or use Download results.csv below."
+            )
+        confirm = st.checkbox(
+            "I confirm overwriting root results.csv with this canonical analysis",
+            key="export_confirm_overwrite_root",
+            disabled=not can_publish_root,
         )
         if st.button(
             "Generate / regenerate root results.csv",
             key="export_generate_root",
             type="primary",
+            disabled=not (can_publish_root and confirm),
         ):
             try:
-                report = generate_results_csv(tx, ROOT_RESULTS)
+                report = publish_official_results(
+                    tx,
+                    result.config,
+                    source_bytes=source_bytes,
+                    explicit_intent=confirm,
+                    write_processed=False,
+                )
                 st.session_state["export_message"] = (
                     f"Validated and wrote {report['path']} — "
-                    f"{report['row_count']} rows, scores match canonical analysis."
+                    f"{report['row_count']} rows, scores match canonical analysis "
+                    f"(sha256 {report['sha256']})."
                 )
-            except ExportValidationError as exc:
+            except (ExportValidationError, PublicationPolicyError) as exc:
                 st.session_state["export_message"] = f"Export validation failed: {exc}"
         if st.session_state.get("export_message"):
             msg = st.session_state["export_message"]
@@ -108,11 +138,15 @@ def render_exports(result: AnalysisResult) -> None:
                     "risk_score",
                     "risk_level",
                     "triggered_features",
+                    "pattern_ids",
                     "explanation",
                 ]
             ].copy()
             tx_export["triggered_features"] = tx_export["triggered_features"].map(
                 lambda x: "; ".join(list(x))
+            )
+            tx_export["pattern_ids"] = tx_export["pattern_ids"].map(
+                lambda x: "; ".join(list(x)) if isinstance(x, (list, tuple)) else str(x)
             )
             st.download_button(
                 "Download transactions_with_risk.csv",
@@ -126,6 +160,8 @@ def render_exports(result: AnalysisResult) -> None:
                     "account",
                     "risk_score",
                     "risk_level",
+                    "primary_role",
+                    "account_roles",
                     "incoming_count",
                     "outgoing_count",
                     "total_received",
@@ -133,11 +169,18 @@ def render_exports(result: AnalysisResult) -> None:
                     "unique_counterparties",
                     "potential_intermediary",
                     "triggered_features",
+                    "pattern_ids",
                     "explanation",
                 ]
             ].copy()
             acc_export["triggered_features"] = acc_export["triggered_features"].map(
                 lambda x: "; ".join(list(x))
+            )
+            acc_export["account_roles"] = acc_export["account_roles"].map(
+                lambda x: "; ".join(list(x)) if isinstance(x, (list, tuple)) else str(x)
+            )
+            acc_export["pattern_ids"] = acc_export["pattern_ids"].map(
+                lambda x: "; ".join(list(x)) if isinstance(x, (list, tuple)) else str(x)
             )
             st.download_button(
                 "Download accounts_with_risk.csv",
@@ -146,9 +189,24 @@ def render_exports(result: AnalysisResult) -> None:
                 mime="text/csv",
                 key="export_download_accounts_enriched",
             )
+            if result.patterns:
+                st.download_button(
+                    "Download patterns.json",
+                    data=json.dumps(
+                        result.patterns, indent=2, ensure_ascii=False, default=str
+                    ).encode("utf-8"),
+                    file_name="patterns.json",
+                    mime="application/json",
+                    key="export_download_patterns",
+                )
+                st.download_button(
+                    "Download patterns.csv",
+                    data=result.patterns_df.to_csv(index=False).encode("utf-8"),
+                    file_name="patterns.csv",
+                    mime="text/csv",
+                    key="export_download_patterns_csv",
+                )
             if result.chains:
-                import json
-
                 st.download_button(
                     "Download chains.json",
                     data=json.dumps(
@@ -207,10 +265,17 @@ def render_exports(result: AnalysisResult) -> None:
     )
     if not root_ok:
         issues = root_report.get("issues", [])
-        st.warning(
-            "Root results.csv does not currently match the loaded canonical analysis. "
-            + (" ".join(issues[:3]) if issues else "Click 'Generate / regenerate root results.csv'.")
-        )
+        if can_publish_root:
+            st.warning(
+                "Root results.csv does not currently match the loaded canonical analysis. "
+                + (" ".join(issues[:3]) if issues else "Confirm and publish above.")
+            )
+        else:
+            st.info(
+                "The loaded analysis differs from the protected root results.csv. "
+                "Root publishing is disabled for this dataset/configuration; use "
+                "Download results.csv above."
+            )
 
     section_title("results.csv preview (first 15 rows)")
     preview_lines = content.decode("utf-8").splitlines()[:16]

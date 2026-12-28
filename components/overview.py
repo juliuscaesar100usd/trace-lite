@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
@@ -18,6 +19,7 @@ from components.theme import (
 )
 from core.constants import RISK_COLORS, RISK_LEVEL_ORDER
 from services.analysis_service import AnalysisResult, compute_overview_metrics
+from services.review_queue import queue_for_result
 
 
 def _style(fig: go.Figure, height: int = 320) -> go.Figure:
@@ -53,11 +55,11 @@ def render_overview(result: AnalysisResult) -> None:
 
     if result.source_name == "sample_transactions.csv":
         st.markdown(
-            '<div class="trace-note"><b>Bundled synthetic sample dataset is loaded.</b> '
-            'The organizer CSV was not present in the workspace, so this demo uses '
-            'the deterministic 1,000-row synthetic sample (documented schema). '
-            'Upload the organizer CSV in the sidebar to analyse it with the exact '
-            'same pipeline and regenerate <code>results.csv</code>.</div>',
+            '<div class="trace-note"><b>Bundled synthetic demo sample is loaded.</b> '
+            'This is the deterministic 1,000-row synthetic sample (documented schema), '
+            'not the organizer dataset. Upload a CSV in the sidebar or place the '
+            'organizer <code>transactions.csv</code> at the repository root to analyse '
+            'it with the exact same canonical pipeline.</div>',
             unsafe_allow_html=True,
         )
 
@@ -110,11 +112,97 @@ def render_overview(result: AnalysisResult) -> None:
             metric_card(
                 "Suspicious chains",
                 format_int(metrics["suspicious_chains"]),
-                "Evidence-backed intermediary paths",
+                "Linear temporal-flow paths (other patterns below)",
+                tone="medium",
+            ),
+            metric_card(
+                "Detected patterns",
+                format_int(metrics.get("patterns_detected", len(result.patterns))),
+                ", ".join(
+                    f"{k}: {v}"
+                    for k, v in sorted(metrics.get("patterns_by_type", {}).items())
+                )
+                or "No pattern detected",
                 tone="medium",
             ),
         ]
     )
+
+    # --- Quick investigation workflow launch ----------------------------
+    section_title("Investigation workflow: Detect → Explain → Investigate → Trace → Review → Report")
+    top_tx_row = tx.sort_values(
+        ["risk_score", "transaction_id"], ascending=[False, True], kind="mergesort"
+    ).iloc[0]
+    top_acct_row = accounts.sort_values(
+        ["risk_score", "account"], ascending=[False, True], kind="mergesort"
+    ).iloc[0]
+    _workflow_cols = st.columns([2.2, 1.0, 1.0, 1.0, 1.0])
+    selected_case_col = _workflow_cols[0]
+    btn_cols = _workflow_cols[1:]
+    with selected_case_col:
+        st.caption(
+            f"Top canonical cases: transaction {top_tx_row['transaction_id']} "
+            f"({top_tx_row['risk_level']} {int(top_tx_row['risk_score'])}/100) · "
+            f"account {top_acct_row['account']} ({top_acct_row['risk_level']} "
+            f"{int(top_acct_row['risk_score'])}/100) · "
+            f"patterns {len(result.patterns)} · communities {len(result.communities)} · "
+            f"queued items {len(queue_for_result(st.session_state, result))}"
+        )
+
+    def _goto_tx(tid: str) -> None:
+        st.session_state["nav_page"] = "Transaction Analysis"
+        st.session_state["tx_search"] = str(tid)
+        st.session_state["tx_min_score"] = 0
+        st.session_state["tx_account"] = "All accounts"
+        st.session_state["tx_levels"] = ["High", "Medium", "Low"]
+        st.session_state.pop("tx_channels", None)
+        st.session_state["tx_detail_select"] = str(tid)
+
+    def _goto_acct(acct: str) -> None:
+        st.session_state["nav_page"] = "Account Investigation"
+        st.session_state["account_search"] = ""
+        st.session_state["account_detail_select"] = str(acct)
+
+    def _goto_copilot(etype: str, eid: str) -> None:
+        st.session_state["nav_page"] = "Investigation Copilot"
+        st.session_state["copilot_request_type"] = etype
+        st.session_state["copilot_request_id"] = str(eid)
+
+    def _goto_review() -> None:
+        st.session_state["nav_page"] = "Review Queue"
+
+    with btn_cols[0]:
+        st.button(
+            "Open top tx →",
+            on_click=_goto_tx,
+            args=(str(top_tx_row["transaction_id"]),),
+            key="overview_open_top_tx",
+            width="stretch",
+        )
+    with btn_cols[1]:
+        st.button(
+            "Open top account →",
+            on_click=_goto_acct,
+            args=(str(top_acct_row["account"]),),
+            key="overview_open_top_acct",
+            width="stretch",
+        )
+    with btn_cols[2]:
+        st.button(
+            "Open Copilot →",
+            on_click=_goto_copilot,
+            args=("transaction", str(top_tx_row["transaction_id"])),
+            key="overview_open_copilot",
+            type="primary",
+            width="stretch",
+        )
+    with btn_cols[3]:
+        st.button(
+            "Review Queue →",
+            on_click=_goto_review,
+            key="overview_open_review",
+            width="stretch",
+        )
 
     # --- Charts: risk, amount, time, channel ----------------------------
     row1_col1, row1_col2 = st.columns(2)
@@ -266,6 +354,7 @@ def render_overview(result: AnalysisResult) -> None:
                     "account",
                     "risk_score",
                     "risk_level",
+                    "primary_role",
                     "incoming_count",
                     "outgoing_count",
                     "potential_intermediary",
@@ -290,6 +379,7 @@ def render_overview(result: AnalysisResult) -> None:
                         "Risk score", min_value=0, max_value=100, format="%d"
                     ),
                     "risk_level": "Risk level",
+                    "primary_role": "Primary role",
                     "incoming_count": "In",
                     "outgoing_count": "Out",
                     "potential_intermediary": "Intermediary?",
@@ -297,11 +387,42 @@ def render_overview(result: AnalysisResult) -> None:
                 },
             )
 
+    if result.patterns:
+        section_title("Detected patterns by type")
+        pattern_rows = []
+        for ptype, grp in result.patterns_df.groupby("pattern_type", sort=True):
+            pattern_rows.append(
+                {
+                    "Pattern type": str(ptype),
+                    "Count": int(len(grp)),
+                    "Max pattern risk": int(grp["pattern_risk_score"].max()) if grp["pattern_risk_score"].notna().any() else None,
+                    "Max strength": round(float(grp["strength"].max()), 2),
+                    "Example pattern": str(grp.iloc[0]["pattern_id"]),
+                }
+            )
+        st.dataframe(
+            pd.DataFrame(pattern_rows),
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Max pattern risk": st.column_config.ProgressColumn(
+                    "Max pattern risk", min_value=0, max_value=100, format="%d"
+                ),
+            },
+        )
+        st.caption(
+            "Patterns combine behavioral detectors (repeated transfers, coordinated "
+            "amounts, takeover-like bursts) and temporal network detectors (linear, "
+            "circular, aggregation, split). Open Network Analysis for evidence, "
+            "overlap and limitations."
+        )
+
     section_title("Detected suspicious chains")
     if len(result.chains_df):
         chains_show = result.chains_df[
             [
                 "chain_id",
+                "pattern_id",
                 "chain_risk_score",
                 "length",
                 "account_sequence",
@@ -320,6 +441,7 @@ def render_overview(result: AnalysisResult) -> None:
             height=250,
             column_config={
                 "chain_id": "Chain",
+                "pattern_id": "Pattern",
                 "chain_risk_score": st.column_config.ProgressColumn(
                     "Chain risk", min_value=0, max_value=100, format="%d"
                 ),
@@ -336,10 +458,11 @@ def render_overview(result: AnalysisResult) -> None:
         )
         st.caption(
             f"Showing {min(6, len(result.chains_df))} of {len(result.chains_df)} chains. "
-            "Open Network Analysis for chain evidence and graphs."
+            "Open Network Analysis for chain/pattern evidence and graphs."
         )
     else:
         st.info(
-            "No supported intermediary chains were detected in this dataset. "
-            "This is not proof that no suspicious activity exists."
+            "No supported linear intermediary chains were detected in this dataset. "
+            "Other pattern types are shown above; this is not proof that no "
+            "suspicious activity exists."
         )

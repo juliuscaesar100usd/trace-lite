@@ -57,3 +57,16 @@ def sample_path() -> Path:
 @pytest.fixture(scope="session")
 def sample_result(sample_path: Path):
     return run_pipeline(sample_path)
+
+
+@pytest.fixture(scope="session")
+def organizer_path() -> Path:
+    path = ROOT / "transactions.csv"
+    if not path.exists():
+        pytest.skip("Organizer transactions.csv dataset is unavailable in this checkout.")
+    return path
+
+
+@pytest.fixture(scope="session")
+def organizer_result(organizer_path: Path):
+    return run_pipeline(organizer_path)

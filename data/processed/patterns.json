@@ -1,0 +1,4006 @@
+[
+  {
+    "pattern_id": "PAT-LIN-010",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0007",
+      "ACC0018",
+      "ACC0005",
+      "ACC0188"
+    ],
+    "transaction_ids": [
+      "T000758",
+      "T000762",
+      "T000768"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0007",
+        "receiver_account": "ACC0018",
+        "transaction_id": "T000758",
+        "amount": 211900.0,
+        "timestamp": "2026-11-24 16:30:19"
+      },
+      {
+        "sender_account": "ACC0018",
+        "receiver_account": "ACC0005",
+        "transaction_id": "T000762",
+        "amount": 209800.0,
+        "timestamp": "2026-11-24 17:40:30"
+      },
+      {
+        "sender_account": "ACC0005",
+        "receiver_account": "ACC0188",
+        "transaction_id": "T000768",
+        "amount": 207700.0,
+        "timestamp": "2026-11-24 19:37:14"
+      }
+    ],
+    "timestamps": [
+      "2026-11-24 16:30:19",
+      "2026-11-24 17:40:30",
+      "2026-11-24 19:37:14"
+    ],
+    "amounts": [
+      211900.0,
+      209800.0,
+      207700.0
+    ],
+    "start_time": "2026-11-24 16:30:19",
+    "end_time": "2026-11-24 19:37:14",
+    "duration_minutes": 186.92,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.01001,
+      "amount_range_relative": 0.019821,
+      "min_amount": 207700.0,
+      "max_amount": 211900.0,
+      "total_amount": 629400.0,
+      "retention_ratio": 0.980179,
+      "distinct_senders": 3,
+      "distinct_receivers": 3
+    },
+    "strength": 0.945,
+    "roles": {
+      "ACC0007": [
+        "source"
+      ],
+      "ACC0018": [
+        "intermediary"
+      ],
+      "ACC0005": [
+        "intermediary"
+      ],
+      "ACC0188": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 3 transfers from ACC0007 to ACC0188 via 2 intermediary account(s) (ACC0018, ACC0005) within 187 minutes; amounts moved from 211,900 KZT to 207,700 KZT (retention 98% where applicable; maximum relative difference between consecutive hops 1.0%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-CIR-002"
+      ],
+      "shared_transaction_ids": [
+        "T000758",
+        "T000762",
+        "T000768"
+      ]
+    },
+    "supporting_evidence": {
+      "hop_count": 3,
+      "intermediary_accounts": [
+        "ACC0018",
+        "ACC0005"
+      ],
+      "max_relative_difference": 0.01001,
+      "retention_ratio": 0.980179,
+      "duration_minutes": 186.92,
+      "avg_hop_minutes": 93.46,
+      "max_hop_minutes": 116.73,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 100.0,
+    "max_account_risk": 87,
+    "pattern_risk_score": 96,
+    "rank": 1
+  },
+  {
+    "pattern_id": "PAT-CIR-002",
+    "pattern_type": "circular",
+    "pattern_label": "Circular flow",
+    "accounts": [
+      "ACC0188",
+      "ACC0007",
+      "ACC0018",
+      "ACC0005"
+    ],
+    "transaction_ids": [
+      "T000755",
+      "T000758",
+      "T000762",
+      "T000768"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0188",
+        "receiver_account": "ACC0007",
+        "transaction_id": "T000755",
+        "amount": 214000.0,
+        "timestamp": "2026-11-24 15:36:38"
+      },
+      {
+        "sender_account": "ACC0007",
+        "receiver_account": "ACC0018",
+        "transaction_id": "T000758",
+        "amount": 211900.0,
+        "timestamp": "2026-11-24 16:30:19"
+      },
+      {
+        "sender_account": "ACC0018",
+        "receiver_account": "ACC0005",
+        "transaction_id": "T000762",
+        "amount": 209800.0,
+        "timestamp": "2026-11-24 17:40:30"
+      },
+      {
+        "sender_account": "ACC0005",
+        "receiver_account": "ACC0188",
+        "transaction_id": "T000768",
+        "amount": 207700.0,
+        "timestamp": "2026-11-24 19:37:14"
+      }
+    ],
+    "timestamps": [
+      "2026-11-24 15:36:38",
+      "2026-11-24 16:30:19",
+      "2026-11-24 17:40:30",
+      "2026-11-24 19:37:14"
+    ],
+    "amounts": [
+      214000.0,
+      211900.0,
+      209800.0,
+      207700.0
+    ],
+    "start_time": "2026-11-24 15:36:38",
+    "end_time": "2026-11-24 19:37:14",
+    "duration_minutes": 240.6,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.01001,
+      "amount_range_relative": 0.029439,
+      "min_amount": 207700.0,
+      "max_amount": 214000.0,
+      "total_amount": 843400.0,
+      "retention_ratio": 0.970561,
+      "distinct_senders": 4,
+      "distinct_receivers": 4
+    },
+    "strength": 0.9384,
+    "roles": {
+      "ACC0188": [
+        "circular"
+      ],
+      "ACC0007": [
+        "circular"
+      ],
+      "ACC0018": [
+        "circular"
+      ],
+      "ACC0005": [
+        "circular"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Circular flow ACC0188 → ACC0007 → ACC0018 → ACC0005 → ACC0188 across 4 transfers (T000755, T000758, T000762, T000768) within 241 minutes; amounts moved from 214,000 KZT back to 207,700 KZT (retention 97.1%, maximum relative difference between consecutive hops 1.0%). Round-trip timing and amount consistency is consistent with possible circular movement / layering; it is not proof of illicit intent.",
+    "limitations": "Round-trip timing and amount consistency is consistent with circular movement but can also arise from refunds, netting or settlement; not proof of layering.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-LIN-010"
+      ],
+      "shared_transaction_ids": [
+        "T000758",
+        "T000762",
+        "T000768"
+      ]
+    },
+    "supporting_evidence": {
+      "hop_count": 4,
+      "duration_minutes": 240.6,
+      "max_hop_minutes": 116.73,
+      "max_relative_difference": 0.01001,
+      "retention_ratio": 0.970561,
+      "loop_close_amount_ratio": 1.030332,
+      "hop_amount_ratios": [
+        0.990187,
+        0.99009,
+        0.98999,
+        1.030332
+      ],
+      "cycle_min_length": 3,
+      "cycle_max_length": 6,
+      "cycle_max_hop_hours": 24.0,
+      "cycle_max_duration_hours": 24.0,
+      "amount_ratio_bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 99.75,
+    "max_account_risk": 87,
+    "pattern_risk_score": 96,
+    "rank": 2
+  },
+  {
+    "pattern_id": "PAT-SPL-004",
+    "pattern_type": "split",
+    "pattern_label": "Split-flow distribution",
+    "accounts": [
+      "ACC0217",
+      "ACC0223",
+      "ACC0043",
+      "ACC0064",
+      "ACC0104"
+    ],
+    "transaction_ids": [
+      "T000803",
+      "T000804",
+      "T000805",
+      "T000806"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0217",
+        "receiver_account": "ACC0223",
+        "transaction_id": "T000803",
+        "amount": 900000.0,
+        "timestamp": "2026-11-25 13:14:47"
+      },
+      {
+        "sender_account": "ACC0223",
+        "receiver_account": "ACC0043",
+        "transaction_id": "T000804",
+        "amount": 268000.0,
+        "timestamp": "2026-11-25 13:25:15"
+      },
+      {
+        "sender_account": "ACC0223",
+        "receiver_account": "ACC0064",
+        "transaction_id": "T000805",
+        "amount": 295000.0,
+        "timestamp": "2026-11-25 13:31:07"
+      },
+      {
+        "sender_account": "ACC0223",
+        "receiver_account": "ACC0104",
+        "transaction_id": "T000806",
+        "amount": 310000.0,
+        "timestamp": "2026-11-25 13:38:19"
+      }
+    ],
+    "timestamps": [
+      "2026-11-25 13:14:47",
+      "2026-11-25 13:25:15",
+      "2026-11-25 13:31:07",
+      "2026-11-25 13:38:19"
+    ],
+    "amounts": [
+      900000.0,
+      268000.0,
+      295000.0,
+      310000.0
+    ],
+    "start_time": "2026-11-25 13:14:47",
+    "end_time": "2026-11-25 13:38:19",
+    "duration_minutes": 23.53,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.702222,
+      "amount_range_relative": 0.702222,
+      "min_amount": 268000.0,
+      "max_amount": 900000.0,
+      "total_amount": 1773000.0,
+      "retention_ratio": 0.344444,
+      "distinct_senders": 2,
+      "distinct_receivers": 4
+    },
+    "strength": 0.9925,
+    "roles": {
+      "ACC0217": [
+        "source"
+      ],
+      "ACC0223": [
+        "distribution"
+      ],
+      "ACC0043": [
+        "destination"
+      ],
+      "ACC0064": [
+        "destination"
+      ],
+      "ACC0104": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Split-flow: ACC0223 received 900,000 KZT from ACC0217 (transaction T000803) and FIFO-matched 873,000 KZT (97%) across 3 outgoing transfer(s) to 3 recipient(s) (ACC0043, ACC0064, ACC0104) within 24 minutes (outflows totaling 873,000 KZT). This allocation hypothesis is consistent with possible split-flow distribution, not proof of fund flow or illicit intent.",
+    "limitations": "Split-flow links one or more matched inflows to multiple outflows as an allocation hypothesis; legitimate treasury or payroll disbursement can produce similar shapes.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-LIN-012",
+        "PAT-LIN-013",
+        "PAT-LIN-014"
+      ],
+      "shared_transaction_ids": [
+        "T000803",
+        "T000804",
+        "T000805",
+        "T000806"
+      ]
+    },
+    "supporting_evidence": {
+      "hub_account": "ACC0223",
+      "incoming_transaction_id": "T000803",
+      "incoming_sender": "ACC0217",
+      "incoming_amount": 900000.0,
+      "outflow_transaction_ids": [
+        "T000804",
+        "T000805",
+        "T000806"
+      ],
+      "outflow_recipients": [
+        "ACC0043",
+        "ACC0064",
+        "ACC0104"
+      ],
+      "distinct_recipients": 3,
+      "threshold_min_recipients": 2,
+      "matched_outflow_amount": 873000.0,
+      "outflow_total_amount": 873000.0,
+      "forwarded_ratio": 0.97,
+      "min_forwarded_ratio": 0.5,
+      "max_forwarded_ratio": 1.1,
+      "duration_minutes": 23.53,
+      "first_outflow_delay_minutes": 10.47,
+      "matching_window_hours": 24.0,
+      "matched_flows": [
+        {
+          "incoming_tx_id": "T000803",
+          "outgoing_tx_id": "T000804",
+          "outgoing_receiver": "ACC0043",
+          "matched_amount": 268000.0,
+          "delay_minutes": 10.47
+        },
+        {
+          "incoming_tx_id": "T000803",
+          "outgoing_tx_id": "T000805",
+          "outgoing_receiver": "ACC0064",
+          "matched_amount": 295000.0,
+          "delay_minutes": 16.33
+        },
+        {
+          "incoming_tx_id": "T000803",
+          "outgoing_tx_id": "T000806",
+          "outgoing_receiver": "ACC0104",
+          "matched_amount": 310000.0,
+          "delay_minutes": 23.53
+        }
+      ]
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 86.25,
+    "max_account_risk": 85,
+    "pattern_risk_score": 95,
+    "rank": 3
+  },
+  {
+    "pattern_id": "PAT-CIR-001",
+    "pattern_type": "circular",
+    "pattern_label": "Circular flow",
+    "accounts": [
+      "ACC0071",
+      "ACC0144",
+      "ACC0066"
+    ],
+    "transaction_ids": [
+      "T000367",
+      "T000380",
+      "T000381"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0071",
+        "receiver_account": "ACC0144",
+        "transaction_id": "T000367",
+        "amount": 250000.0,
+        "timestamp": "2026-11-13 15:25:50"
+      },
+      {
+        "sender_account": "ACC0144",
+        "receiver_account": "ACC0066",
+        "transaction_id": "T000380",
+        "amount": 247500.0,
+        "timestamp": "2026-11-13 19:13:04"
+      },
+      {
+        "sender_account": "ACC0066",
+        "receiver_account": "ACC0071",
+        "transaction_id": "T000381",
+        "amount": 245000.0,
+        "timestamp": "2026-11-13 20:09:08"
+      }
+    ],
+    "timestamps": [
+      "2026-11-13 15:25:50",
+      "2026-11-13 19:13:04",
+      "2026-11-13 20:09:08"
+    ],
+    "amounts": [
+      250000.0,
+      247500.0,
+      245000.0
+    ],
+    "start_time": "2026-11-13 15:25:50",
+    "end_time": "2026-11-13 20:09:08",
+    "duration_minutes": 283.3,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.010101,
+      "amount_range_relative": 0.02,
+      "min_amount": 245000.0,
+      "max_amount": 250000.0,
+      "total_amount": 742500.0,
+      "retention_ratio": 0.98,
+      "distinct_senders": 3,
+      "distinct_receivers": 3
+    },
+    "strength": 0.9011,
+    "roles": {
+      "ACC0071": [
+        "circular"
+      ],
+      "ACC0144": [
+        "circular"
+      ],
+      "ACC0066": [
+        "circular"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Circular flow ACC0071 → ACC0144 → ACC0066 → ACC0071 across 3 transfers (T000367, T000380, T000381) within 283 minutes; amounts moved from 250,000 KZT back to 245,000 KZT (retention 98.0%, maximum relative difference between consecutive hops 1.0%). Round-trip timing and amount consistency is consistent with possible circular movement / layering; it is not proof of illicit intent.",
+    "limitations": "Round-trip timing and amount consistency is consistent with circular movement but can also arise from refunds, netting or settlement; not proof of layering.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-LIN-001"
+      ],
+      "shared_transaction_ids": [
+        "T000367",
+        "T000380"
+      ]
+    },
+    "supporting_evidence": {
+      "hop_count": 3,
+      "duration_minutes": 283.3,
+      "max_hop_minutes": 227.23,
+      "max_relative_difference": 0.010101,
+      "retention_ratio": 0.98,
+      "loop_close_amount_ratio": 1.020408,
+      "hop_amount_ratios": [
+        0.99,
+        0.989899,
+        1.020408
+      ],
+      "cycle_min_length": 3,
+      "cycle_max_length": 6,
+      "cycle_max_hop_hours": 24.0,
+      "cycle_max_duration_hours": 24.0,
+      "amount_ratio_bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 100.0,
+    "max_account_risk": 77,
+    "pattern_risk_score": 93,
+    "rank": 4
+  },
+  {
+    "pattern_id": "PAT-LIN-001",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0071",
+      "ACC0144",
+      "ACC0066"
+    ],
+    "transaction_ids": [
+      "T000367",
+      "T000380"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0071",
+        "receiver_account": "ACC0144",
+        "transaction_id": "T000367",
+        "amount": 250000.0,
+        "timestamp": "2026-11-13 15:25:50"
+      },
+      {
+        "sender_account": "ACC0144",
+        "receiver_account": "ACC0066",
+        "transaction_id": "T000380",
+        "amount": 247500.0,
+        "timestamp": "2026-11-13 19:13:04"
+      }
+    ],
+    "timestamps": [
+      "2026-11-13 15:25:50",
+      "2026-11-13 19:13:04"
+    ],
+    "amounts": [
+      250000.0,
+      247500.0
+    ],
+    "start_time": "2026-11-13 15:25:50",
+    "end_time": "2026-11-13 19:13:04",
+    "duration_minutes": 227.23,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.01,
+      "amount_range_relative": 0.01,
+      "min_amount": 247500.0,
+      "max_amount": 250000.0,
+      "total_amount": 497500.0,
+      "retention_ratio": 0.99,
+      "distinct_senders": 2,
+      "distinct_receivers": 2
+    },
+    "strength": 0.825,
+    "roles": {
+      "ACC0071": [
+        "source"
+      ],
+      "ACC0144": [
+        "intermediary"
+      ],
+      "ACC0066": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 2 transfers from ACC0071 to ACC0066 via 1 intermediary account(s) (ACC0144) within 227 minutes; amounts moved from 250,000 KZT to 247,500 KZT (retention 99% where applicable; maximum relative difference between consecutive hops 1.0%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-CIR-001"
+      ],
+      "shared_transaction_ids": [
+        "T000367",
+        "T000380"
+      ]
+    },
+    "supporting_evidence": {
+      "hop_count": 2,
+      "intermediary_accounts": [
+        "ACC0144"
+      ],
+      "max_relative_difference": 0.01,
+      "retention_ratio": 0.99,
+      "duration_minutes": 227.23,
+      "avg_hop_minutes": 227.23,
+      "max_hop_minutes": 227.23,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 100.0,
+    "max_account_risk": 77,
+    "pattern_risk_score": 90,
+    "rank": 5
+  },
+  {
+    "pattern_id": "PAT-LIN-007",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0076",
+      "ACC0193",
+      "ACC0073",
+      "ACC0229",
+      "ACC0164"
+    ],
+    "transaction_ids": [
+      "T000619",
+      "T000622",
+      "T000623",
+      "T000626"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0076",
+        "receiver_account": "ACC0193",
+        "transaction_id": "T000619",
+        "amount": 463000.0,
+        "timestamp": "2026-11-21 11:17:04"
+      },
+      {
+        "sender_account": "ACC0193",
+        "receiver_account": "ACC0073",
+        "transaction_id": "T000622",
+        "amount": 444900.0,
+        "timestamp": "2026-11-21 11:34:14"
+      },
+      {
+        "sender_account": "ACC0073",
+        "receiver_account": "ACC0229",
+        "transaction_id": "T000623",
+        "amount": 427600.0,
+        "timestamp": "2026-11-21 11:59:29"
+      },
+      {
+        "sender_account": "ACC0229",
+        "receiver_account": "ACC0164",
+        "transaction_id": "T000626",
+        "amount": 413400.0,
+        "timestamp": "2026-11-21 12:32:44"
+      }
+    ],
+    "timestamps": [
+      "2026-11-21 11:17:04",
+      "2026-11-21 11:34:14",
+      "2026-11-21 11:59:29",
+      "2026-11-21 12:32:44"
+    ],
+    "amounts": [
+      463000.0,
+      444900.0,
+      427600.0,
+      413400.0
+    ],
+    "start_time": "2026-11-21 11:17:04",
+    "end_time": "2026-11-21 12:32:44",
+    "duration_minutes": 75.67,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.039093,
+      "amount_range_relative": 0.107127,
+      "min_amount": 413400.0,
+      "max_amount": 463000.0,
+      "total_amount": 1748900.0,
+      "retention_ratio": 0.892873,
+      "distinct_senders": 4,
+      "distinct_receivers": 4
+    },
+    "strength": 0.9023,
+    "roles": {
+      "ACC0076": [
+        "source"
+      ],
+      "ACC0193": [
+        "intermediary"
+      ],
+      "ACC0073": [
+        "intermediary"
+      ],
+      "ACC0229": [
+        "intermediary"
+      ],
+      "ACC0164": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 4 transfers from ACC0076 to ACC0164 via 3 intermediary account(s) (ACC0193, ACC0073, ACC0229) within 76 minutes; amounts moved from 463,000 KZT to 413,400 KZT (retention 89% where applicable; maximum relative difference between consecutive hops 3.9%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 4,
+      "intermediary_accounts": [
+        "ACC0193",
+        "ACC0073",
+        "ACC0229"
+      ],
+      "max_relative_difference": 0.039093,
+      "retention_ratio": 0.892873,
+      "duration_minutes": 75.67,
+      "avg_hop_minutes": 25.22,
+      "max_hop_minutes": 33.25,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 79.25,
+    "max_account_risk": 71,
+    "pattern_risk_score": 89,
+    "rank": 6
+  },
+  {
+    "pattern_id": "PAT-CAM-001",
+    "pattern_type": "coordinated_amount",
+    "pattern_label": "Coordinated multi-sender amount similarity",
+    "accounts": [
+      "ACC0001",
+      "ACC0044",
+      "ACC0087",
+      "ACC0098",
+      "ACC0102",
+      "ACC0123",
+      "ACC0176",
+      "ACC0204",
+      "ACC0227",
+      "ACC0058"
+    ],
+    "transaction_ids": [
+      "T000460",
+      "T000461",
+      "T000463",
+      "T000468",
+      "T000471",
+      "T000474",
+      "T000475",
+      "T000481",
+      "T000483"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0227",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000460",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 10:03:17"
+      },
+      {
+        "sender_account": "ACC0001",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000461",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 10:05:43"
+      },
+      {
+        "sender_account": "ACC0176",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000463",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 10:47:53"
+      },
+      {
+        "sender_account": "ACC0123",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000468",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 13:38:47"
+      },
+      {
+        "sender_account": "ACC0102",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000471",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 14:12:08"
+      },
+      {
+        "sender_account": "ACC0204",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000474",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 14:47:05"
+      },
+      {
+        "sender_account": "ACC0098",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000475",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 15:12:40"
+      },
+      {
+        "sender_account": "ACC0044",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000481",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 17:05:29"
+      },
+      {
+        "sender_account": "ACC0087",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000483",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 17:30:35"
+      }
+    ],
+    "timestamps": [
+      "2026-11-16 10:03:17",
+      "2026-11-16 10:05:43",
+      "2026-11-16 10:47:53",
+      "2026-11-16 13:38:47",
+      "2026-11-16 14:12:08",
+      "2026-11-16 14:47:05",
+      "2026-11-16 15:12:40",
+      "2026-11-16 17:05:29",
+      "2026-11-16 17:30:35"
+    ],
+    "amounts": [
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0
+    ],
+    "start_time": "2026-11-16 10:03:17",
+    "end_time": "2026-11-16 17:30:35",
+    "duration_minutes": 447.3,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.0,
+      "amount_range_relative": 0.0,
+      "min_amount": 5000.0,
+      "max_amount": 5000.0,
+      "total_amount": 45000.0,
+      "retention_ratio": 1.0,
+      "distinct_senders": 9,
+      "distinct_receivers": 1
+    },
+    "strength": 1.0,
+    "roles": {
+      "ACC0001": [
+        "source"
+      ],
+      "ACC0044": [
+        "source"
+      ],
+      "ACC0087": [
+        "source"
+      ],
+      "ACC0098": [
+        "source"
+      ],
+      "ACC0102": [
+        "source"
+      ],
+      "ACC0123": [
+        "source"
+      ],
+      "ACC0176": [
+        "source"
+      ],
+      "ACC0204": [
+        "source"
+      ],
+      "ACC0227": [
+        "source"
+      ],
+      "ACC0058": [
+        "collection"
+      ]
+    },
+    "evidence_family": "behavioral_pattern",
+    "explanation": "Receiver ACC0058 received 9 transfers from 9 distinct senders totaling 45,000 KZT within 447 minutes, with near-identical amounts (5,000–5,000 KZT; max relative difference 0.0%). This is consistent with coordinated multi-sender payments (possibly smurfing or a shared collection) and requires review; it is not proof of illicit intent.",
+    "limitations": "Similar amounts from multiple senders can reflect merchant collections, shared bills or payroll; not proof of smurfing.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-LIN-003"
+      ],
+      "shared_transaction_ids": [
+        "T000483"
+      ]
+    },
+    "supporting_evidence": {
+      "distinct_senders": 9,
+      "transfer_count": 9,
+      "threshold_distinct_senders": 4,
+      "threshold_count": 4,
+      "window_hours": 24.0,
+      "duration_minutes": 447.3,
+      "relative_amount_range": 0.0,
+      "max_allowed_relative_diff": 0.03,
+      "group_share_of_receiver_window_inflows": 1.0,
+      "dominant_share_threshold": 0.75
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 49.89,
+    "max_account_risk": 67,
+    "pattern_risk_score": 88,
+    "rank": 7
+  },
+  {
+    "pattern_id": "PAT-LIN-009",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0158",
+      "ACC0148",
+      "ACC0162",
+      "ACC0218",
+      "ACC0012",
+      "ACC0093"
+    ],
+    "transaction_ids": [
+      "T000743",
+      "T000744",
+      "T000748",
+      "T000749",
+      "T000750"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0158",
+        "receiver_account": "ACC0148",
+        "transaction_id": "T000743",
+        "amount": 476000.0,
+        "timestamp": "2026-11-24 11:52:47"
+      },
+      {
+        "sender_account": "ACC0148",
+        "receiver_account": "ACC0162",
+        "transaction_id": "T000744",
+        "amount": 464900.0,
+        "timestamp": "2026-11-24 12:14:31"
+      },
+      {
+        "sender_account": "ACC0162",
+        "receiver_account": "ACC0218",
+        "transaction_id": "T000748",
+        "amount": 444100.0,
+        "timestamp": "2026-11-24 12:41:15"
+      },
+      {
+        "sender_account": "ACC0218",
+        "receiver_account": "ACC0012",
+        "transaction_id": "T000749",
+        "amount": 426000.0,
+        "timestamp": "2026-11-24 12:54:10"
+      },
+      {
+        "sender_account": "ACC0012",
+        "receiver_account": "ACC0093",
+        "transaction_id": "T000750",
+        "amount": 405600.0,
+        "timestamp": "2026-11-24 13:13:34"
+      }
+    ],
+    "timestamps": [
+      "2026-11-24 11:52:47",
+      "2026-11-24 12:14:31",
+      "2026-11-24 12:41:15",
+      "2026-11-24 12:54:10",
+      "2026-11-24 13:13:34"
+    ],
+    "amounts": [
+      476000.0,
+      464900.0,
+      444100.0,
+      426000.0,
+      405600.0
+    ],
+    "start_time": "2026-11-24 11:52:47",
+    "end_time": "2026-11-24 13:13:34",
+    "duration_minutes": 80.78,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.047887,
+      "amount_range_relative": 0.147899,
+      "min_amount": 405600.0,
+      "max_amount": 476000.0,
+      "total_amount": 2216600.0,
+      "retention_ratio": 0.852101,
+      "distinct_senders": 5,
+      "distinct_receivers": 5
+    },
+    "strength": 0.8803,
+    "roles": {
+      "ACC0158": [
+        "source"
+      ],
+      "ACC0148": [
+        "intermediary"
+      ],
+      "ACC0162": [
+        "intermediary"
+      ],
+      "ACC0218": [
+        "intermediary"
+      ],
+      "ACC0012": [
+        "intermediary"
+      ],
+      "ACC0093": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 5 transfers from ACC0158 to ACC0093 via 4 intermediary account(s) (ACC0148, ACC0162, ACC0218, ACC0012) within 81 minutes; amounts moved from 476,000 KZT to 405,600 KZT (retention 85% where applicable; maximum relative difference between consecutive hops 4.8%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 5,
+      "intermediary_accounts": [
+        "ACC0148",
+        "ACC0162",
+        "ACC0218",
+        "ACC0012"
+      ],
+      "max_relative_difference": 0.047887,
+      "retention_ratio": 0.852101,
+      "duration_minutes": 80.78,
+      "avg_hop_minutes": 20.2,
+      "max_hop_minutes": 26.73,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 78.6,
+    "max_account_risk": 72,
+    "pattern_risk_score": 88,
+    "rank": 8
+  },
+  {
+    "pattern_id": "PAT-LIN-005",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0054",
+      "ACC0141",
+      "ACC0023",
+      "ACC0150",
+      "ACC0197",
+      "ACC0177"
+    ],
+    "transaction_ids": [
+      "T000552",
+      "T000554",
+      "T000555",
+      "T000556",
+      "T000558"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0054",
+        "receiver_account": "ACC0141",
+        "transaction_id": "T000552",
+        "amount": 683000.0,
+        "timestamp": "2026-11-18 19:14:28"
+      },
+      {
+        "sender_account": "ACC0141",
+        "receiver_account": "ACC0023",
+        "transaction_id": "T000554",
+        "amount": 646000.0,
+        "timestamp": "2026-11-18 19:30:33"
+      },
+      {
+        "sender_account": "ACC0023",
+        "receiver_account": "ACC0150",
+        "transaction_id": "T000555",
+        "amount": 628600.0,
+        "timestamp": "2026-11-18 19:47:51"
+      },
+      {
+        "sender_account": "ACC0150",
+        "receiver_account": "ACC0197",
+        "transaction_id": "T000556",
+        "amount": 603400.0,
+        "timestamp": "2026-11-18 20:09:21"
+      },
+      {
+        "sender_account": "ACC0197",
+        "receiver_account": "ACC0177",
+        "transaction_id": "T000558",
+        "amount": 570300.0,
+        "timestamp": "2026-11-18 20:37:36"
+      }
+    ],
+    "timestamps": [
+      "2026-11-18 19:14:28",
+      "2026-11-18 19:30:33",
+      "2026-11-18 19:47:51",
+      "2026-11-18 20:09:21",
+      "2026-11-18 20:37:36"
+    ],
+    "amounts": [
+      683000.0,
+      646000.0,
+      628600.0,
+      603400.0,
+      570300.0
+    ],
+    "start_time": "2026-11-18 19:14:28",
+    "end_time": "2026-11-18 20:37:36",
+    "duration_minutes": 83.13,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.054856,
+      "amount_range_relative": 0.165007,
+      "min_amount": 570300.0,
+      "max_amount": 683000.0,
+      "total_amount": 3131300.0,
+      "retention_ratio": 0.834993,
+      "distinct_senders": 5,
+      "distinct_receivers": 5
+    },
+    "strength": 0.8629,
+    "roles": {
+      "ACC0054": [
+        "source"
+      ],
+      "ACC0141": [
+        "intermediary"
+      ],
+      "ACC0023": [
+        "intermediary"
+      ],
+      "ACC0150": [
+        "intermediary"
+      ],
+      "ACC0197": [
+        "intermediary"
+      ],
+      "ACC0177": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 5 transfers from ACC0054 to ACC0177 via 4 intermediary account(s) (ACC0141, ACC0023, ACC0150, ACC0197) within 83 minutes; amounts moved from 683,000 KZT to 570,300 KZT (retention 83% where applicable; maximum relative difference between consecutive hops 5.5%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 5,
+      "intermediary_accounts": [
+        "ACC0141",
+        "ACC0023",
+        "ACC0150",
+        "ACC0197"
+      ],
+      "max_relative_difference": 0.054856,
+      "retention_ratio": 0.834993,
+      "duration_minutes": 83.13,
+      "avg_hop_minutes": 20.78,
+      "max_hop_minutes": 28.25,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 78.6,
+    "max_account_risk": 71,
+    "pattern_risk_score": 87,
+    "rank": 9
+  },
+  {
+    "pattern_id": "PAT-LIN-002",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0214",
+      "ACC0127",
+      "ACC0108",
+      "ACC0216",
+      "ACC0060"
+    ],
+    "transaction_ids": [
+      "T000433",
+      "T000435",
+      "T000437",
+      "T000438"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0214",
+        "receiver_account": "ACC0127",
+        "transaction_id": "T000433",
+        "amount": 752000.0,
+        "timestamp": "2026-11-15 14:12:29"
+      },
+      {
+        "sender_account": "ACC0127",
+        "receiver_account": "ACC0108",
+        "transaction_id": "T000435",
+        "amount": 709600.0,
+        "timestamp": "2026-11-15 14:37:41"
+      },
+      {
+        "sender_account": "ACC0108",
+        "receiver_account": "ACC0216",
+        "transaction_id": "T000437",
+        "amount": 691800.0,
+        "timestamp": "2026-11-15 15:14:17"
+      },
+      {
+        "sender_account": "ACC0216",
+        "receiver_account": "ACC0060",
+        "transaction_id": "T000438",
+        "amount": 679500.0,
+        "timestamp": "2026-11-15 15:30:06"
+      }
+    ],
+    "timestamps": [
+      "2026-11-15 14:12:29",
+      "2026-11-15 14:37:41",
+      "2026-11-15 15:14:17",
+      "2026-11-15 15:30:06"
+    ],
+    "amounts": [
+      752000.0,
+      709600.0,
+      691800.0,
+      679500.0
+    ],
+    "start_time": "2026-11-15 14:12:29",
+    "end_time": "2026-11-15 15:30:06",
+    "duration_minutes": 77.62,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.056383,
+      "amount_range_relative": 0.09641,
+      "min_amount": 679500.0,
+      "max_amount": 752000.0,
+      "total_amount": 2832900.0,
+      "retention_ratio": 0.90359,
+      "distinct_senders": 4,
+      "distinct_receivers": 4
+    },
+    "strength": 0.859,
+    "roles": {
+      "ACC0214": [
+        "source"
+      ],
+      "ACC0127": [
+        "intermediary"
+      ],
+      "ACC0108": [
+        "intermediary"
+      ],
+      "ACC0216": [
+        "intermediary"
+      ],
+      "ACC0060": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 4 transfers from ACC0214 to ACC0060 via 3 intermediary account(s) (ACC0127, ACC0108, ACC0216) within 78 minutes; amounts moved from 752,000 KZT to 679,500 KZT (retention 90% where applicable; maximum relative difference between consecutive hops 5.6%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 4,
+      "intermediary_accounts": [
+        "ACC0127",
+        "ACC0108",
+        "ACC0216"
+      ],
+      "max_relative_difference": 0.056383,
+      "retention_ratio": 0.90359,
+      "duration_minutes": 77.62,
+      "avg_hop_minutes": 25.87,
+      "max_hop_minutes": 36.6,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 80.25,
+    "max_account_risk": 69,
+    "pattern_risk_score": 87,
+    "rank": 10
+  },
+  {
+    "pattern_id": "PAT-LIN-003",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0057",
+      "ACC0087",
+      "ACC0058"
+    ],
+    "transaction_ids": [
+      "T000473",
+      "T000483"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0057",
+        "receiver_account": "ACC0087",
+        "transaction_id": "T000473",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 14:43:14"
+      },
+      {
+        "sender_account": "ACC0087",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000483",
+        "amount": 5000.0,
+        "timestamp": "2026-11-16 17:30:35"
+      }
+    ],
+    "timestamps": [
+      "2026-11-16 14:43:14",
+      "2026-11-16 17:30:35"
+    ],
+    "amounts": [
+      5000.0,
+      5000.0
+    ],
+    "start_time": "2026-11-16 14:43:14",
+    "end_time": "2026-11-16 17:30:35",
+    "duration_minutes": 167.35,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.0,
+      "amount_range_relative": 0.0,
+      "min_amount": 5000.0,
+      "max_amount": 5000.0,
+      "total_amount": 10000.0,
+      "retention_ratio": 1.0,
+      "distinct_senders": 2,
+      "distinct_receivers": 2
+    },
+    "strength": 0.85,
+    "roles": {
+      "ACC0057": [
+        "source"
+      ],
+      "ACC0087": [
+        "intermediary"
+      ],
+      "ACC0058": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 2 transfers from ACC0057 to ACC0058 via 1 intermediary account(s) (ACC0087) within 167 minutes; amounts moved from 5,000 KZT to 5,000 KZT (retention 100% where applicable; maximum relative difference between consecutive hops 0.0%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-CAM-001"
+      ],
+      "shared_transaction_ids": [
+        "T000483"
+      ]
+    },
+    "supporting_evidence": {
+      "hop_count": 2,
+      "intermediary_accounts": [
+        "ACC0087"
+      ],
+      "max_relative_difference": 0.0,
+      "retention_ratio": 1.0,
+      "duration_minutes": 167.35,
+      "avg_hop_minutes": 167.35,
+      "max_hop_minutes": 167.35,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 83.0,
+    "max_account_risk": 67,
+    "pattern_risk_score": 87,
+    "rank": 11
+  },
+  {
+    "pattern_id": "PAT-LIN-014",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0217",
+      "ACC0223",
+      "ACC0104",
+      "ACC0137"
+    ],
+    "transaction_ids": [
+      "T000803",
+      "T000806",
+      "T000808"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0217",
+        "receiver_account": "ACC0223",
+        "transaction_id": "T000803",
+        "amount": 900000.0,
+        "timestamp": "2026-11-25 13:14:47"
+      },
+      {
+        "sender_account": "ACC0223",
+        "receiver_account": "ACC0104",
+        "transaction_id": "T000806",
+        "amount": 310000.0,
+        "timestamp": "2026-11-25 13:38:19"
+      },
+      {
+        "sender_account": "ACC0104",
+        "receiver_account": "ACC0137",
+        "transaction_id": "T000808",
+        "amount": 300700.0,
+        "timestamp": "2026-11-25 13:55:01"
+      }
+    ],
+    "timestamps": [
+      "2026-11-25 13:14:47",
+      "2026-11-25 13:38:19",
+      "2026-11-25 13:55:01"
+    ],
+    "amounts": [
+      900000.0,
+      310000.0,
+      300700.0
+    ],
+    "start_time": "2026-11-25 13:14:47",
+    "end_time": "2026-11-25 13:55:01",
+    "duration_minutes": 40.23,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.655556,
+      "amount_range_relative": 0.665889,
+      "min_amount": 300700.0,
+      "max_amount": 900000.0,
+      "total_amount": 1510700.0,
+      "retention_ratio": 0.334111,
+      "distinct_senders": 3,
+      "distinct_receivers": 3
+    },
+    "strength": 0.75,
+    "roles": {
+      "ACC0217": [
+        "source"
+      ],
+      "ACC0223": [
+        "intermediary"
+      ],
+      "ACC0104": [
+        "intermediary"
+      ],
+      "ACC0137": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 3 transfers from ACC0217 to ACC0137 via 2 intermediary account(s) (ACC0223, ACC0104) within 40 minutes; amounts moved from 900,000 KZT to 300,700 KZT (retention 33% where applicable; maximum relative difference between consecutive hops 65.6%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-LIN-012",
+        "PAT-LIN-013",
+        "PAT-SPL-004"
+      ],
+      "shared_transaction_ids": [
+        "T000803",
+        "T000806"
+      ]
+    },
+    "supporting_evidence": {
+      "hop_count": 3,
+      "intermediary_accounts": [
+        "ACC0223",
+        "ACC0104"
+      ],
+      "max_relative_difference": 0.655556,
+      "retention_ratio": 0.334111,
+      "duration_minutes": 40.23,
+      "avg_hop_minutes": 20.12,
+      "max_hop_minutes": 23.53,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 87.0,
+    "max_account_risk": 85,
+    "pattern_risk_score": 86,
+    "rank": 12
+  },
+  {
+    "pattern_id": "PAT-LIN-015",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0207",
+      "ACC0200",
+      "ACC0052",
+      "ACC0192",
+      "ACC0055"
+    ],
+    "transaction_ids": [
+      "T000921",
+      "T000922",
+      "T000923",
+      "T000924"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0207",
+        "receiver_account": "ACC0200",
+        "transaction_id": "T000921",
+        "amount": 763000.0,
+        "timestamp": "2026-11-28 19:38:57"
+      },
+      {
+        "sender_account": "ACC0200",
+        "receiver_account": "ACC0052",
+        "transaction_id": "T000922",
+        "amount": 734100.0,
+        "timestamp": "2026-11-28 20:02:11"
+      },
+      {
+        "sender_account": "ACC0052",
+        "receiver_account": "ACC0192",
+        "transaction_id": "T000923",
+        "amount": 702600.0,
+        "timestamp": "2026-11-28 20:26:54"
+      },
+      {
+        "sender_account": "ACC0192",
+        "receiver_account": "ACC0055",
+        "transaction_id": "T000924",
+        "amount": 673100.0,
+        "timestamp": "2026-11-28 20:55:21"
+      }
+    ],
+    "timestamps": [
+      "2026-11-28 19:38:57",
+      "2026-11-28 20:02:11",
+      "2026-11-28 20:26:54",
+      "2026-11-28 20:55:21"
+    ],
+    "amounts": [
+      763000.0,
+      734100.0,
+      702600.0,
+      673100.0
+    ],
+    "start_time": "2026-11-28 19:38:57",
+    "end_time": "2026-11-28 20:55:21",
+    "duration_minutes": 76.4,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.04291,
+      "amount_range_relative": 0.117824,
+      "min_amount": 673100.0,
+      "max_amount": 763000.0,
+      "total_amount": 2872800.0,
+      "retention_ratio": 0.882176,
+      "distinct_senders": 4,
+      "distinct_receivers": 4
+    },
+    "strength": 0.8927,
+    "roles": {
+      "ACC0207": [
+        "source"
+      ],
+      "ACC0200": [
+        "intermediary"
+      ],
+      "ACC0052": [
+        "intermediary"
+      ],
+      "ACC0192": [
+        "intermediary"
+      ],
+      "ACC0055": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 4 transfers from ACC0207 to ACC0055 via 3 intermediary account(s) (ACC0200, ACC0052, ACC0192) within 76 minutes; amounts moved from 763,000 KZT to 673,100 KZT (retention 88% where applicable; maximum relative difference between consecutive hops 4.3%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 4,
+      "intermediary_accounts": [
+        "ACC0200",
+        "ACC0052",
+        "ACC0192"
+      ],
+      "max_relative_difference": 0.04291,
+      "retention_ratio": 0.882176,
+      "duration_minutes": 76.4,
+      "avg_hop_minutes": 25.47,
+      "max_hop_minutes": 28.45,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 91,
+    "mean_transaction_risk": 77.75,
+    "max_account_risk": 71,
+    "pattern_risk_score": 85,
+    "rank": 13
+  },
+  {
+    "pattern_id": "PAT-LIN-012",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0217",
+      "ACC0223",
+      "ACC0043",
+      "ACC0137"
+    ],
+    "transaction_ids": [
+      "T000803",
+      "T000804",
+      "T000809"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0217",
+        "receiver_account": "ACC0223",
+        "transaction_id": "T000803",
+        "amount": 900000.0,
+        "timestamp": "2026-11-25 13:14:47"
+      },
+      {
+        "sender_account": "ACC0223",
+        "receiver_account": "ACC0043",
+        "transaction_id": "T000804",
+        "amount": 268000.0,
+        "timestamp": "2026-11-25 13:25:15"
+      },
+      {
+        "sender_account": "ACC0043",
+        "receiver_account": "ACC0137",
+        "transaction_id": "T000809",
+        "amount": 260000.0,
+        "timestamp": "2026-11-25 13:57:26"
+      }
+    ],
+    "timestamps": [
+      "2026-11-25 13:14:47",
+      "2026-11-25 13:25:15",
+      "2026-11-25 13:57:26"
+    ],
+    "amounts": [
+      900000.0,
+      268000.0,
+      260000.0
+    ],
+    "start_time": "2026-11-25 13:14:47",
+    "end_time": "2026-11-25 13:57:26",
+    "duration_minutes": 42.65,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.702222,
+      "amount_range_relative": 0.711111,
+      "min_amount": 260000.0,
+      "max_amount": 900000.0,
+      "total_amount": 1428000.0,
+      "retention_ratio": 0.288889,
+      "distinct_senders": 3,
+      "distinct_receivers": 3
+    },
+    "strength": 0.75,
+    "roles": {
+      "ACC0217": [
+        "source"
+      ],
+      "ACC0223": [
+        "intermediary"
+      ],
+      "ACC0043": [
+        "intermediary"
+      ],
+      "ACC0137": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 3 transfers from ACC0217 to ACC0137 via 2 intermediary account(s) (ACC0223, ACC0043) within 43 minutes; amounts moved from 900,000 KZT to 260,000 KZT (retention 29% where applicable; maximum relative difference between consecutive hops 70.2%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-LIN-013",
+        "PAT-LIN-014",
+        "PAT-SPL-004"
+      ],
+      "shared_transaction_ids": [
+        "T000803",
+        "T000804"
+      ]
+    },
+    "supporting_evidence": {
+      "hop_count": 3,
+      "intermediary_accounts": [
+        "ACC0223",
+        "ACC0043"
+      ],
+      "max_relative_difference": 0.702222,
+      "retention_ratio": 0.288889,
+      "duration_minutes": 42.65,
+      "avg_hop_minutes": 21.32,
+      "max_hop_minutes": 32.18,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 80.33,
+    "max_account_risk": 85,
+    "pattern_risk_score": 85,
+    "rank": 14
+  },
+  {
+    "pattern_id": "PAT-LIN-013",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0217",
+      "ACC0223",
+      "ACC0064",
+      "ACC0137"
+    ],
+    "transaction_ids": [
+      "T000803",
+      "T000805",
+      "T000810"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0217",
+        "receiver_account": "ACC0223",
+        "transaction_id": "T000803",
+        "amount": 900000.0,
+        "timestamp": "2026-11-25 13:14:47"
+      },
+      {
+        "sender_account": "ACC0223",
+        "receiver_account": "ACC0064",
+        "transaction_id": "T000805",
+        "amount": 295000.0,
+        "timestamp": "2026-11-25 13:31:07"
+      },
+      {
+        "sender_account": "ACC0064",
+        "receiver_account": "ACC0137",
+        "transaction_id": "T000810",
+        "amount": 286200.0,
+        "timestamp": "2026-11-25 14:01:56"
+      }
+    ],
+    "timestamps": [
+      "2026-11-25 13:14:47",
+      "2026-11-25 13:31:07",
+      "2026-11-25 14:01:56"
+    ],
+    "amounts": [
+      900000.0,
+      295000.0,
+      286200.0
+    ],
+    "start_time": "2026-11-25 13:14:47",
+    "end_time": "2026-11-25 14:01:56",
+    "duration_minutes": 47.15,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.672222,
+      "amount_range_relative": 0.682,
+      "min_amount": 286200.0,
+      "max_amount": 900000.0,
+      "total_amount": 1481200.0,
+      "retention_ratio": 0.318,
+      "distinct_senders": 3,
+      "distinct_receivers": 3
+    },
+    "strength": 0.75,
+    "roles": {
+      "ACC0217": [
+        "source"
+      ],
+      "ACC0223": [
+        "intermediary"
+      ],
+      "ACC0064": [
+        "intermediary"
+      ],
+      "ACC0137": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 3 transfers from ACC0217 to ACC0137 via 2 intermediary account(s) (ACC0223, ACC0064) within 47 minutes; amounts moved from 900,000 KZT to 286,200 KZT (retention 32% where applicable; maximum relative difference between consecutive hops 67.2%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-LIN-012",
+        "PAT-LIN-014",
+        "PAT-SPL-004"
+      ],
+      "shared_transaction_ids": [
+        "T000803",
+        "T000805"
+      ]
+    },
+    "supporting_evidence": {
+      "hop_count": 3,
+      "intermediary_accounts": [
+        "ACC0223",
+        "ACC0064"
+      ],
+      "max_relative_difference": 0.672222,
+      "retention_ratio": 0.318,
+      "duration_minutes": 47.15,
+      "avg_hop_minutes": 23.57,
+      "max_hop_minutes": 30.82,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 100,
+    "mean_transaction_risk": 82.0,
+    "max_account_risk": 85,
+    "pattern_risk_score": 85,
+    "rank": 15
+  },
+  {
+    "pattern_id": "PAT-TOB-003",
+    "pattern_type": "takeover_burst",
+    "pattern_label": "Account-takeover-like burst",
+    "accounts": [
+      "ACC0188",
+      "ACC0100",
+      "ACC0032",
+      "ACC0058",
+      "ACC0096",
+      "ACC0050"
+    ],
+    "transaction_ids": [
+      "T000689",
+      "T000690",
+      "T000691",
+      "T000692",
+      "T000693"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0188",
+        "receiver_account": "ACC0100",
+        "transaction_id": "T000689",
+        "amount": 72200.0,
+        "timestamp": "2026-11-23 02:59:42"
+      },
+      {
+        "sender_account": "ACC0188",
+        "receiver_account": "ACC0032",
+        "transaction_id": "T000690",
+        "amount": 118100.0,
+        "timestamp": "2026-11-23 03:04:32"
+      },
+      {
+        "sender_account": "ACC0188",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000691",
+        "amount": 153600.0,
+        "timestamp": "2026-11-23 03:08:39"
+      },
+      {
+        "sender_account": "ACC0188",
+        "receiver_account": "ACC0096",
+        "transaction_id": "T000692",
+        "amount": 81700.0,
+        "timestamp": "2026-11-23 03:11:19"
+      },
+      {
+        "sender_account": "ACC0188",
+        "receiver_account": "ACC0050",
+        "transaction_id": "T000693",
+        "amount": 76700.0,
+        "timestamp": "2026-11-23 03:14:46"
+      }
+    ],
+    "timestamps": [
+      "2026-11-23 02:59:42",
+      "2026-11-23 03:04:32",
+      "2026-11-23 03:08:39",
+      "2026-11-23 03:11:19",
+      "2026-11-23 03:14:46"
+    ],
+    "amounts": [
+      72200.0,
+      118100.0,
+      153600.0,
+      81700.0,
+      76700.0
+    ],
+    "start_time": "2026-11-23 02:59:42",
+    "end_time": "2026-11-23 03:14:46",
+    "duration_minutes": 15.07,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.468099,
+      "amount_range_relative": 0.529948,
+      "min_amount": 72200.0,
+      "max_amount": 153600.0,
+      "total_amount": 502300.0,
+      "retention_ratio": 1.062327,
+      "distinct_senders": 1,
+      "distinct_receivers": 5
+    },
+    "strength": 1.0,
+    "roles": {
+      "ACC0188": [
+        "source"
+      ],
+      "ACC0100": [
+        "destination"
+      ],
+      "ACC0032": [
+        "destination"
+      ],
+      "ACC0058": [
+        "destination"
+      ],
+      "ACC0096": [
+        "destination"
+      ],
+      "ACC0050": [
+        "destination"
+      ]
+    },
+    "evidence_family": "behavioral_pattern",
+    "explanation": "Sender ACC0188 made 5 outgoing transfers totaling 502,300 KZT to 5 recipient(s) within 15 minutes; 100% occurred in the configured nighttime window and 100% went to recipients new to this sender. Burst amount was 3.59x the sender's median other outgoing amount. This pattern is consistent with a possible account-takeover-like burst and requires human review; it is not proof of takeover or fraud.",
+    "limitations": "Nighttime rapid outgoing activity to new recipients is retrospective pattern evidence and can have legitimate explanations; not proof of account takeover.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-SPL-003"
+      ],
+      "shared_transaction_ids": [
+        "T000692"
+      ]
+    },
+    "supporting_evidence": {
+      "transfer_count": 5,
+      "threshold_count": 4,
+      "duration_minutes": 15.07,
+      "max_duration_minutes": 30.0,
+      "night_fraction": 1.0,
+      "min_night_fraction": 0.5,
+      "new_recipient_fraction": 1.0,
+      "min_new_recipient_fraction": 0.6,
+      "burst_mean_amount": 100460.0,
+      "sender_other_median_outgoing": 27960.0,
+      "anomaly_ratio_vs_median": 3.593,
+      "anomaly_ratio_threshold": 2.0,
+      "window_minutes": 30
+    },
+    "max_transaction_risk": 78,
+    "mean_transaction_risk": 59.6,
+    "max_account_risk": 72,
+    "pattern_risk_score": 83,
+    "rank": 16
+  },
+  {
+    "pattern_id": "PAT-AGG-002",
+    "pattern_type": "aggregation",
+    "pattern_label": "Aggregation fan-in → outflow",
+    "accounts": [
+      "ACC0024",
+      "ACC0067",
+      "ACC0069",
+      "ACC0113",
+      "ACC0125",
+      "ACC0129",
+      "ACC0184",
+      "ACC0089",
+      "ACC0160"
+    ],
+    "transaction_ids": [
+      "T000694",
+      "T000695",
+      "T000699",
+      "T000713",
+      "T000715",
+      "T000719",
+      "T000724",
+      "T000730"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0069",
+        "receiver_account": "ACC0089",
+        "transaction_id": "T000694",
+        "amount": 21000.0,
+        "timestamp": "2026-11-23 04:13:37"
+      },
+      {
+        "sender_account": "ACC0113",
+        "receiver_account": "ACC0089",
+        "transaction_id": "T000695",
+        "amount": 43500.0,
+        "timestamp": "2026-11-23 06:09:37"
+      },
+      {
+        "sender_account": "ACC0067",
+        "receiver_account": "ACC0089",
+        "transaction_id": "T000699",
+        "amount": 23500.0,
+        "timestamp": "2026-11-23 11:46:37"
+      },
+      {
+        "sender_account": "ACC0129",
+        "receiver_account": "ACC0089",
+        "transaction_id": "T000713",
+        "amount": 39500.0,
+        "timestamp": "2026-11-23 15:21:37"
+      },
+      {
+        "sender_account": "ACC0184",
+        "receiver_account": "ACC0089",
+        "transaction_id": "T000715",
+        "amount": 14500.0,
+        "timestamp": "2026-11-23 15:51:37"
+      },
+      {
+        "sender_account": "ACC0125",
+        "receiver_account": "ACC0089",
+        "transaction_id": "T000719",
+        "amount": 33500.0,
+        "timestamp": "2026-11-23 17:18:37"
+      },
+      {
+        "sender_account": "ACC0024",
+        "receiver_account": "ACC0089",
+        "transaction_id": "T000724",
+        "amount": 31000.0,
+        "timestamp": "2026-11-23 18:38:37"
+      },
+      {
+        "sender_account": "ACC0089",
+        "receiver_account": "ACC0160",
+        "transaction_id": "T000730",
+        "amount": 309600.0,
+        "timestamp": "2026-11-23 20:23:37"
+      }
+    ],
+    "timestamps": [
+      "2026-11-23 04:13:37",
+      "2026-11-23 06:09:37",
+      "2026-11-23 11:46:37",
+      "2026-11-23 15:21:37",
+      "2026-11-23 15:51:37",
+      "2026-11-23 17:18:37",
+      "2026-11-23 18:38:37",
+      "2026-11-23 20:23:37"
+    ],
+    "amounts": [
+      21000.0,
+      43500.0,
+      23500.0,
+      39500.0,
+      14500.0,
+      33500.0,
+      31000.0,
+      309600.0
+    ],
+    "start_time": "2026-11-23 04:13:37",
+    "end_time": "2026-11-23 20:23:37",
+    "duration_minutes": 970.0,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.899871,
+      "amount_range_relative": 0.953165,
+      "min_amount": 14500.0,
+      "max_amount": 309600.0,
+      "total_amount": 516100.0,
+      "retention_ratio": 14.742857,
+      "distinct_senders": 8,
+      "distinct_receivers": 2
+    },
+    "strength": 0.8784,
+    "roles": {
+      "ACC0024": [
+        "source"
+      ],
+      "ACC0067": [
+        "source"
+      ],
+      "ACC0069": [
+        "source"
+      ],
+      "ACC0113": [
+        "source"
+      ],
+      "ACC0125": [
+        "source"
+      ],
+      "ACC0129": [
+        "source"
+      ],
+      "ACC0184": [
+        "source"
+      ],
+      "ACC0089": [
+        "collection"
+      ],
+      "ACC0160": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Aggregation hub ACC0089: 7 distinct senders transferred recent inflows totaling 206,500 KZT matched amount (account total received 322,500 KZT) and the hub forwarded to ACC0160 via transaction(s) T000730 totaling 309,600 KZT; matched inflow covers 67% of the outflow and the latest matched inflow preceded the outflow by 105 minutes. This is an allocation hypothesis consistent with possible collection/consolidation, not proof of fund origin.",
+    "limitations": "Aggregation compares outgoing amounts with bounded FIFO-matched recent inflows; inflows may have other sources and matches are allocation hypotheses, not proof of origin.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hub_account": "ACC0089",
+      "distinct_matched_senders": 7,
+      "threshold_min_senders": 3,
+      "inflow_transaction_ids": [
+        "T000694",
+        "T000695",
+        "T000699",
+        "T000713",
+        "T000715",
+        "T000719",
+        "T000724"
+      ],
+      "outflow_transaction_ids": [
+        "T000730"
+      ],
+      "matched_inflow_amount": 206500.0,
+      "matched_inflow_to_received_ratio": 0.6403,
+      "outflow_total_amount": 309600.0,
+      "matched_inflow_to_outflow_ratio": 0.667,
+      "pass_through_ratio": 0.96,
+      "forwarded_volume_ratio": 0.6403,
+      "latest_inflow_to_outflow_delay_minutes": 105.0,
+      "matching_window_hours": 24.0,
+      "matched_flows": [
+        {
+          "incoming_tx_id": "T000694",
+          "outgoing_tx_id": "T000730",
+          "incoming_sender": "ACC0069",
+          "outgoing_receiver": "ACC0160",
+          "matched_amount": 21000.0,
+          "delay_minutes": 970.0
+        },
+        {
+          "incoming_tx_id": "T000695",
+          "outgoing_tx_id": "T000730",
+          "incoming_sender": "ACC0113",
+          "outgoing_receiver": "ACC0160",
+          "matched_amount": 43500.0,
+          "delay_minutes": 854.0
+        },
+        {
+          "incoming_tx_id": "T000699",
+          "outgoing_tx_id": "T000730",
+          "incoming_sender": "ACC0067",
+          "outgoing_receiver": "ACC0160",
+          "matched_amount": 23500.0,
+          "delay_minutes": 517.0
+        },
+        {
+          "incoming_tx_id": "T000713",
+          "outgoing_tx_id": "T000730",
+          "incoming_sender": "ACC0129",
+          "outgoing_receiver": "ACC0160",
+          "matched_amount": 39500.0,
+          "delay_minutes": 302.0
+        },
+        {
+          "incoming_tx_id": "T000715",
+          "outgoing_tx_id": "T000730",
+          "incoming_sender": "ACC0184",
+          "outgoing_receiver": "ACC0160",
+          "matched_amount": 14500.0,
+          "delay_minutes": 272.0
+        },
+        {
+          "incoming_tx_id": "T000719",
+          "outgoing_tx_id": "T000730",
+          "incoming_sender": "ACC0125",
+          "outgoing_receiver": "ACC0160",
+          "matched_amount": 33500.0,
+          "delay_minutes": 185.0
+        },
+        {
+          "incoming_tx_id": "T000724",
+          "outgoing_tx_id": "T000730",
+          "incoming_sender": "ACC0024",
+          "outgoing_receiver": "ACC0160",
+          "matched_amount": 31000.0,
+          "delay_minutes": 105.0
+        }
+      ]
+    },
+    "max_transaction_risk": 84,
+    "mean_transaction_risk": 58.88,
+    "max_account_risk": 63,
+    "pattern_risk_score": 79,
+    "rank": 17
+  },
+  {
+    "pattern_id": "PAT-AGG-001",
+    "pattern_type": "aggregation",
+    "pattern_label": "Aggregation fan-in → outflow",
+    "accounts": [
+      "ACC0020",
+      "ACC0032",
+      "ACC0059",
+      "ACC0097",
+      "ACC0100",
+      "ACC0110",
+      "ACC0118",
+      "ACC0133",
+      "ACC0181",
+      "ACC0206",
+      "ACC0126",
+      "ACC0105"
+    ],
+    "transaction_ids": [
+      "T000290",
+      "T000291",
+      "T000292",
+      "T000294",
+      "T000296",
+      "T000301",
+      "T000304",
+      "T000306",
+      "T000308",
+      "T000311",
+      "T000319"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0097",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000290",
+        "amount": 17500.0,
+        "timestamp": "2026-11-10 21:54:43"
+      },
+      {
+        "sender_account": "ACC0118",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000291",
+        "amount": 28000.0,
+        "timestamp": "2026-11-10 22:26:43"
+      },
+      {
+        "sender_account": "ACC0181",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000292",
+        "amount": 23500.0,
+        "timestamp": "2026-11-10 22:34:43"
+      },
+      {
+        "sender_account": "ACC0110",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000294",
+        "amount": 14500.0,
+        "timestamp": "2026-11-11 00:48:43"
+      },
+      {
+        "sender_account": "ACC0133",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000296",
+        "amount": 18000.0,
+        "timestamp": "2026-11-11 05:54:43"
+      },
+      {
+        "sender_account": "ACC0100",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000301",
+        "amount": 44000.0,
+        "timestamp": "2026-11-11 09:01:43"
+      },
+      {
+        "sender_account": "ACC0059",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000304",
+        "amount": 20500.0,
+        "timestamp": "2026-11-11 11:38:43"
+      },
+      {
+        "sender_account": "ACC0032",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000306",
+        "amount": 30500.0,
+        "timestamp": "2026-11-11 12:46:43"
+      },
+      {
+        "sender_account": "ACC0020",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000308",
+        "amount": 24000.0,
+        "timestamp": "2026-11-11 14:48:43"
+      },
+      {
+        "sender_account": "ACC0206",
+        "receiver_account": "ACC0126",
+        "transaction_id": "T000311",
+        "amount": 23000.0,
+        "timestamp": "2026-11-11 17:22:43"
+      },
+      {
+        "sender_account": "ACC0126",
+        "receiver_account": "ACC0105",
+        "transaction_id": "T000319",
+        "amount": 273600.0,
+        "timestamp": "2026-11-11 20:39:43"
+      }
+    ],
+    "timestamps": [
+      "2026-11-10 21:54:43",
+      "2026-11-10 22:26:43",
+      "2026-11-10 22:34:43",
+      "2026-11-11 00:48:43",
+      "2026-11-11 05:54:43",
+      "2026-11-11 09:01:43",
+      "2026-11-11 11:38:43",
+      "2026-11-11 12:46:43",
+      "2026-11-11 14:48:43",
+      "2026-11-11 17:22:43",
+      "2026-11-11 20:39:43"
+    ],
+    "amounts": [
+      17500.0,
+      28000.0,
+      23500.0,
+      14500.0,
+      18000.0,
+      44000.0,
+      20500.0,
+      30500.0,
+      24000.0,
+      23000.0,
+      273600.0
+    ],
+    "start_time": "2026-11-10 21:54:43",
+    "end_time": "2026-11-11 20:39:43",
+    "duration_minutes": 1365.0,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.915936,
+      "amount_range_relative": 0.947003,
+      "min_amount": 14500.0,
+      "max_amount": 273600.0,
+      "total_amount": 517100.0,
+      "retention_ratio": 15.634286,
+      "distinct_senders": 11,
+      "distinct_receivers": 2
+    },
+    "strength": 0.928,
+    "roles": {
+      "ACC0020": [
+        "source"
+      ],
+      "ACC0032": [
+        "source"
+      ],
+      "ACC0059": [
+        "source"
+      ],
+      "ACC0097": [
+        "source"
+      ],
+      "ACC0100": [
+        "source"
+      ],
+      "ACC0110": [
+        "source"
+      ],
+      "ACC0118": [
+        "source"
+      ],
+      "ACC0133": [
+        "source"
+      ],
+      "ACC0181": [
+        "source"
+      ],
+      "ACC0206": [
+        "source"
+      ],
+      "ACC0126": [
+        "collection"
+      ],
+      "ACC0105": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Aggregation hub ACC0126: 10 distinct senders transferred recent inflows totaling 243,500 KZT matched amount (account total received 285,000 KZT) and the hub forwarded to ACC0105 via transaction(s) T000319 totaling 273,600 KZT; matched inflow covers 89% of the outflow and the latest matched inflow preceded the outflow by 197 minutes. This is an allocation hypothesis consistent with possible collection/consolidation, not proof of fund origin.",
+    "limitations": "Aggregation compares outgoing amounts with bounded FIFO-matched recent inflows; inflows may have other sources and matches are allocation hypotheses, not proof of origin.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hub_account": "ACC0126",
+      "distinct_matched_senders": 10,
+      "threshold_min_senders": 3,
+      "inflow_transaction_ids": [
+        "T000290",
+        "T000291",
+        "T000292",
+        "T000294",
+        "T000296",
+        "T000301",
+        "T000304",
+        "T000306",
+        "T000308",
+        "T000311"
+      ],
+      "outflow_transaction_ids": [
+        "T000319"
+      ],
+      "matched_inflow_amount": 243500.0,
+      "matched_inflow_to_received_ratio": 0.8544,
+      "outflow_total_amount": 273600.0,
+      "matched_inflow_to_outflow_ratio": 0.89,
+      "pass_through_ratio": 0.96,
+      "forwarded_volume_ratio": 0.8544,
+      "latest_inflow_to_outflow_delay_minutes": 197.0,
+      "matching_window_hours": 24.0,
+      "matched_flows": [
+        {
+          "incoming_tx_id": "T000290",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0097",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 17500.0,
+          "delay_minutes": 1365.0
+        },
+        {
+          "incoming_tx_id": "T000291",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0118",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 28000.0,
+          "delay_minutes": 1333.0
+        },
+        {
+          "incoming_tx_id": "T000292",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0181",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 23500.0,
+          "delay_minutes": 1325.0
+        },
+        {
+          "incoming_tx_id": "T000294",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0110",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 14500.0,
+          "delay_minutes": 1191.0
+        },
+        {
+          "incoming_tx_id": "T000296",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0133",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 18000.0,
+          "delay_minutes": 885.0
+        },
+        {
+          "incoming_tx_id": "T000301",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0100",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 44000.0,
+          "delay_minutes": 698.0
+        },
+        {
+          "incoming_tx_id": "T000304",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0059",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 20500.0,
+          "delay_minutes": 541.0
+        },
+        {
+          "incoming_tx_id": "T000306",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0032",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 30500.0,
+          "delay_minutes": 473.0
+        },
+        {
+          "incoming_tx_id": "T000308",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0020",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 24000.0,
+          "delay_minutes": 351.0
+        },
+        {
+          "incoming_tx_id": "T000311",
+          "outgoing_tx_id": "T000319",
+          "incoming_sender": "ACC0206",
+          "outgoing_receiver": "ACC0105",
+          "matched_amount": 23000.0,
+          "delay_minutes": 197.0
+        }
+      ]
+    },
+    "max_transaction_risk": 74,
+    "mean_transaction_risk": 57.36,
+    "max_account_risk": 67,
+    "pattern_risk_score": 78,
+    "rank": 18
+  },
+  {
+    "pattern_id": "PAT-TOB-001",
+    "pattern_type": "takeover_burst",
+    "pattern_label": "Account-takeover-like burst",
+    "accounts": [
+      "ACC0078",
+      "ACC0165",
+      "ACC0130",
+      "ACC0122",
+      "ACC0205",
+      "ACC0188"
+    ],
+    "transaction_ids": [
+      "T000212",
+      "T000213",
+      "T000214",
+      "T000215",
+      "T000216"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0078",
+        "receiver_account": "ACC0165",
+        "transaction_id": "T000212",
+        "amount": 55700.0,
+        "timestamp": "2026-11-09 03:34:45"
+      },
+      {
+        "sender_account": "ACC0078",
+        "receiver_account": "ACC0130",
+        "transaction_id": "T000213",
+        "amount": 94700.0,
+        "timestamp": "2026-11-09 03:35:58"
+      },
+      {
+        "sender_account": "ACC0078",
+        "receiver_account": "ACC0122",
+        "transaction_id": "T000214",
+        "amount": 94200.0,
+        "timestamp": "2026-11-09 03:40:18"
+      },
+      {
+        "sender_account": "ACC0078",
+        "receiver_account": "ACC0205",
+        "transaction_id": "T000215",
+        "amount": 54700.0,
+        "timestamp": "2026-11-09 03:44:44"
+      },
+      {
+        "sender_account": "ACC0078",
+        "receiver_account": "ACC0188",
+        "transaction_id": "T000216",
+        "amount": 96300.0,
+        "timestamp": "2026-11-09 03:46:58"
+      }
+    ],
+    "timestamps": [
+      "2026-11-09 03:34:45",
+      "2026-11-09 03:35:58",
+      "2026-11-09 03:40:18",
+      "2026-11-09 03:44:44",
+      "2026-11-09 03:46:58"
+    ],
+    "amounts": [
+      55700.0,
+      94700.0,
+      94200.0,
+      54700.0,
+      96300.0
+    ],
+    "start_time": "2026-11-09 03:34:45",
+    "end_time": "2026-11-09 03:46:58",
+    "duration_minutes": 12.22,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.431983,
+      "amount_range_relative": 0.431983,
+      "min_amount": 54700.0,
+      "max_amount": 96300.0,
+      "total_amount": 395600.0,
+      "retention_ratio": 1.728905,
+      "distinct_senders": 1,
+      "distinct_receivers": 5
+    },
+    "strength": 1.0,
+    "roles": {
+      "ACC0078": [
+        "source"
+      ],
+      "ACC0165": [
+        "destination"
+      ],
+      "ACC0130": [
+        "destination"
+      ],
+      "ACC0122": [
+        "destination"
+      ],
+      "ACC0205": [
+        "destination"
+      ],
+      "ACC0188": [
+        "destination"
+      ]
+    },
+    "evidence_family": "behavioral_pattern",
+    "explanation": "Sender ACC0078 made 5 outgoing transfers totaling 395,600 KZT to 5 recipient(s) within 12 minutes; 100% occurred in the configured nighttime window and 100% went to recipients new to this sender. Burst amount was 3.33x the sender's median other outgoing amount. This pattern is consistent with a possible account-takeover-like burst and requires human review; it is not proof of takeover or fraud.",
+    "limitations": "Nighttime rapid outgoing activity to new recipients is retrospective pattern evidence and can have legitimate explanations; not proof of account takeover.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "transfer_count": 5,
+      "threshold_count": 4,
+      "duration_minutes": 12.22,
+      "max_duration_minutes": 30.0,
+      "night_fraction": 1.0,
+      "min_night_fraction": 0.5,
+      "new_recipient_fraction": 1.0,
+      "min_new_recipient_fraction": 0.6,
+      "burst_mean_amount": 79120.0,
+      "sender_other_median_outgoing": 23750.0,
+      "anomaly_ratio_vs_median": 3.3314,
+      "anomaly_ratio_threshold": 2.0,
+      "window_minutes": 30
+    },
+    "max_transaction_risk": 57,
+    "mean_transaction_risk": 48.4,
+    "max_account_risk": 72,
+    "pattern_risk_score": 75,
+    "rank": 19
+  },
+  {
+    "pattern_id": "PAT-TOB-002",
+    "pattern_type": "takeover_burst",
+    "pattern_label": "Account-takeover-like burst",
+    "accounts": [
+      "ACC0076",
+      "ACC0003",
+      "ACC0025",
+      "ACC0057",
+      "ACC0066",
+      "ACC0190"
+    ],
+    "transaction_ids": [
+      "T000452",
+      "T000453",
+      "T000454",
+      "T000455",
+      "T000456"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0076",
+        "receiver_account": "ACC0003",
+        "transaction_id": "T000452",
+        "amount": 29100.0,
+        "timestamp": "2026-11-16 02:58:14"
+      },
+      {
+        "sender_account": "ACC0076",
+        "receiver_account": "ACC0025",
+        "transaction_id": "T000453",
+        "amount": 24700.0,
+        "timestamp": "2026-11-16 03:01:20"
+      },
+      {
+        "sender_account": "ACC0076",
+        "receiver_account": "ACC0057",
+        "transaction_id": "T000454",
+        "amount": 24400.0,
+        "timestamp": "2026-11-16 03:03:26"
+      },
+      {
+        "sender_account": "ACC0076",
+        "receiver_account": "ACC0066",
+        "transaction_id": "T000455",
+        "amount": 20800.0,
+        "timestamp": "2026-11-16 03:06:17"
+      },
+      {
+        "sender_account": "ACC0076",
+        "receiver_account": "ACC0190",
+        "transaction_id": "T000456",
+        "amount": 20700.0,
+        "timestamp": "2026-11-16 03:09:13"
+      }
+    ],
+    "timestamps": [
+      "2026-11-16 02:58:14",
+      "2026-11-16 03:01:20",
+      "2026-11-16 03:03:26",
+      "2026-11-16 03:06:17",
+      "2026-11-16 03:09:13"
+    ],
+    "amounts": [
+      29100.0,
+      24700.0,
+      24400.0,
+      20800.0,
+      20700.0
+    ],
+    "start_time": "2026-11-16 02:58:14",
+    "end_time": "2026-11-16 03:09:13",
+    "duration_minutes": 10.98,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.151203,
+      "amount_range_relative": 0.28866,
+      "min_amount": 20700.0,
+      "max_amount": 29100.0,
+      "total_amount": 119700.0,
+      "retention_ratio": 0.71134,
+      "distinct_senders": 1,
+      "distinct_receivers": 5
+    },
+    "strength": 1.0,
+    "roles": {
+      "ACC0076": [
+        "source"
+      ],
+      "ACC0003": [
+        "destination"
+      ],
+      "ACC0025": [
+        "destination"
+      ],
+      "ACC0057": [
+        "destination"
+      ],
+      "ACC0066": [
+        "destination"
+      ],
+      "ACC0190": [
+        "destination"
+      ]
+    },
+    "evidence_family": "behavioral_pattern",
+    "explanation": "Sender ACC0076 made 5 outgoing transfers totaling 119,700 KZT to 5 recipient(s) within 11 minutes; 100% occurred in the configured nighttime window and 100% went to recipients new to this sender. Burst amount was 2.32x the sender's median other outgoing amount. This pattern is consistent with a possible account-takeover-like burst and requires human review; it is not proof of takeover or fraud.",
+    "limitations": "Nighttime rapid outgoing activity to new recipients is retrospective pattern evidence and can have legitimate explanations; not proof of account takeover.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "transfer_count": 5,
+      "threshold_count": 4,
+      "duration_minutes": 10.98,
+      "max_duration_minutes": 30.0,
+      "night_fraction": 1.0,
+      "min_night_fraction": 0.5,
+      "new_recipient_fraction": 1.0,
+      "min_new_recipient_fraction": 0.6,
+      "burst_mean_amount": 23940.0,
+      "sender_other_median_outgoing": 10320.0,
+      "anomaly_ratio_vs_median": 2.3198,
+      "anomaly_ratio_threshold": 2.0,
+      "window_minutes": 30
+    },
+    "max_transaction_risk": 57,
+    "mean_transaction_risk": 48.4,
+    "max_account_risk": 69,
+    "pattern_risk_score": 75,
+    "rank": 20
+  },
+  {
+    "pattern_id": "PAT-REP-002",
+    "pattern_type": "repeated_transfer",
+    "pattern_label": "Repeated near-identical transfers",
+    "accounts": [
+      "ACC0080",
+      "ACC0090"
+    ],
+    "transaction_ids": [
+      "T000396",
+      "T000397",
+      "T000399",
+      "T000400",
+      "T000402"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0080",
+        "receiver_account": "ACC0090",
+        "transaction_id": "T000396",
+        "amount": 99700.0,
+        "timestamp": "2026-11-14 12:28:54"
+      },
+      {
+        "sender_account": "ACC0080",
+        "receiver_account": "ACC0090",
+        "transaction_id": "T000397",
+        "amount": 99800.0,
+        "timestamp": "2026-11-14 12:54:29"
+      },
+      {
+        "sender_account": "ACC0080",
+        "receiver_account": "ACC0090",
+        "transaction_id": "T000399",
+        "amount": 99300.0,
+        "timestamp": "2026-11-14 13:23:09"
+      },
+      {
+        "sender_account": "ACC0080",
+        "receiver_account": "ACC0090",
+        "transaction_id": "T000400",
+        "amount": 99900.0,
+        "timestamp": "2026-11-14 13:50:26"
+      },
+      {
+        "sender_account": "ACC0080",
+        "receiver_account": "ACC0090",
+        "transaction_id": "T000402",
+        "amount": 99900.0,
+        "timestamp": "2026-11-14 14:57:16"
+      }
+    ],
+    "timestamps": [
+      "2026-11-14 12:28:54",
+      "2026-11-14 12:54:29",
+      "2026-11-14 13:23:09",
+      "2026-11-14 13:50:26",
+      "2026-11-14 14:57:16"
+    ],
+    "amounts": [
+      99700.0,
+      99800.0,
+      99300.0,
+      99900.0,
+      99900.0
+    ],
+    "start_time": "2026-11-14 12:28:54",
+    "end_time": "2026-11-14 14:57:16",
+    "duration_minutes": 148.37,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.006006,
+      "amount_range_relative": 0.006006,
+      "min_amount": 99300.0,
+      "max_amount": 99900.0,
+      "total_amount": 498600.0,
+      "retention_ratio": 1.002006,
+      "distinct_senders": 1,
+      "distinct_receivers": 1
+    },
+    "strength": 0.79,
+    "roles": {
+      "ACC0080": [
+        "source"
+      ],
+      "ACC0090": [
+        "destination"
+      ]
+    },
+    "evidence_family": "behavioral_pattern",
+    "explanation": "Sender ACC0080 made 5 transfers to the same recipient ACC0090 within 148 minutes totaling 498,600 KZT; amounts ranged 99,300–99,900 KZT (max relative range 0.6%). The repeated amounts are also close to round multiples, consistent with possible structuring. This is pattern evidence requiring review, not proof of structuring.",
+    "limitations": "Repeated near-identical transfers can be legitimate instalments, subscriptions or scheduled payments; context and human review required.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "transfer_count": 5,
+      "threshold_count": 4,
+      "window_hours": 24.0,
+      "duration_minutes": 148.37,
+      "relative_amount_range": 0.006006,
+      "max_allowed_relative_range": 0.03,
+      "near_round_amounts": true,
+      "round_step": 10000.0,
+      "round_tolerance": 0.02
+    },
+    "max_transaction_risk": 70,
+    "mean_transaction_risk": 65.4,
+    "max_account_risk": 64,
+    "pattern_risk_score": 72,
+    "rank": 21
+  },
+  {
+    "pattern_id": "PAT-SPL-003",
+    "pattern_type": "split",
+    "pattern_label": "Split-flow distribution",
+    "accounts": [
+      "ACC0188",
+      "ACC0096",
+      "ACC0182",
+      "ACC0109"
+    ],
+    "transaction_ids": [
+      "T000692",
+      "T000723",
+      "T000734"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0188",
+        "receiver_account": "ACC0096",
+        "transaction_id": "T000692",
+        "amount": 81700.0,
+        "timestamp": "2026-11-23 03:11:19"
+      },
+      {
+        "sender_account": "ACC0096",
+        "receiver_account": "ACC0182",
+        "transaction_id": "T000723",
+        "amount": 13000.0,
+        "timestamp": "2026-11-23 18:13:16"
+      },
+      {
+        "sender_account": "ACC0096",
+        "receiver_account": "ACC0109",
+        "transaction_id": "T000734",
+        "amount": 34830.0,
+        "timestamp": "2026-11-23 21:20:56"
+      }
+    ],
+    "timestamps": [
+      "2026-11-23 03:11:19",
+      "2026-11-23 18:13:16",
+      "2026-11-23 21:20:56"
+    ],
+    "amounts": [
+      81700.0,
+      13000.0,
+      34830.0
+    ],
+    "start_time": "2026-11-23 03:11:19",
+    "end_time": "2026-11-23 21:20:56",
+    "duration_minutes": 1089.62,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.840881,
+      "amount_range_relative": 0.840881,
+      "min_amount": 13000.0,
+      "max_amount": 81700.0,
+      "total_amount": 129530.0,
+      "retention_ratio": 0.426316,
+      "distinct_senders": 2,
+      "distinct_receivers": 3
+    },
+    "strength": 0.7622,
+    "roles": {
+      "ACC0188": [
+        "source"
+      ],
+      "ACC0096": [
+        "distribution"
+      ],
+      "ACC0182": [
+        "destination"
+      ],
+      "ACC0109": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Split-flow: ACC0096 received 81,700 KZT from ACC0188 (transaction T000692) and FIFO-matched 47,830 KZT (59%) across 2 outgoing transfer(s) to 2 recipient(s) (ACC0182, ACC0109) within 1090 minutes (outflows totaling 47,830 KZT). This allocation hypothesis is consistent with possible split-flow distribution, not proof of fund flow or illicit intent.",
+    "limitations": "Split-flow links one or more matched inflows to multiple outflows as an allocation hypothesis; legitimate treasury or payroll disbursement can produce similar shapes.",
+    "overlap": {
+      "pattern_ids": [
+        "PAT-TOB-003"
+      ],
+      "shared_transaction_ids": [
+        "T000692"
+      ]
+    },
+    "supporting_evidence": {
+      "hub_account": "ACC0096",
+      "incoming_transaction_id": "T000692",
+      "incoming_sender": "ACC0188",
+      "incoming_amount": 81700.0,
+      "outflow_transaction_ids": [
+        "T000723",
+        "T000734"
+      ],
+      "outflow_recipients": [
+        "ACC0182",
+        "ACC0109"
+      ],
+      "distinct_recipients": 2,
+      "threshold_min_recipients": 2,
+      "matched_outflow_amount": 47830.0,
+      "outflow_total_amount": 47830.0,
+      "forwarded_ratio": 0.5854,
+      "min_forwarded_ratio": 0.5,
+      "max_forwarded_ratio": 1.1,
+      "duration_minutes": 1089.62,
+      "first_outflow_delay_minutes": 901.95,
+      "matching_window_hours": 24.0,
+      "matched_flows": [
+        {
+          "incoming_tx_id": "T000692",
+          "outgoing_tx_id": "T000723",
+          "outgoing_receiver": "ACC0182",
+          "matched_amount": 13000.0,
+          "delay_minutes": 901.95
+        },
+        {
+          "incoming_tx_id": "T000692",
+          "outgoing_tx_id": "T000734",
+          "outgoing_receiver": "ACC0109",
+          "matched_amount": 34830.0,
+          "delay_minutes": 1089.62
+        }
+      ]
+    },
+    "max_transaction_risk": 78,
+    "mean_transaction_risk": 41.33,
+    "max_account_risk": 72,
+    "pattern_risk_score": 71,
+    "rank": 22
+  },
+  {
+    "pattern_id": "PAT-LIN-006",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0118",
+      "ACC0106",
+      "ACC0022"
+    ],
+    "transaction_ids": [
+      "T000609",
+      "T000610"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0118",
+        "receiver_account": "ACC0106",
+        "transaction_id": "T000609",
+        "amount": 38000.0,
+        "timestamp": "2026-11-20 17:34:22"
+      },
+      {
+        "sender_account": "ACC0106",
+        "receiver_account": "ACC0022",
+        "transaction_id": "T000610",
+        "amount": 35100.0,
+        "timestamp": "2026-11-20 17:35:42"
+      }
+    ],
+    "timestamps": [
+      "2026-11-20 17:34:22",
+      "2026-11-20 17:35:42"
+    ],
+    "amounts": [
+      38000.0,
+      35100.0
+    ],
+    "start_time": "2026-11-20 17:34:22",
+    "end_time": "2026-11-20 17:35:42",
+    "duration_minutes": 1.33,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.076316,
+      "amount_range_relative": 0.076316,
+      "min_amount": 35100.0,
+      "max_amount": 38000.0,
+      "total_amount": 73100.0,
+      "retention_ratio": 0.923684,
+      "distinct_senders": 2,
+      "distinct_receivers": 2
+    },
+    "strength": 0.7092,
+    "roles": {
+      "ACC0118": [
+        "source"
+      ],
+      "ACC0106": [
+        "intermediary"
+      ],
+      "ACC0022": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 2 transfers from ACC0118 to ACC0022 via 1 intermediary account(s) (ACC0106) within 1 minutes; amounts moved from 38,000 KZT to 35,100 KZT (retention 92% where applicable; maximum relative difference between consecutive hops 7.6%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 2,
+      "intermediary_accounts": [
+        "ACC0106"
+      ],
+      "max_relative_difference": 0.076316,
+      "retention_ratio": 0.923684,
+      "duration_minutes": 1.33,
+      "avg_hop_minutes": 1.33,
+      "max_hop_minutes": 1.33,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 70,
+    "mean_transaction_risk": 67.5,
+    "max_account_risk": 70,
+    "pattern_risk_score": 70,
+    "rank": 23
+  },
+  {
+    "pattern_id": "PAT-REP-001",
+    "pattern_type": "repeated_transfer",
+    "pattern_label": "Repeated near-identical transfers",
+    "accounts": [
+      "ACC0210",
+      "ACC0205"
+    ],
+    "transaction_ids": [
+      "T000142",
+      "T000143",
+      "T000146",
+      "T000148",
+      "T000151",
+      "T000152"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0210",
+        "receiver_account": "ACC0205",
+        "transaction_id": "T000142",
+        "amount": 49800.0,
+        "timestamp": "2026-11-06 12:21:49"
+      },
+      {
+        "sender_account": "ACC0210",
+        "receiver_account": "ACC0205",
+        "transaction_id": "T000143",
+        "amount": 49700.0,
+        "timestamp": "2026-11-06 12:46:12"
+      },
+      {
+        "sender_account": "ACC0210",
+        "receiver_account": "ACC0205",
+        "transaction_id": "T000146",
+        "amount": 49700.0,
+        "timestamp": "2026-11-06 13:51:19"
+      },
+      {
+        "sender_account": "ACC0210",
+        "receiver_account": "ACC0205",
+        "transaction_id": "T000148",
+        "amount": 49900.0,
+        "timestamp": "2026-11-06 14:29:38"
+      },
+      {
+        "sender_account": "ACC0210",
+        "receiver_account": "ACC0205",
+        "transaction_id": "T000151",
+        "amount": 49800.0,
+        "timestamp": "2026-11-06 15:31:27"
+      },
+      {
+        "sender_account": "ACC0210",
+        "receiver_account": "ACC0205",
+        "transaction_id": "T000152",
+        "amount": 49700.0,
+        "timestamp": "2026-11-06 16:21:00"
+      }
+    ],
+    "timestamps": [
+      "2026-11-06 12:21:49",
+      "2026-11-06 12:46:12",
+      "2026-11-06 13:51:19",
+      "2026-11-06 14:29:38",
+      "2026-11-06 15:31:27",
+      "2026-11-06 16:21:00"
+    ],
+    "amounts": [
+      49800.0,
+      49700.0,
+      49700.0,
+      49900.0,
+      49800.0,
+      49700.0
+    ],
+    "start_time": "2026-11-06 12:21:49",
+    "end_time": "2026-11-06 16:21:00",
+    "duration_minutes": 239.18,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.004008,
+      "amount_range_relative": 0.004008,
+      "min_amount": 49700.0,
+      "max_amount": 49900.0,
+      "total_amount": 298600.0,
+      "retention_ratio": 0.997992,
+      "distinct_senders": 1,
+      "distinct_receivers": 1
+    },
+    "strength": 0.89,
+    "roles": {
+      "ACC0210": [
+        "source"
+      ],
+      "ACC0205": [
+        "destination"
+      ]
+    },
+    "evidence_family": "behavioral_pattern",
+    "explanation": "Sender ACC0210 made 6 transfers to the same recipient ACC0205 within 239 minutes totaling 298,600 KZT; amounts ranged 49,700–49,900 KZT (max relative range 0.4%). The repeated amounts are also close to round multiples, consistent with possible structuring. This is pattern evidence requiring review, not proof of structuring.",
+    "limitations": "Repeated near-identical transfers can be legitimate instalments, subscriptions or scheduled payments; context and human review required.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "transfer_count": 6,
+      "threshold_count": 4,
+      "window_hours": 24.0,
+      "duration_minutes": 239.18,
+      "relative_amount_range": 0.004008,
+      "max_allowed_relative_range": 0.03,
+      "near_round_amounts": true,
+      "round_step": 10000.0,
+      "round_tolerance": 0.02
+    },
+    "max_transaction_risk": 54,
+    "mean_transaction_risk": 50.67,
+    "max_account_risk": 61,
+    "pattern_risk_score": 69,
+    "rank": 24
+  },
+  {
+    "pattern_id": "PAT-CAM-002",
+    "pattern_type": "coordinated_amount",
+    "pattern_label": "Coordinated multi-sender amount similarity",
+    "accounts": [
+      "ACC0013",
+      "ACC0029",
+      "ACC0166",
+      "ACC0182",
+      "ACC0058"
+    ],
+    "transaction_ids": [
+      "T000503",
+      "T000504",
+      "T000505",
+      "T000527"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0166",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000503",
+        "amount": 5000.0,
+        "timestamp": "2026-11-17 11:52:57"
+      },
+      {
+        "sender_account": "ACC0182",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000504",
+        "amount": 5000.0,
+        "timestamp": "2026-11-17 13:23:30"
+      },
+      {
+        "sender_account": "ACC0013",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000505",
+        "amount": 5000.0,
+        "timestamp": "2026-11-17 13:36:21"
+      },
+      {
+        "sender_account": "ACC0029",
+        "receiver_account": "ACC0058",
+        "transaction_id": "T000527",
+        "amount": 5000.0,
+        "timestamp": "2026-11-17 21:29:48"
+      }
+    ],
+    "timestamps": [
+      "2026-11-17 11:52:57",
+      "2026-11-17 13:23:30",
+      "2026-11-17 13:36:21",
+      "2026-11-17 21:29:48"
+    ],
+    "amounts": [
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0
+    ],
+    "start_time": "2026-11-17 11:52:57",
+    "end_time": "2026-11-17 21:29:48",
+    "duration_minutes": 576.85,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.0,
+      "amount_range_relative": 0.0,
+      "min_amount": 5000.0,
+      "max_amount": 5000.0,
+      "total_amount": 20000.0,
+      "retention_ratio": 1.0,
+      "distinct_senders": 4,
+      "distinct_receivers": 1
+    },
+    "strength": 0.7,
+    "roles": {
+      "ACC0013": [
+        "source"
+      ],
+      "ACC0029": [
+        "source"
+      ],
+      "ACC0166": [
+        "source"
+      ],
+      "ACC0182": [
+        "source"
+      ],
+      "ACC0058": [
+        "collection"
+      ]
+    },
+    "evidence_family": "behavioral_pattern",
+    "explanation": "Receiver ACC0058 received 4 transfers from 4 distinct senders totaling 20,000 KZT within 577 minutes, with near-identical amounts (5,000–5,000 KZT; max relative difference 0.0%). This is consistent with coordinated multi-sender payments (possibly smurfing or a shared collection) and requires review; it is not proof of illicit intent.",
+    "limitations": "Similar amounts from multiple senders can reflect merchant collections, shared bills or payroll; not proof of smurfing.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "distinct_senders": 4,
+      "transfer_count": 4,
+      "threshold_distinct_senders": 4,
+      "threshold_count": 4,
+      "window_hours": 24.0,
+      "duration_minutes": 576.85,
+      "relative_amount_range": 0.0,
+      "max_allowed_relative_diff": 0.03,
+      "group_share_of_receiver_window_inflows": 1.0,
+      "dominant_share_threshold": 0.75
+    },
+    "max_transaction_risk": 79,
+    "mean_transaction_risk": 48.5,
+    "max_account_risk": 55,
+    "pattern_risk_score": 67,
+    "rank": 25
+  },
+  {
+    "pattern_id": "PAT-LIN-008",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0072",
+      "ACC0087",
+      "ACC0171"
+    ],
+    "transaction_ids": [
+      "T000700",
+      "T000706"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0072",
+        "receiver_account": "ACC0087",
+        "transaction_id": "T000700",
+        "amount": 6000.0,
+        "timestamp": "2026-11-23 12:02:05"
+      },
+      {
+        "sender_account": "ACC0087",
+        "receiver_account": "ACC0171",
+        "transaction_id": "T000706",
+        "amount": 6500.0,
+        "timestamp": "2026-11-23 13:24:08"
+      }
+    ],
+    "timestamps": [
+      "2026-11-23 12:02:05",
+      "2026-11-23 13:24:08"
+    ],
+    "amounts": [
+      6000.0,
+      6500.0
+    ],
+    "start_time": "2026-11-23 12:02:05",
+    "end_time": "2026-11-23 13:24:08",
+    "duration_minutes": 82.05,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.076923,
+      "amount_range_relative": 0.076923,
+      "min_amount": 6000.0,
+      "max_amount": 6500.0,
+      "total_amount": 12500.0,
+      "retention_ratio": 1.083333,
+      "distinct_senders": 2,
+      "distinct_receivers": 2
+    },
+    "strength": 0.6777,
+    "roles": {
+      "ACC0072": [
+        "source"
+      ],
+      "ACC0087": [
+        "intermediary"
+      ],
+      "ACC0171": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 2 transfers from ACC0072 to ACC0171 via 1 intermediary account(s) (ACC0087) within 82 minutes; amounts moved from 6,000 KZT to 6,500 KZT (retention 108% where applicable; maximum relative difference between consecutive hops 7.7%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 2,
+      "intermediary_accounts": [
+        "ACC0087"
+      ],
+      "max_relative_difference": 0.076923,
+      "retention_ratio": 1.083333,
+      "duration_minutes": 82.05,
+      "avg_hop_minutes": 82.05,
+      "max_hop_minutes": 82.05,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 66,
+    "mean_transaction_risk": 64.0,
+    "max_account_risk": 67,
+    "pattern_risk_score": 67,
+    "rank": 26
+  },
+  {
+    "pattern_id": "PAT-REP-003",
+    "pattern_type": "repeated_transfer",
+    "pattern_label": "Repeated near-identical transfers",
+    "accounts": [
+      "ACC0090",
+      "ACC0199"
+    ],
+    "transaction_ids": [
+      "T000653",
+      "T000656",
+      "T000658",
+      "T000661",
+      "T000663"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0090",
+        "receiver_account": "ACC0199",
+        "transaction_id": "T000653",
+        "amount": 49800.0,
+        "timestamp": "2026-11-22 12:24:35"
+      },
+      {
+        "sender_account": "ACC0090",
+        "receiver_account": "ACC0199",
+        "transaction_id": "T000656",
+        "amount": 49300.0,
+        "timestamp": "2026-11-22 13:10:16"
+      },
+      {
+        "sender_account": "ACC0090",
+        "receiver_account": "ACC0199",
+        "transaction_id": "T000658",
+        "amount": 49300.0,
+        "timestamp": "2026-11-22 13:43:03"
+      },
+      {
+        "sender_account": "ACC0090",
+        "receiver_account": "ACC0199",
+        "transaction_id": "T000661",
+        "amount": 49800.0,
+        "timestamp": "2026-11-22 14:27:14"
+      },
+      {
+        "sender_account": "ACC0090",
+        "receiver_account": "ACC0199",
+        "transaction_id": "T000663",
+        "amount": 49900.0,
+        "timestamp": "2026-11-22 14:52:47"
+      }
+    ],
+    "timestamps": [
+      "2026-11-22 12:24:35",
+      "2026-11-22 13:10:16",
+      "2026-11-22 13:43:03",
+      "2026-11-22 14:27:14",
+      "2026-11-22 14:52:47"
+    ],
+    "amounts": [
+      49800.0,
+      49300.0,
+      49300.0,
+      49800.0,
+      49900.0
+    ],
+    "start_time": "2026-11-22 12:24:35",
+    "end_time": "2026-11-22 14:52:47",
+    "duration_minutes": 148.2,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.01004,
+      "amount_range_relative": 0.012024,
+      "min_amount": 49300.0,
+      "max_amount": 49900.0,
+      "total_amount": 248100.0,
+      "retention_ratio": 1.002008,
+      "distinct_senders": 1,
+      "distinct_receivers": 1
+    },
+    "strength": 0.79,
+    "roles": {
+      "ACC0090": [
+        "source"
+      ],
+      "ACC0199": [
+        "destination"
+      ]
+    },
+    "evidence_family": "behavioral_pattern",
+    "explanation": "Sender ACC0090 made 5 transfers to the same recipient ACC0199 within 148 minutes totaling 248,100 KZT; amounts ranged 49,300–49,900 KZT (max relative range 1.2%). The repeated amounts are also close to round multiples, consistent with possible structuring. This is pattern evidence requiring review, not proof of structuring.",
+    "limitations": "Repeated near-identical transfers can be legitimate instalments, subscriptions or scheduled payments; context and human review required.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "transfer_count": 5,
+      "threshold_count": 4,
+      "window_hours": 24.0,
+      "duration_minutes": 148.2,
+      "relative_amount_range": 0.012024,
+      "max_allowed_relative_range": 0.03,
+      "near_round_amounts": true,
+      "round_step": 10000.0,
+      "round_tolerance": 0.02
+    },
+    "max_transaction_risk": 52,
+    "mean_transaction_risk": 45.6,
+    "max_account_risk": 59,
+    "pattern_risk_score": 63,
+    "rank": 27
+  },
+  {
+    "pattern_id": "PAT-SPL-001",
+    "pattern_type": "split",
+    "pattern_label": "Split-flow distribution",
+    "accounts": [
+      "ACC0184",
+      "ACC0069",
+      "ACC0022",
+      "ACC0109"
+    ],
+    "transaction_ids": [
+      "T000373",
+      "T000383",
+      "T000386"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0184",
+        "receiver_account": "ACC0069",
+        "transaction_id": "T000373",
+        "amount": 10000.0,
+        "timestamp": "2026-11-13 17:09:47"
+      },
+      {
+        "sender_account": "ACC0069",
+        "receiver_account": "ACC0022",
+        "transaction_id": "T000383",
+        "amount": 6110.0,
+        "timestamp": "2026-11-13 20:39:03"
+      },
+      {
+        "sender_account": "ACC0069",
+        "receiver_account": "ACC0109",
+        "transaction_id": "T000386",
+        "amount": 22500.0,
+        "timestamp": "2026-11-13 21:09:40"
+      }
+    ],
+    "timestamps": [
+      "2026-11-13 17:09:47",
+      "2026-11-13 20:39:03",
+      "2026-11-13 21:09:40"
+    ],
+    "amounts": [
+      10000.0,
+      6110.0,
+      22500.0
+    ],
+    "start_time": "2026-11-13 17:09:47",
+    "end_time": "2026-11-13 21:09:40",
+    "duration_minutes": 239.88,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.728444,
+      "amount_range_relative": 0.728444,
+      "min_amount": 6110.0,
+      "max_amount": 22500.0,
+      "total_amount": 38610.0,
+      "retention_ratio": 2.25,
+      "distinct_senders": 2,
+      "distinct_receivers": 3
+    },
+    "strength": 0.8958,
+    "roles": {
+      "ACC0184": [
+        "source"
+      ],
+      "ACC0069": [
+        "distribution"
+      ],
+      "ACC0022": [
+        "destination"
+      ],
+      "ACC0109": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Split-flow: ACC0069 received 10,000 KZT from ACC0184 (transaction T000373) and FIFO-matched 10,000 KZT (100%) across 2 outgoing transfer(s) to 2 recipient(s) (ACC0022, ACC0109) within 240 minutes (outflows totaling 28,610 KZT). This allocation hypothesis is consistent with possible split-flow distribution, not proof of fund flow or illicit intent.",
+    "limitations": "Split-flow links one or more matched inflows to multiple outflows as an allocation hypothesis; legitimate treasury or payroll disbursement can produce similar shapes.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hub_account": "ACC0069",
+      "incoming_transaction_id": "T000373",
+      "incoming_sender": "ACC0184",
+      "incoming_amount": 10000.0,
+      "outflow_transaction_ids": [
+        "T000383",
+        "T000386"
+      ],
+      "outflow_recipients": [
+        "ACC0022",
+        "ACC0109"
+      ],
+      "distinct_recipients": 2,
+      "threshold_min_recipients": 2,
+      "matched_outflow_amount": 10000.0,
+      "outflow_total_amount": 28610.0,
+      "forwarded_ratio": 1.0,
+      "min_forwarded_ratio": 0.5,
+      "max_forwarded_ratio": 1.1,
+      "duration_minutes": 239.88,
+      "first_outflow_delay_minutes": 209.27,
+      "matching_window_hours": 24.0,
+      "matched_flows": [
+        {
+          "incoming_tx_id": "T000373",
+          "outgoing_tx_id": "T000383",
+          "outgoing_receiver": "ACC0022",
+          "matched_amount": 6110.0,
+          "delay_minutes": 209.27
+        },
+        {
+          "incoming_tx_id": "T000373",
+          "outgoing_tx_id": "T000386",
+          "outgoing_receiver": "ACC0109",
+          "matched_amount": 3890.0,
+          "delay_minutes": 239.88
+        }
+      ]
+    },
+    "max_transaction_risk": 49,
+    "mean_transaction_risk": 39.67,
+    "max_account_risk": 40,
+    "pattern_risk_score": 62,
+    "rank": 28
+  },
+  {
+    "pattern_id": "PAT-SPL-002",
+    "pattern_type": "split",
+    "pattern_label": "Split-flow distribution",
+    "accounts": [
+      "ACC0195",
+      "ACC0135",
+      "ACC0054",
+      "ACC0050"
+    ],
+    "transaction_ids": [
+      "T000643",
+      "T000651",
+      "T000684"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0195",
+        "receiver_account": "ACC0135",
+        "transaction_id": "T000643",
+        "amount": 7000.0,
+        "timestamp": "2026-11-21 21:13:01"
+      },
+      {
+        "sender_account": "ACC0135",
+        "receiver_account": "ACC0054",
+        "transaction_id": "T000651",
+        "amount": 4000.0,
+        "timestamp": "2026-11-22 12:14:43"
+      },
+      {
+        "sender_account": "ACC0135",
+        "receiver_account": "ACC0050",
+        "transaction_id": "T000684",
+        "amount": 4500.0,
+        "timestamp": "2026-11-22 20:16:18"
+      }
+    ],
+    "timestamps": [
+      "2026-11-21 21:13:01",
+      "2026-11-22 12:14:43",
+      "2026-11-22 20:16:18"
+    ],
+    "amounts": [
+      7000.0,
+      4000.0,
+      4500.0
+    ],
+    "start_time": "2026-11-21 21:13:01",
+    "end_time": "2026-11-22 20:16:18",
+    "duration_minutes": 1383.28,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.428571,
+      "amount_range_relative": 0.428571,
+      "min_amount": 4000.0,
+      "max_amount": 7000.0,
+      "total_amount": 15500.0,
+      "retention_ratio": 0.642857,
+      "distinct_senders": 2,
+      "distinct_receivers": 3
+    },
+    "strength": 0.8658,
+    "roles": {
+      "ACC0195": [
+        "source"
+      ],
+      "ACC0135": [
+        "distribution"
+      ],
+      "ACC0054": [
+        "destination"
+      ],
+      "ACC0050": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Split-flow: ACC0135 received 7,000 KZT from ACC0195 (transaction T000643) and FIFO-matched 7,000 KZT (100%) across 2 outgoing transfer(s) to 2 recipient(s) (ACC0054, ACC0050) within 1383 minutes (outflows totaling 8,500 KZT). This allocation hypothesis is consistent with possible split-flow distribution, not proof of fund flow or illicit intent.",
+    "limitations": "Split-flow links one or more matched inflows to multiple outflows as an allocation hypothesis; legitimate treasury or payroll disbursement can produce similar shapes.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hub_account": "ACC0135",
+      "incoming_transaction_id": "T000643",
+      "incoming_sender": "ACC0195",
+      "incoming_amount": 7000.0,
+      "outflow_transaction_ids": [
+        "T000651",
+        "T000684"
+      ],
+      "outflow_recipients": [
+        "ACC0054",
+        "ACC0050"
+      ],
+      "distinct_recipients": 2,
+      "threshold_min_recipients": 2,
+      "matched_outflow_amount": 7000.0,
+      "outflow_total_amount": 8500.0,
+      "forwarded_ratio": 1.0,
+      "min_forwarded_ratio": 0.5,
+      "max_forwarded_ratio": 1.1,
+      "duration_minutes": 1383.28,
+      "first_outflow_delay_minutes": 901.7,
+      "matching_window_hours": 24.0,
+      "matched_flows": [
+        {
+          "incoming_tx_id": "T000643",
+          "outgoing_tx_id": "T000651",
+          "outgoing_receiver": "ACC0054",
+          "matched_amount": 4000.0,
+          "delay_minutes": 901.7
+        },
+        {
+          "incoming_tx_id": "T000643",
+          "outgoing_tx_id": "T000684",
+          "outgoing_receiver": "ACC0050",
+          "matched_amount": 3000.0,
+          "delay_minutes": 1383.28
+        }
+      ]
+    },
+    "max_transaction_risk": 41,
+    "mean_transaction_risk": 34.67,
+    "max_account_risk": 34,
+    "pattern_risk_score": 57,
+    "rank": 29
+  },
+  {
+    "pattern_id": "PAT-LIN-011",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0071",
+      "ACC0144",
+      "ACC0046"
+    ],
+    "transaction_ids": [
+      "T000798",
+      "T000802"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0071",
+        "receiver_account": "ACC0144",
+        "transaction_id": "T000798",
+        "amount": 11500.0,
+        "timestamp": "2026-11-25 11:35:55"
+      },
+      {
+        "sender_account": "ACC0144",
+        "receiver_account": "ACC0046",
+        "transaction_id": "T000802",
+        "amount": 9250.0,
+        "timestamp": "2026-11-25 12:28:08"
+      }
+    ],
+    "timestamps": [
+      "2026-11-25 11:35:55",
+      "2026-11-25 12:28:08"
+    ],
+    "amounts": [
+      11500.0,
+      9250.0
+    ],
+    "start_time": "2026-11-25 11:35:55",
+    "end_time": "2026-11-25 12:28:08",
+    "duration_minutes": 52.22,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.195652,
+      "amount_range_relative": 0.195652,
+      "min_amount": 9250.0,
+      "max_amount": 11500.0,
+      "total_amount": 20750.0,
+      "retention_ratio": 0.804348,
+      "distinct_senders": 2,
+      "distinct_receivers": 2
+    },
+    "strength": 0.62,
+    "roles": {
+      "ACC0071": [
+        "source"
+      ],
+      "ACC0144": [
+        "intermediary"
+      ],
+      "ACC0046": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 2 transfers from ACC0071 to ACC0046 via 1 intermediary account(s) (ACC0144) within 52 minutes; amounts moved from 11,500 KZT to 9,250 KZT (retention 80% where applicable; maximum relative difference between consecutive hops 19.6%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 2,
+      "intermediary_accounts": [
+        "ACC0144"
+      ],
+      "max_relative_difference": 0.195652,
+      "retention_ratio": 0.804348,
+      "duration_minutes": 52.22,
+      "avg_hop_minutes": 52.22,
+      "max_hop_minutes": 52.22,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 41,
+    "mean_transaction_risk": 41.0,
+    "max_account_risk": 77,
+    "pattern_risk_score": 55,
+    "rank": 30
+  },
+  {
+    "pattern_id": "PAT-LIN-004",
+    "pattern_type": "linear",
+    "pattern_label": "Linear flow",
+    "accounts": [
+      "ACC0222",
+      "ACC0087",
+      "ACC0026"
+    ],
+    "transaction_ids": [
+      "T000537",
+      "T000543"
+    ],
+    "directed_relations": [
+      {
+        "sender_account": "ACC0222",
+        "receiver_account": "ACC0087",
+        "transaction_id": "T000537",
+        "amount": 5000.0,
+        "timestamp": "2026-11-18 09:53:53"
+      },
+      {
+        "sender_account": "ACC0087",
+        "receiver_account": "ACC0026",
+        "transaction_id": "T000543",
+        "amount": 6000.0,
+        "timestamp": "2026-11-18 13:53:02"
+      }
+    ],
+    "timestamps": [
+      "2026-11-18 09:53:53",
+      "2026-11-18 13:53:02"
+    ],
+    "amounts": [
+      5000.0,
+      6000.0
+    ],
+    "start_time": "2026-11-18 09:53:53",
+    "end_time": "2026-11-18 13:53:02",
+    "duration_minutes": 239.15,
+    "consistency": {
+      "max_relative_difference_consecutive": 0.166667,
+      "amount_range_relative": 0.166667,
+      "min_amount": 5000.0,
+      "max_amount": 6000.0,
+      "total_amount": 11000.0,
+      "retention_ratio": 1.2,
+      "distinct_senders": 2,
+      "distinct_receivers": 2
+    },
+    "strength": 0.6,
+    "roles": {
+      "ACC0222": [
+        "source"
+      ],
+      "ACC0087": [
+        "intermediary"
+      ],
+      "ACC0026": [
+        "destination"
+      ]
+    },
+    "evidence_family": "temporal_network",
+    "explanation": "Linear flow across 2 transfers from ACC0222 to ACC0026 via 1 intermediary account(s) (ACC0087) within 239 minutes; amounts moved from 5,000 KZT to 6,000 KZT (retention 120% where applicable; maximum relative difference between consecutive hops 16.7%). Timing and amounts are consistent with possible layering/pass-through, not proof of fund provenance or illicit intent.",
+    "limitations": "Temporal/amount sequence evidence only; matching does not prove fund provenance or account control.",
+    "overlap": {
+      "pattern_ids": [],
+      "shared_transaction_ids": []
+    },
+    "supporting_evidence": {
+      "hop_count": 2,
+      "intermediary_accounts": [
+        "ACC0087"
+      ],
+      "max_relative_difference": 0.166667,
+      "retention_ratio": 1.2,
+      "duration_minutes": 239.15,
+      "avg_hop_minutes": 239.15,
+      "max_hop_minutes": 239.15,
+      "hop_window_hours": 24.0,
+      "min_amount_ratio": 0.25,
+      "max_amount_ratio": 2.0
+    },
+    "max_transaction_risk": 45,
+    "mean_transaction_risk": 43.5,
+    "max_account_risk": 67,
+    "pattern_risk_score": 54,
+    "rank": 31
+  }
+]

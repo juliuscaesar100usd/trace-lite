@@ -16,8 +16,10 @@ import streamlit as st
 
 from components import accounts as accounts_page
 from components import exports as exports_page
+from components import investigation as investigation_page
 from components import network as network_page
 from components import overview as overview_page
+from components import review as review_page
 from components import transactions as transactions_page
 from components.theme import esc, format_int, inject_global_css
 from core.config import DEFAULT_CONFIG, AnalysisConfig
@@ -25,13 +27,18 @@ from core.constants import APP_NAME, DISCLAIMER, REQUIRED_COLUMNS, TAGLINE
 from core.exceptions import TraceLiteError
 from services.analysis_service import AnalysisResult, run_pipeline
 from services.export_service import (
-    generate_results_csv,
     results_csv_bytes,
     validate_canonical_against_file,
+)
+from services.investigation_service import dataset_fingerprint
+from services.publication_policy import (
+    is_default_config as policy_is_default_config,
+    is_verified_organizer_bytes,
 )
 
 ROOT = Path(__file__).resolve().parent
 SAMPLE_PATH = ROOT / "data" / "sample_transactions.csv"
+ORGANIZER_PATH = ROOT / "transactions.csv"
 ROOT_RESULTS = ROOT / "results.csv"
 
 st.set_page_config(
@@ -164,19 +171,40 @@ with st.sidebar:
     )
 
 # ----------------------------------------------------------------------
-# Resolve data source (uploaded file or bundled synthetic demo sample)
+# Resolve data source: uploaded file -> organizer transactions.csv default ->
+# bundled synthetic demo sample. The organizer dataset is preferred whenever
+# present so opening the app evaluates the canonical organiser data.
 # ----------------------------------------------------------------------
 source_bytes: bytes | None = None
 source_label = ""
+source_kind = ""
 is_demo = False
 if uploaded is not None:
     source_bytes = uploaded.getvalue()
     source_label = uploaded.name
+    source_kind = "uploaded"
 else:
-    if SAMPLE_PATH.exists():
+    if ORGANIZER_PATH.exists():
+        source_bytes = ORGANIZER_PATH.read_bytes()
+        source_label = ORGANIZER_PATH.name
+        source_kind = "organizer"
+    elif SAMPLE_PATH.exists():
         source_bytes = SAMPLE_PATH.read_bytes()
         source_label = "sample_transactions.csv"
+        source_kind = "sample"
         is_demo = True
+
+is_default_config = policy_is_default_config(config)
+is_organizer_default = bool(
+    source_kind == "organizer"
+    and ORGANIZER_PATH.exists()
+    and is_verified_organizer_bytes(source_bytes or b"")
+)
+can_publish_root = bool(
+    source_bytes is not None
+    and is_verified_organizer_bytes(source_bytes)
+    and is_default_config
+)
 
 if source_bytes is None:
     st.markdown(
@@ -224,15 +252,35 @@ quality = result.ingestion_quality or {}
 high_tx = int((tx["risk_level"] == "High").sum())
 high_accounts = int((accounts["risk_level"] == "High").sum())
 
+# Dataset-switch isolation: clear selection/copilot session state when the
+# canonical dataset fingerprint changes. Per-dataset review queues are stored
+# under fingerprint-scoped keys and remain isolated (never shared/leaked).
+active_fingerprint = dataset_fingerprint(result)
+_previous_fingerprint = st.session_state.get("active_dataset_fingerprint")
+if _previous_fingerprint != active_fingerprint:
+    _reset_prefixes = (
+        "copilot_", "tx_", "account_", "network_", "review_ui_",
+        "review_queue_select", "export_message", "sidebar_export_message",
+        "report_", "investigation_",
+    )
+    for _key in list(st.session_state.keys()):
+        if str(_key).startswith(_reset_prefixes):
+            try:
+                del st.session_state[_key]
+            except Exception:
+                pass
+    st.session_state["active_dataset_fingerprint"] = active_fingerprint
+
 # ----------------------------------------------------------------------
 # Sidebar: status, quality, navigation, export
 # ----------------------------------------------------------------------
 with st.sidebar:
-    demo_pill = (
-        '<span class="trace-status-pill warn">Bundled synthetic demo</span>'
-        if is_demo
-        else '<span class="trace-status-pill ok">Uploaded dataset</span>'
-    )
+    if source_kind == "sample":
+        demo_pill = '<span class="trace-status-pill warn">Bundled synthetic demo</span>'
+    elif source_kind == "organizer":
+        demo_pill = '<span class="trace-status-pill ok">Organizer dataset (default)</span>'
+    else:
+        demo_pill = '<span class="trace-status-pill ok">Uploaded dataset</span>'
     st.markdown(
         f"""
 <div class="sidebar-status">
@@ -244,7 +292,9 @@ with st.sidebar:
   High-risk tx: <b>{format_int(high_tx)}</b><br>
   High-risk accounts: <b>{format_int(high_accounts)}</b> ·
   Chains: <b>{format_int(len(result.chains))}</b><br>
-  Analysis time: <b>{elapsed:.2f}s</b>
+  Patterns: <b>{format_int(len(result.patterns))}</b> ·
+  Communities: <b>{format_int(len(result.communities))}</b><br>
+  Fingerprint: <code>{esc(active_fingerprint[:12])}…</code> · Analysis time: <b>{elapsed:.2f}s</b>
 </div>
 """,
         unsafe_allow_html=True,
@@ -289,6 +339,8 @@ with st.sidebar:
         "Transaction Analysis",
         "Account Investigation",
         "Network Analysis",
+        "Investigation Copilot",
+        "Review Queue",
         "Export",
     ]
     if st.session_state.get("nav_page") not in NAV_OPTIONS:
@@ -299,29 +351,25 @@ with st.sidebar:
         key="nav_page",
         label_visibility="collapsed",
     )
+    st.caption(
+        "Workflow: Detect → Explain → Investigate → Trace → Review → Report. "
+        "Human analysts make final decisions; low risk does not prove legitimacy "
+        "and high risk does not prove criminal behavior."
+    )
 
     st.markdown("**Export**")
-    if st.button("Regenerate results.csv", key="sidebar_generate_results"):
-        try:
-            report = generate_results_csv(tx, ROOT_RESULTS)
-            st.session_state["sidebar_export_message"] = (
-                f"results.csv written and validated ({report['row_count']} rows)."
-            )
-        except Exception as exc:
-            st.session_state["sidebar_export_message"] = f"Export failed: {exc}"
-    if st.session_state.get("sidebar_export_message"):
-        msg = st.session_state["sidebar_export_message"]
-        if msg.startswith("results.csv written"):
-            st.success(msg)
-        else:
-            st.error(msg)
     root_report = validate_canonical_against_file(tx, ROOT_RESULTS)
     if root_report.get("valid"):
         st.caption("Root results.csv matches the current canonical analysis.")
+    elif can_publish_root:
+        st.caption(
+            "Root results.csv does not match the organizer default analysis. "
+            "Open the Export page to confirm and republish it."
+        )
     else:
         st.caption(
-            "Root results.csv does not match the current analysis (or is missing). "
-            "Regenerate to update it."
+            "Root results.csv is protected for non-default datasets/settings. "
+            "Use Download results.csv for this analysis."
         )
     st.download_button(
         "Download results.csv",
@@ -348,5 +396,13 @@ elif page == "Account Investigation":
     accounts_page.render_accounts(result)
 elif page == "Network Analysis":
     network_page.render_network(result)
+elif page == "Investigation Copilot":
+    investigation_page.render_investigation(result)
+elif page == "Review Queue":
+    review_page.render_review_queue(result)
 elif page == "Export":
-    exports_page.render_exports(result)
+    exports_page.render_exports(
+        result,
+        can_publish_root=can_publish_root,
+        source_bytes=source_bytes,
+    )

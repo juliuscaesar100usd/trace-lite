@@ -2,15 +2,17 @@
 
 IMPORTANT
 ---------
-The organizer's transaction CSV was not present in the workspace when this
-milestone was implemented. This script creates a clearly-labelled synthetic
-sample that follows the documented organizer schema and embeds realistic
-fraud-like typologies (intermediary chains, fan-in/fan-out collection,
-account-takeover bursts, large legitimate payments) so that the complete
-pipeline, UI and tests can be exercised end to end.
+This script creates a clearly-labelled synthetic demo sample that follows the
+documented organizer schema and embeds realistic suspicious typologies
+(intermediary chains, fan-in/fan-out collection, account-takeover bursts,
+large legitimate payments) so that the complete pipeline, UI and tests can be
+exercised end to end offline. It is not organizer data; the organizer dataset,
+when present at repository root transactions.csv, is the canonical competition
+dataset.
 
-The generated CSV contains ONLY the documented schema columns. No labels,
-scenario tags or ground-truth fields are written to the dataset. The sample
+The generated CSV contains ONLY the documented schema columns. Organizer
+ground-truth fraud labels are withheld from participants; no label, scenario
+or ground-truth fields are written to the sample dataset. The sample
 must never be described as the organizer's dataset or used to claim detection
 accuracy.
 

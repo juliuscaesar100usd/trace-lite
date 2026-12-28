@@ -31,6 +31,68 @@ def structural_graph(graph: nx.MultiDiGraph) -> nx.DiGraph:
     return simple
 
 
+def weighted_pagerank(
+    simple: nx.DiGraph,
+    alpha: float = 0.85,
+    tol: float = 1e-10,
+    max_iter: int = 200,
+) -> dict[str, float]:
+    """Deterministic pure-Python weighted PageRank on a simple DiGraph.
+
+    Implemented locally so the pipeline has no SciPy dependency (NetworkX's
+    ``pagerank`` uses SciPy sparse solvers). Edge weights are non-negative
+    amounts; zero-weight edges are skipped; dangling nodes distribute their
+    rank uniformly. Returns ``{}`` for an empty graph and uniform values for a
+    graph without edges (which is the mathematically valid solution there).
+    """
+
+    nodes = sorted(str(n) for n in simple.nodes())
+    n = len(nodes)
+    if n == 0:
+        return {}
+    if n == 1:
+        return {nodes[0]: 1.0}
+    index = {node: i for i, node in enumerate(nodes)}
+    out_weight = [0.0] * n
+    edges_by_u: list[list[tuple[int, float]]] = [[] for _ in range(n)]
+    for u, v, data in simple.edges(data=True):
+        if u == v:
+            continue
+        try:
+            w = float(data.get("weight", 0.0) or 0.0)
+        except (TypeError, ValueError):
+            w = 0.0
+        if not np.isfinite(w) or w <= 0:
+            w = 1.0
+        ui = index[str(u)]
+        vi = index[str(v)]
+        edges_by_u[ui].append((vi, w))
+        out_weight[ui] += w
+    rank = [1.0 / n] * n
+    for _ in range(max_iter):
+        new = [(1.0 - alpha) / n] * n
+        dangling = 0.0
+        for ui in range(n):
+            if out_weight[ui] <= 0.0:
+                dangling += rank[ui]
+                continue
+            contribution = alpha * rank[ui] / out_weight[ui]
+            for vi, w in edges_by_u[ui]:
+                new[vi] += contribution * w
+        if dangling > 0:
+            add = alpha * dangling / n
+            for i in range(n):
+                new[i] += add
+        diff = sum(abs(new[i] - rank[i]) for i in range(n))
+        rank = new
+        if diff < tol:
+            break
+    total = sum(rank)
+    if total > 0:
+        rank = [r / total for r in rank]
+    return {nodes[i]: float(rank[i]) for i in range(n)}
+
+
 def compute_network_metrics(graph: nx.MultiDiGraph) -> pd.DataFrame:
     """Return structural graph metrics per account node."""
 
@@ -51,14 +113,8 @@ def compute_network_metrics(graph: nx.MultiDiGraph) -> pd.DataFrame:
         betweenness = nx.betweenness_centrality(simple, normalized=True)
     except Exception:
         betweenness = {n: 0.0 for n in nodes}
-    try:
-        pagerank = nx.pagerank(simple, alpha=0.85, weight="weight")
-    except Exception:
-        pagerank = {n: 1.0 / len(nodes) for n in nodes}
-    try:
-        degree_cent = nx.degree_centrality(simple)
-    except Exception:
-        degree_cent = {n: 0.0 for n in nodes}
+    pagerank = weighted_pagerank(simple, alpha=0.85)
+    degree_cent = nx.degree_centrality(simple) if len(simple) else {n: 0.0 for n in nodes}
 
     rows = []
     for node in sorted(nodes):
@@ -219,6 +275,7 @@ def analyze_network(
     return {
         "node_count": int(node_count),
         "edge_count": int(edge_count),
+        "pagerank_method": "pure_python_weighted_power_iteration",
         "density": density,
         "weakly_connected_components": len(weak_components),
         "strongly_connected_components": len(strong_components),

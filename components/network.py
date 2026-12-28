@@ -11,6 +11,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from components.pattern_visuals import build_pattern_figure
 from components.theme import (
     esc,
     format_kzt,
@@ -20,7 +21,10 @@ from components.theme import (
     risk_score_bar,
     section_title,
 )
+from components.timeline import render_evidence_timeline
 from core.constants import (
+    PATTERN_TYPE_LABELS,
+    PATTERN_TYPES,
     RISK_COLORS,
     RISK_LEVEL_HIGH,
     RISK_LEVEL_LOW,
@@ -28,12 +32,32 @@ from core.constants import (
 )
 from graph.network_analysis import get_neighborhood
 from services.analysis_service import AnalysisResult
+from services.investigation_service import get_entity_evidence
+from services.report_service import report_csv_bytes, report_filename, report_pdf_bytes
+from services.review_queue import is_in_review_queue, mark_for_review_in_state
 
 
 def _open_account_investigation(account: str) -> None:
     st.session_state["nav_page"] = "Account Investigation"
     st.session_state["account_search"] = ""
     st.session_state["account_detail_select"] = account
+
+
+def _open_transaction_investigation(tx_id: str) -> None:
+    st.session_state["nav_page"] = "Transaction Analysis"
+    st.session_state["tx_search"] = str(tx_id)
+    st.session_state["tx_min_score"] = 0
+    st.session_state["tx_account"] = "All accounts"
+    st.session_state["tx_levels"] = ["High", "Medium", "Low"]
+    for key in ("tx_channels",):
+        st.session_state.pop(key, None)
+    st.session_state["tx_detail_select"] = str(tx_id)
+
+
+def _open_copilot(entity_type: str, entity_id: str) -> None:
+    st.session_state["nav_page"] = "Investigation Copilot"
+    st.session_state["copilot_request_type"] = str(entity_type)
+    st.session_state["copilot_request_id"] = str(entity_id)
 
 
 def _node_hover(graph: nx.MultiDiGraph, node: str) -> str:
@@ -44,14 +68,19 @@ def _node_hover(graph: nx.MultiDiGraph, node: str) -> str:
     reason = reasons[0] if reasons else (attrs.get("explanation") or "")
     if len(reason) > 180:
         reason = reason[:177] + "..."
+    roles = attrs.get("account_roles") or []
+    role_text = ", ".join(str(r) for r in roles) if roles else "n/a"
+    pids = attrs.get("pattern_ids") or []
     return (
         f"<b>{esc(node)}</b><br>"
         f"Risk: {esc(score if score is not None else 'n/a')} ({esc(level)})<br>"
+        f"Role(s): {esc(role_text)}<br>"
         f"Incoming: {esc(attrs.get('incoming_count', 'n/a'))} · Outgoing: {esc(attrs.get('outgoing_count', 'n/a'))}<br>"
         f"Received: {esc(format_kzt(attrs.get('total_received', 0)))}<br>"
         f"Sent: {esc(format_kzt(attrs.get('total_sent', 0)))}<br>"
         f"Counterparties: {esc(attrs.get('counterparty_count', 'n/a'))} · "
         f"Intermediary: {'Yes' if attrs.get('potential_intermediary') else 'No'}<br>"
+        f"Patterns: {esc(', '.join(str(x) for x in pids[:5]) if pids else 'none')}<br>"
         f"{esc(reason)}"
     )
 
@@ -270,22 +299,28 @@ def build_network_figure(
 
 
 def build_chain_figure(chain: dict[str, Any], accounts_df: pd.DataFrame) -> go.Figure:
-    """Render a suspicious chain as a left-to-right directed path."""
+    """Render a suspicious chain as a readable left-to-right directed path.
+
+    Labels are staggered for long paths, amounts are abbreviated on the chart
+    (full values in hover/table), and vertical spacing expands with path length
+    so 5-hop chains no longer clip or overlap.
+    """
 
     sequence = chain["account_sequence"]
     hops = chain["hops"]
     acct_map = {
         str(r["account"]): r for r in accounts_df.to_dict("records")
     }
-    positions = {}
+    n = len(sequence)
+    spacing = 1.55 if n <= 4 else 1.75
+    positions: dict[str, tuple[float, float]] = {}
     for i, acct in enumerate(sequence):
-        y = 0.08 if i % 2 == 1 and len(sequence) <= 5 else 0.0
-        positions[acct] = (float(i), y)
+        stagger = 0.10 if (i % 2 == 1 and n >= 4) else (-0.04 if n >= 4 else 0.0)
+        positions[acct] = (float(i) * spacing, stagger)
 
     fig = go.Figure()
-    # Edge lines + arrows + labels.
     annotations: list[dict[str, Any]] = []
-    for hop in hops:
+    for idx, hop in enumerate(hops):
         u = hop["sender_account"]
         v = hop["receiver_account"]
         x0, y0 = positions[u]
@@ -297,7 +332,7 @@ def build_chain_figure(chain: dict[str, Any], accounts_df: pd.DataFrame) -> go.F
                 x=[x0, x1],
                 y=[y0, y1],
                 mode="lines",
-                line=dict(color=color, width=2.6),
+                line=dict(color=color, width=2.8),
                 hoverinfo="skip",
                 showlegend=False,
             )
@@ -314,32 +349,40 @@ def build_chain_figure(chain: dict[str, Any], accounts_df: pd.DataFrame) -> go.F
                 "ayref": "y",
                 "showarrow": True,
                 "arrowhead": 3,
-                "arrowsize": 1.2,
-                "arrowwidth": 1.6,
+                "arrowsize": 1.1,
+                "arrowwidth": 1.7,
                 "arrowcolor": color,
                 "text": "",
             }
         )
-        gap = hop.get("minutes_since_previous", 0.0)
+        gap = float(hop.get("minutes_since_previous", 0.0) or 0.0)
+        amount = float(hop.get("amount", 0.0) or 0.0)
+        short_amt = (
+            f"{amount / 1_000_000:.2f}M" if amount >= 1_000_000 else f"{amount / 1_000:.0f}k"
+        )
+        label = f"{short_amt} KZT · {gap:.0f} min"
+        # Alternate label vertical offsets so adjacent hop labels never collide.
+        y_offset = 0.13 if idx % 2 == 0 else -0.13
         fig.add_trace(
             go.Scatter(
-                x=[(x0 + x1) / 2],
-                y=[(y0 + y1) / 2],
+                x=[(x0 + x1) / 2.0],
+                y=[(y0 + y1) / 2.0 + y_offset],
                 mode="markers+text",
-                marker=dict(size=8, color=color, line=dict(color="#ffffff", width=1)),
-                text=[f"{hop['amount']:,.0f} KZT · {gap:.0f} min"],
-                textposition="top center",
-                textfont=dict(size=10, color="#334155"),
+                marker=dict(size=5, color=color, opacity=0.85),
+                text=[label],
+                textposition="middle center",
+                textfont=dict(size=9.5, color="#334155"),
                 hovertext=[
-                    f"{hop['transaction_id']}: {hop['amount']:,.0f} KZT, "
-                    f"risk {hop['transaction_risk_score']} ({hop['transaction_risk_level']})"
+                    f"<b>{hop['transaction_id']}</b><br>"
+                    f"{hop['amount']:,.0f} KZT · gap {gap:.1f} min<br>"
+                    f"Risk: {hop['transaction_risk_score']} ({hop['transaction_risk_level']})<br>"
+                    f"{str(hop.get('explanation', ''))[:180]}"
                 ],
                 hoverinfo="text",
                 showlegend=False,
             )
         )
 
-    # Nodes.
     node_x, node_y, node_text, node_color, node_hover, node_size = [], [], [], [], [], []
     for acct in sequence:
         x, y = positions[acct]
@@ -350,11 +393,12 @@ def build_chain_figure(chain: dict[str, Any], accounts_df: pd.DataFrame) -> go.F
         node_x.append(x)
         node_y.append(y)
         node_color.append(color)
-        node_size.append(28 if acct in chain["intermediary_accounts"] else 22)
-        node_text.append(f"{acct}<br>risk {score if score is not None else 'n/a'}")
+        node_size.append(30 if acct in chain["intermediary_accounts"] else 23)
+        node_text.append(str(acct))
         node_hover.append(
             f"<b>{esc(acct)}</b><br>Risk: {esc(score if score is not None else 'n/a')} ({esc(level)})<br>"
             f"{'Intermediary' if acct in chain['intermediary_accounts'] else 'Source / destination'}<br>"
+            f"Roles: {esc(', '.join(row.get('account_roles', []) or []))}<br>"
             f"Incoming: {esc(row.get('incoming_count', 'n/a'))} · Outgoing: {esc(row.get('outgoing_count', 'n/a'))}"
         )
     fig.add_trace(
@@ -365,25 +409,53 @@ def build_chain_figure(chain: dict[str, Any], accounts_df: pd.DataFrame) -> go.F
             marker=dict(size=node_size, color=node_color, line=dict(color="#ffffff", width=2)),
             text=node_text,
             textposition="bottom center",
-            textfont=dict(size=10, color="#0f172a"),
+            textfont=dict(size=10.5, color="#0f172a"),
             hovertext=node_hover,
             hoverinfo="text",
             showlegend=False,
         )
     )
+    # Compact legend traces for edge risk colors.
+    for level_name in [RISK_LEVEL_LOW, RISK_LEVEL_MEDIUM, RISK_LEVEL_HIGH]:
+        fig.add_trace(
+            go.Scatter(
+                x=[None],
+                y=[None],
+                mode="lines",
+                name=f"{level_name} edge",
+                line=dict(color=RISK_COLORS[level_name], width=2.8),
+                hoverinfo="skip",
+                showlegend=True,
+            )
+        )
+    height = 390 + max(0, n - 4) * 35
     fig.update_layout(
         title=dict(
-            text=f"{chain['chain_id']} — chain risk {chain['chain_risk_score']}/100",
+            text=(
+                f"{chain['chain_id']} · {chain.get('pattern_id', '')} — "
+                f"chain risk {chain['chain_risk_score']}/100"
+            ),
             font=dict(size=14),
         ),
-        height=360,
-        margin=dict(l=20, r=20, t=50, b=25),
+        height=height,
+        margin=dict(l=35, r=35, t=62, b=42),
         annotations=annotations,
-        xaxis=dict(visible=False, range=[-0.25, max(1.0, len(sequence) - 0.75)]),
-        yaxis=dict(visible=False, range=[-0.38, 0.38]),
+        xaxis=dict(
+            visible=False,
+            range=[-0.55, max(1.0, (n - 1) * spacing + 0.55)],
+        ),
+        yaxis=dict(visible=False, range=[-0.55, 0.55]),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#ffffff",
         font=dict(family="Inter, system-ui, sans-serif", size=12, color="#0f172a"),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.0,
+            xanchor="right",
+            x=1.0,
+            bgcolor="rgba(255,255,255,0.85)",
+        ),
     )
     return fig
 
@@ -417,6 +489,488 @@ def _tx_table(df: pd.DataFrame, counterparty_col: str, counterparty_label: str) 
     return out
 
 
+def _pattern_short_text(value: Any, max_len: int = 42) -> str:
+    text = str(value if value is not None else "")
+    return text if len(text) <= max_len else text[: max_len - 1] + "…"
+
+
+def _render_pattern_explorer(result: AnalysisResult, tx: pd.DataFrame, accounts: pd.DataFrame) -> None:
+    """Unified pattern explorer: filters, pattern-specific graph, timeline, links."""
+
+    section_title("Pattern explorer (unified temporal & behavioral patterns)")
+    if not result.patterns:
+        st.info(
+            "No behavioral or temporal network pattern was detected in this dataset. "
+            "This is not proof that no suspicious activity exists."
+        )
+        return
+    pattern_by_id = {str(p["pattern_id"]): p for p in result.patterns}
+    all_ids = [str(p["pattern_id"]) for p in result.patterns]
+    all_pattern_tx: set[str] = set()
+    for p in result.patterns:
+        all_pattern_tx.update(str(t) for t in p.get("transaction_ids", []))
+    gross_edge_total = sum(
+        float((p.get("consistency", {}) or {}).get("total_amount", 0.0) or 0.0)
+        for p in result.patterns
+    )
+    type_counts = ", ".join(
+        f"{PATTERN_TYPE_LABELS.get(k, k)}: {v}"
+        for k, v in sorted(result.network_summary.get("pattern_counts", {}).items())
+    )
+    st.caption(
+        f"Detected {len(result.patterns)} pattern instance(s) ({type_counts}) across "
+        f"{len(all_pattern_tx)} unique participating transaction(s). Gross pattern edge "
+        f"volume is {format_kzt(gross_edge_total)}; overlapping patterns share transactions "
+        "and must not be counted as independent confirmed fraud incidents. Pattern strength "
+        "is evidence-match quality, not probability of fraud."
+    )
+
+    # Filters (type, risk, strength, account, transaction, time interval).
+    with st.expander("Filter patterns (type, risk score, strength, account, transaction, time interval)", expanded=False):
+        present_types = [t for t in PATTERN_TYPES if any(str(p["pattern_type"]) == t for p in result.patterns)]
+        f1, f2, f3 = st.columns([1.5, 1.0, 1.0])
+        with f1:
+            selected_types = st.multiselect(
+                "Pattern type",
+                options=present_types,
+                default=present_types,
+                format_func=lambda x: f"{PATTERN_TYPE_LABELS.get(x, x)} ({x})",
+                key="network_pat_filter_types",
+            )
+        with f2:
+            min_risk = st.slider(
+                "Minimum pattern risk score", 0, 100, 0, step=1,
+                key="network_pat_filter_min_risk",
+            )
+        with f3:
+            min_strength = st.slider(
+                "Minimum pattern strength", 0.0, 1.0, 0.0, step=0.05,
+                key="network_pat_filter_min_strength",
+            )
+        f4, f5, f6, f7 = st.columns([1.0, 1.0, 1.0, 1.0])
+        with f4:
+            acct_filter = st.text_input(
+                "Account contains", placeholder="e.g. ACC0188", key="network_pat_filter_account"
+            )
+        with f5:
+            tx_filter = st.text_input(
+                "Transaction ID contains", placeholder="e.g. T000755", key="network_pat_filter_tx"
+            )
+        pattern_dates = []
+        for p in result.patterns:
+            try:
+                pattern_dates.append(pd.Timestamp(str(p.get("start_time", ""))).date())
+            except Exception:
+                pass
+        if pattern_dates:
+            min_date = min(pattern_dates)
+            max_date = max(pattern_dates)
+            with f6:
+                start_date = st.date_input(
+                    "From date", value=min_date, min_value=min_date, max_value=max_date,
+                    key="network_pat_filter_start",
+                )
+            with f7:
+                end_date = st.date_input(
+                    "To date", value=max_date, min_value=min_date, max_value=max_date,
+                    key="network_pat_filter_end",
+                )
+        else:
+            start_date = end_date = None
+
+    filtered_ids: list[str] = []
+    for p in result.patterns:
+        pid = str(p["pattern_id"])
+        ptype = str(p.get("pattern_type", ""))
+        if selected_types and ptype not in selected_types:
+            continue
+        risk = p.get("pattern_risk_score")
+        if risk is not None and float(risk) < float(min_risk):
+            continue
+        if float(p.get("strength", 0.0) or 0.0) < float(min_strength):
+            continue
+        if acct_filter.strip():
+            if not any(
+                acct_filter.strip().lower() in str(a).lower()
+                for a in p.get("accounts", [])
+            ):
+                continue
+        if tx_filter.strip():
+            if not any(
+                tx_filter.strip().lower() in str(t).lower()
+                for t in p.get("transaction_ids", [])
+            ):
+                continue
+        if start_date is not None and end_date is not None:
+            try:
+                pdate = pd.Timestamp(str(p.get("start_time", ""))).date()
+                if pdate < start_date or pdate > end_date:
+                    continue
+            except Exception:
+                pass
+        filtered_ids.append(pid)
+
+    if not filtered_ids:
+        st.info("No patterns match the current filters. Adjust filters to view patterns.")
+        return
+
+    # Preserve a cross-page selected pattern even if filters would hide it.
+    requested_pid = st.session_state.get("network_pattern_select")
+    if requested_pid in pattern_by_id and requested_pid not in filtered_ids:
+        filtered_ids.append(str(requested_pid))
+    options = filtered_ids
+    if st.session_state.get("network_pattern_select") not in options:
+        st.session_state.pop("network_pattern_select", None)
+
+    def _pattern_label(pid: str) -> str:
+        p = pattern_by_id[pid]
+        return (
+            f"#{p.get('rank', '?')} {pid} · {p.get('pattern_label', p['pattern_type'])} · "
+            f"strength {float(p.get('strength', 0.0)):.2f} · risk {p.get('pattern_risk_score', 'n/a')}"
+        )
+
+    selected_pid = st.selectbox(
+        "Select detected pattern",
+        options=options,
+        format_func=_pattern_label,
+        key="network_pattern_select",
+    )
+    p = pattern_by_id[str(selected_pid)]
+    pattern_type = str(p.get("pattern_type", ""))
+    overlap = p.get("overlap", {})
+    roles_text = "; ".join(
+        f"{acct}: {'/'.join(roles) if isinstance(roles, (list, tuple)) else roles}"
+        for acct, roles in sorted(p.get("roles", {}).items())
+    )
+    consistency = p.get("consistency", {})
+    try:
+        packet = get_entity_evidence(result, "pattern", str(selected_pid))
+    except Exception:
+        packet = None
+
+    left, right = st.columns([1.15, 1.35])
+    with left:
+        st.markdown(
+            f"""
+<div class="trace-card">
+  <h4>{esc(p['pattern_id'])} · {esc(p.get('pattern_label', p['pattern_type']))} · rank #{int(p.get('rank', 0) or 0)}</h4>
+  <div class="trace-kv">
+    <div><div class="k">Pattern type / strength</div><div class="v">{esc(p['pattern_type'])} · {float(p.get('strength', 0.0)):.2f}</div></div>
+    <div><div class="k">Pattern risk score</div><div class="v">{esc(p.get('pattern_risk_score', 'n/a'))}/100</div></div>
+    <div><div class="k">Max / mean tx risk</div><div class="v">{esc(p.get('max_transaction_risk', 'n/a'))} / {esc(p.get('mean_transaction_risk', 'n/a'))}</div></div>
+    <div><div class="k">Max account risk</div><div class="v">{esc(p.get('max_account_risk', 'n/a'))}/100</div></div>
+    <div><div class="k">Start / end</div><div class="v" style="font-size:0.78rem;">{esc(p.get('start_time', ''))} → {esc(p.get('end_time', ''))}</div></div>
+    <div><div class="k">Duration</div><div class="v">{float(p.get('duration_minutes', 0.0)):.1f} min</div></div>
+    <div><div class="k">Transactions / accounts</div><div class="v">{len(p.get('transaction_ids', []))} / {len(p.get('accounts', []))}</div></div>
+    <div><div class="k">Max consecutive rel. diff</div><div class="v">{float(consistency.get('max_relative_difference_consecutive', 0.0) or 0.0) * 100:.1f}%</div></div>
+    <div><div class="k">Retention ratio</div><div class="v">{consistency.get('retention_ratio', 'n/a')}</div></div>
+    <div><div class="k">Distinct senders / receivers</div><div class="v">{esc(consistency.get('distinct_senders', 'n/a'))} / {esc(consistency.get('distinct_receivers', 'n/a'))}</div></div>
+  </div>
+  <div class="trace-muted" style="margin-top:0.35rem;"><b>Roles:</b> {esc(roles_text)}</div>
+  <div class="k" style="font-size:0.72rem;color:#64748b;text-transform:uppercase;letter-spacing:0.03em;margin-top:0.45rem;">Pattern evidence</div>
+  <div style="font-size:0.9rem;color:#1e293b;line-height:1.45;">{esc(p.get('explanation', ''))}</div>
+  <div class="trace-muted" style="margin-top:0.4rem;"><b>Limitations:</b> {esc(p.get('limitations', ''))}</div>
+  <div class="trace-muted" style="margin-top:0.35rem;"><b>Overlap:</b> {esc(', '.join(overlap.get('pattern_ids', [])) if overlap.get('pattern_ids') else 'none')} · shared tx: {esc(', '.join(overlap.get('shared_transaction_ids', [])) if overlap.get('shared_transaction_ids') else 'none')}</div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+    with right:
+        st.plotly_chart(
+            build_pattern_figure(p, tx, accounts),
+            width="stretch",
+            config={"displayModeBar": False},
+            key=f"pattern_topology_{selected_pid}",
+        )
+        st.caption(
+            "Topology uses only canonical directed relations from this pattern record. "
+            "Arrows show recorded direction/chronology evidence, not proof of fund provenance."
+        )
+
+    # Actions: review, copilot, reports.
+    action_cols = st.columns([1.0, 1.0, 1.0, 1.0])
+    queued = is_in_review_queue(st.session_state, result, "pattern", str(selected_pid))
+    with action_cols[0]:
+        if st.button(
+            "Marked for review" if queued else "Mark pattern for review",
+            key=f"pattern_mark_review_{selected_pid}",
+            disabled=queued,
+            width="stretch",
+        ):
+            _, created = mark_for_review_in_state(
+                st.session_state, result, "pattern", str(selected_pid)
+            )
+            st.session_state["pattern_review_message"] = (
+                "Added pattern to Review Queue (To review). Canonical scores unchanged."
+                if created
+                else "Already in Review Queue; no duplicate created."
+            )
+            st.rerun()
+        if st.session_state.get("pattern_review_message"):
+            st.success(st.session_state["pattern_review_message"])
+            st.session_state.pop("pattern_review_message", None)
+    with action_cols[1]:
+        st.button(
+            "Open pattern in Copilot →",
+            on_click=_open_copilot,
+            args=("pattern", str(selected_pid)),
+            key=f"pattern_open_copilot_{selected_pid}",
+            type="primary",
+            width="stretch",
+        )
+    with action_cols[2]:
+        if packet is not None:
+            st.download_button(
+                "Download report (CSV)",
+                data=report_csv_bytes(packet),
+                file_name=report_filename("pattern", str(selected_pid), "csv"),
+                mime="text/csv",
+                key=f"pattern_report_csv_{selected_pid}",
+                width="stretch",
+            )
+    with action_cols[3]:
+        if packet is not None:
+            st.download_button(
+                "Download report (PDF)",
+                data=report_pdf_bytes(packet),
+                file_name=report_filename("pattern", str(selected_pid), "pdf"),
+                mime="application/pdf",
+                key=f"pattern_report_pdf_{selected_pid}",
+                width="stretch",
+            )
+
+    # Cross-links to participating transactions and accounts.
+    tx_ids = [str(t) for t in p.get("transaction_ids", [])]
+    acct_ids = [str(a) for a in p.get("accounts", [])]
+    nav_cols = st.columns([1.6, 0.9, 1.6, 0.9])
+    with nav_cols[0]:
+        chosen_tx = st.selectbox(
+            "Participating transaction", options=tx_ids, key=f"pattern_tx_select_{selected_pid}"
+        )
+    with nav_cols[1]:
+        if st.button("Open tx →", key=f"pattern_open_tx_{selected_pid}", width="stretch"):
+            _open_transaction_investigation(str(chosen_tx))
+            st.rerun()
+    with nav_cols[2]:
+        chosen_acct = st.selectbox(
+            "Participating account", options=acct_ids, key=f"pattern_acct_select_{selected_pid}"
+        )
+    with nav_cols[3]:
+        if st.button("Open acct →", key=f"pattern_open_acct_{selected_pid}", width="stretch"):
+            _open_account_investigation(str(chosen_acct))
+            st.rerun()
+
+    tab_rel, tab_time, tab_audit = st.tabs(
+        ["Directed relations", "Chronological evidence timeline", "Evidence packet & uncertainty"]
+    )
+    with tab_rel:
+        rel_df = pd.DataFrame(p.get("directed_relations", []))
+        if len(rel_df):
+            score_map = dict(
+                zip(tx["transaction_id"].astype(str), tx["risk_score"].astype(int))
+            )
+            rel_df.insert(0, "hop", list(range(1, len(rel_df) + 1)))
+            rel_df["tx_risk"] = rel_df["transaction_id"].astype(str).map(score_map)
+            rel_df = rel_df.rename(
+                columns={
+                    "hop": "Hop",
+                    "transaction_id": "Transaction ID",
+                    "sender_account": "Sender",
+                    "receiver_account": "Receiver",
+                    "amount": "Amount (KZT)",
+                    "timestamp": "Timestamp",
+                    "tx_risk": "Tx risk",
+                }
+            )
+            st.dataframe(
+                rel_df,
+                hide_index=True,
+                width="stretch",
+                height=min(360, max(150, 38 + 32 * len(rel_df))),
+                column_config={
+                    "Amount (KZT)": st.column_config.NumberColumn("Amount (KZT)", format="%.0f"),
+                    "Tx risk": st.column_config.ProgressColumn(
+                        "Tx risk", min_value=0, max_value=100, format="%d"
+                    ),
+                },
+            )
+        else:
+            st.info("No directed relations recorded for this pattern.")
+    with tab_time:
+        if packet is not None:
+            render_evidence_timeline(packet, title="Pattern chronological evidence timeline")
+        else:
+            st.info("Timeline evidence unavailable for this selection.")
+    with tab_audit:
+        if packet is not None:
+            st.markdown("**Provenance references**")
+            st.write(", ".join(packet.get("provenance_references", [])[:40]))
+            st.markdown("**Plausible alternative explanations**")
+            for alt in packet.get("plausible_alternative_explanations", [])[:8]:
+                st.write("• " + str(alt))
+            st.markdown("**Evidence limitations**")
+            for lim in packet.get("evidence_limitations", [])[:8]:
+                st.write("• " + str(lim))
+            with st.expander("Bounded canonical evidence packet (JSON)"):
+                st.json(
+                    {
+                        "entity_type": packet.get("entity_type"),
+                        "entity_id": packet.get("entity_id"),
+                        "dataset": packet.get("dataset"),
+                        "risk_score": packet.get("risk_score"),
+                        "risk_level": packet.get("risk_level"),
+                        "pattern_risk_score": packet.get("pattern_risk_score"),
+                        "strength": packet.get("strength"),
+                        "triggered_indicators": packet.get("triggered_indicators", [])[:5],
+                        "provenance_references": packet.get("provenance_references", [])[:40],
+                    }
+                )
+        else:
+            st.info("Canonical evidence packet unavailable.")
+
+    with st.expander(f"All detected patterns ({len(result.patterns)})"):
+        summary = result.patterns_df[
+            [
+                "rank",
+                "pattern_id",
+                "pattern_type",
+                "pattern_label",
+                "strength",
+                "pattern_risk_score",
+                "accounts_count",
+                "transaction_count",
+                "duration_minutes",
+                "total_amount",
+                "accounts",
+                "transaction_ids",
+                "overlap_pattern_ids",
+                "limitations",
+            ]
+        ].copy()
+        st.dataframe(
+            summary,
+            hide_index=True,
+            width="stretch",
+            height=min(420, max(160, 38 + 32 * len(summary))),
+            column_config={
+                "pattern_risk_score": st.column_config.ProgressColumn(
+                    "Pattern risk", min_value=0, max_value=100, format="%d"
+                ),
+                "total_amount": st.column_config.NumberColumn(
+                    "Total KZT", format="%.0f"
+                ),
+            },
+        )
+
+
+def _render_community_explorer(result: AnalysisResult, tx: pd.DataFrame, accounts: pd.DataFrame) -> None:
+    """Optional community detection display: structural context only."""
+
+    communities = list(getattr(result, "communities", []) or [])
+    if not communities:
+        return
+    section_title("Graph communities (optional structural grouping)")
+    summary = result.network_summary.get("communities", {}) or {}
+    st.caption(
+        f"Method: {summary.get('method', 'n/a')} · seed: {summary.get('seed', 'n/a')} · "
+        f"resolution: {summary.get('resolution', 'n/a')} · modularity: {summary.get('modularity', 'n/a')} · "
+        "Community membership is structural context only; it does NOT alter canonical risk scores, "
+        "does not imply guilt or coordinated wrongdoing, and communities are not fraud networks."
+    )
+    with st.expander("Community detection method, projection & limitations"):
+        st.write(
+            "Projection: every non-self account pair becomes one undirected edge; parallel and "
+            "bidirectional transfers are aggregated with edge weight = summed transfer amount. "
+            "Self-transfers are excluded from the projection; isolated accounts are singleton communities. "
+            "Deterministic seed/resolution documented above; Louvain with greedy-modularity fallback if needed."
+        )
+        st.write(str(summary.get("limitations", "")))
+    ids = [str(c["community_id"]) for c in communities]
+    if st.session_state.get("network_community_select") not in ids:
+        st.session_state.pop("network_community_select", None)
+
+    def _comm_label(cid: str) -> str:
+        c = next((x for x in communities if str(x["community_id"]) == cid), {})
+        return (
+            f"{cid} · {c.get('member_count', len(c.get('member_accounts', [])))} accounts · "
+            f"{c.get('internal_transaction_count', 0)} internal tx · "
+            f"{c.get('high_risk_account_count', 0)} High-risk accounts"
+        )
+
+    selected_cid = st.selectbox(
+        "Select community",
+        options=ids,
+        format_func=_comm_label,
+        key="network_community_select",
+    )
+    c = next(x for x in communities if str(x["community_id"]) == str(selected_cid))
+    left, right = st.columns([1.05, 1.4])
+    with left:
+        st.markdown(
+            f"""
+<div class="trace-card">
+  <h4>{esc(c['community_id'])} · structural community</h4>
+  <div class="trace-kv">
+    <div><div class="k">Member accounts</div><div class="v">{int(c.get('member_count', 0))}</div></div>
+    <div><div class="k">Internal transactions</div><div class="v">{int(c.get('internal_transaction_count', 0))}</div></div>
+    <div><div class="k">Internal volume (structural)</div><div class="v">{esc(format_kzt(c.get('internal_transaction_volume', 0)))}</div></div>
+    <div><div class="k">High-risk tx (internal)</div><div class="v">{int(c.get('high_risk_transaction_count', 0))}</div></div>
+    <div><div class="k">High-risk accounts</div><div class="v">{int(c.get('high_risk_account_count', 0))}</div></div>
+    <div><div class="k">Related patterns</div><div class="v">{len(c.get('related_pattern_ids', []))}</div></div>
+  </div>
+  <div class="trace-muted"><b>Roles summary:</b> {esc(', '.join(f'{k}: {v}' for k, v in (c.get('role_counts', {}) or {}).items()) or 'n/a')}</div>
+  <div class="trace-muted" style="margin-top:0.3rem;"><b>Related patterns:</b> {esc(', '.join(c.get('related_pattern_ids', [])[:12]) or 'none')}</div>
+  <div class="trace-muted" style="margin-top:0.3rem;"><b>Limitations:</b> {esc(c.get('limitations', ''))}</div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+        major = pd.DataFrame(c.get("major_accounts", []))
+        if len(major):
+            st.dataframe(
+                major,
+                hide_index=True,
+                width="stretch",
+                height=min(240, max(120, 38 + 30 * len(major))),
+            )
+        st.button(
+            "Open community in Investigation Copilot →",
+            on_click=_open_copilot,
+            args=("community", str(selected_cid)),
+            key=f"community_open_copilot_{selected_cid}",
+            width="stretch",
+        )
+    with right:
+        member_set = set(str(a) for a in c.get("member_accounts", []))
+        focus = nx.MultiDiGraph()
+        for node in sorted(member_set):
+            if node in result.graph:
+                focus.add_node(node, **dict(result.graph.nodes[node]))
+        for u, v, key, data in result.graph.edges(keys=True, data=True):
+            if u in member_set and v in member_set and str(u) != str(v):
+                focus.add_edge(u, v, key=key, **data)
+        fig = build_network_figure(
+            focus,
+            center=None,
+            title=f"{selected_cid} structure ({focus.number_of_nodes()} accounts, {focus.number_of_edges()} internal non-self transactions)",
+            max_edges=80,
+        )
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False}, key=f"community_graph_{selected_cid}")
+        st.caption(
+            "Community graph shows internal non-self transactions only. It is a structural view, "
+            "not a fraud-network assertion; overlapping patterns/transactions may be shared across communities."
+        )
+    try:
+        c_packet = get_entity_evidence(result, "community", str(selected_cid))
+        with st.expander("Community evidence timeline & provenance"):
+            render_evidence_timeline(c_packet, title="Community internal transaction timeline")
+            st.write(", ".join(c_packet.get("provenance_references", [])[:40]))
+            for alt in c_packet.get("plausible_alternative_explanations", [])[:5]:
+                st.write("• " + str(alt))
+    except Exception:
+        pass
+
+
 def render_network(result: AnalysisResult) -> None:
     graph = result.graph
     accounts = result.accounts
@@ -434,12 +988,15 @@ def render_network(result: AnalysisResult) -> None:
         ["risk_score", "account"], ascending=[False, True], kind="mergesort"
     )
     account_ids = account_sorted["account"].astype(str).tolist()
-    acct_meta = accounts.set_index("account")[["risk_score", "risk_level"]].to_dict("index")
+    acct_meta = accounts.set_index("account")[
+        ["risk_score", "risk_level", "primary_role"]
+    ].to_dict("index")
 
     def _acct_label(acct: str) -> str:
         meta = acct_meta.get(acct, {})
         return (
             f"{acct} · {meta.get('risk_level', '')} ({int(meta.get('risk_score', 0))})"
+            f" · {meta.get('primary_role', '')}"
             if meta
             else acct
         )
@@ -509,20 +1066,34 @@ def render_network(result: AnalysisResult) -> None:
     <div><div class="k">1-hop neighbors</div><div class="v">{neighborhood['first_degree_count']}</div></div>
     <div><div class="k">2-hop neighbors</div><div class="v">{neighborhood['second_degree_count']}</div></div>
     <div><div class="k">Incoming / Outgoing</div><div class="v">{int(row['incoming_count'])} / {int(row['outgoing_count'])}</div></div>
+    <div><div class="k">Primary role / all roles</div><div class="v">{esc(row.get('primary_role', ''))} · {esc(', '.join(row.get('account_roles', []) or []))}</div></div>
     <div><div class="k">Potential intermediary</div><div class="v">{'Yes' if bool(row['potential_intermediary']) else 'No'}</div></div>
+    <div><div class="k">Linked patterns</div><div class="v">{esc(', '.join(row.get('pattern_ids', [])[:5]) if row.get('pattern_ids') else 'none')}</div></div>
   </div>
   <ul class="reason-list">{reasons_html}</ul>
 </div>
 """,
                 unsafe_allow_html=True,
             )
-            st.button(
-                "Open Account Investigation →",
-                on_click=_open_account_investigation,
-                args=(str(selected_account),),
-                key=f"network_open_account_{selected_account}",
-                type="secondary",
-            )
+            acct_action_cols = st.columns([1.0, 1.0])
+            with acct_action_cols[0]:
+                st.button(
+                    "Open Account Investigation →",
+                    on_click=_open_account_investigation,
+                    args=(str(selected_account),),
+                    key=f"network_open_account_{selected_account}",
+                    type="secondary",
+                    width="stretch",
+                )
+            with acct_action_cols[1]:
+                st.button(
+                    "Open in Investigation Copilot →",
+                    on_click=_open_copilot,
+                    args=("account", str(selected_account)),
+                    key=f"network_open_copilot_{selected_account}",
+                    type="primary",
+                    width="stretch",
+                )
         with right:
             fig = build_network_figure(
                 subgraph_view,
@@ -559,15 +1130,23 @@ def render_network(result: AnalysisResult) -> None:
             display["potential_intermediary"] = display["potential_intermediary"].map(
                 {True: "Yes", False: "No"}
             )
+            display.insert(
+                3,
+                "primary_role",
+                display["account"].astype(str).map(
+                    lambda a: acct_meta.get(a, {}).get("primary_role", "")
+                ),
+            )
             st.dataframe(
                 display,
                 hide_index=True,
                 width="stretch",
-                height=min(280, 40 + 35 * len(display)),
+                height=min(320, 40 + 35 * len(display)),
                 column_config={
                     "account": "Account",
                     "hop": "Hop",
                     "direction": "Direction",
+                    "primary_role": "Primary role",
                     "risk_score": st.column_config.ProgressColumn(
                         "Risk score", min_value=0, max_value=100, format="%d"
                     ),
@@ -715,6 +1294,16 @@ def render_network(result: AnalysisResult) -> None:
             )
 
     # ------------------------------------------------------------------
+    # Unified pattern explorer (all pattern types)
+    # ------------------------------------------------------------------
+    _render_pattern_explorer(result, tx, accounts)
+
+    # ------------------------------------------------------------------
+    # Optional community detection (structural context only)
+    # ------------------------------------------------------------------
+    _render_community_explorer(result, tx, accounts)
+
+    # ------------------------------------------------------------------
     # Suspicious intermediary chains
     # ------------------------------------------------------------------
     section_title("Suspicious intermediary chains")
@@ -732,7 +1321,7 @@ def render_network(result: AnalysisResult) -> None:
     def _chain_label(cid: str) -> str:
         c = chain_by_id[cid]
         return (
-            f"{cid} · risk {c['chain_risk_score']}/100 · "
+            f"{cid} · {c.get('pattern_id', '')} · risk {c['chain_risk_score']}/100 · "
             f"{len(c['transaction_ids'])} hops · {' → '.join(c['account_sequence'])}"
         )
 
@@ -750,9 +1339,9 @@ def render_network(result: AnalysisResult) -> None:
         st.markdown(
             f"""
 <div class="trace-card">
-  <h4>{esc(chain['chain_id'])} · chain risk {int(chain['chain_risk_score'])}/100</h4>
+  <h4>{esc(chain['chain_id'])} · {esc(chain.get('pattern_id', ''))} · chain risk {int(chain['chain_risk_score'])}/100</h4>
   <div class="trace-seq">{esc(' → '.join(chain['account_sequence']))}</div>
-  <div class="trace-muted" style="margin-top:0.25rem;">Intermediary account(s): {esc(', '.join(chain['intermediary_accounts']))}</div>
+  <div class="trace-muted" style="margin-top:0.25rem;">Intermediary account(s): {esc(', '.join(chain['intermediary_accounts']))} · strength {float(chain.get('strength', 0.0)):.2f} · overlap: {esc(', '.join(chain.get('overlap', {}).get('pattern_ids', [])) if chain.get('overlap', {}).get('pattern_ids') else 'none')}</div>
   <div class="trace-kv" style="margin-top:0.5rem;">
     <div><div class="k">Start</div><div class="v" style="font-size:0.8rem;">{esc(chain['start_time'])}</div></div>
     <div><div class="k">End</div><div class="v" style="font-size:0.8rem;">{esc(chain['end_time'])}</div></div>
@@ -765,10 +1354,41 @@ def render_network(result: AnalysisResult) -> None:
   </div>
   <div class="k" style="font-size:0.72rem;color:#64748b;text-transform:uppercase;letter-spacing:0.03em;margin-top:0.4rem;">Why this sequence requires review</div>
   <ul class="reason-list">{reasons_html}</ul>
+  <div class="trace-muted" style="margin-top:0.3rem;"><b>Limitation:</b> {esc(chain.get('limitations', ''))}</div>
 </div>
 """,
             unsafe_allow_html=True,
         )
+        chain_queued = is_in_review_queue(st.session_state, result, "chain", str(selected_chain_id))
+        chain_cols = st.columns([1.0, 1.0])
+        with chain_cols[0]:
+            st.button(
+                "Open chain in Investigation Copilot →",
+                on_click=_open_copilot,
+                args=("chain", str(selected_chain_id)),
+                key=f"chain_open_copilot_{selected_chain_id}",
+                type="primary",
+                width="stretch",
+            )
+        with chain_cols[1]:
+            if st.button(
+                "Marked for review" if chain_queued else "Mark chain for review",
+                key=f"chain_mark_review_{selected_chain_id}",
+                disabled=chain_queued,
+                width="stretch",
+            ):
+                _, created = mark_for_review_in_state(
+                    st.session_state, result, "chain", str(selected_chain_id)
+                )
+                st.session_state["chain_review_message"] = (
+                    "Added chain to Review Queue (To review). Canonical scores unchanged."
+                    if created
+                    else "Already in Review Queue; no duplicate created."
+                )
+                st.rerun()
+        if st.session_state.get("chain_review_message"):
+            st.success(st.session_state["chain_review_message"])
+            st.session_state.pop("chain_review_message", None)
     with top_right:
         st.plotly_chart(
             build_chain_figure(chain, accounts),
@@ -817,6 +1437,7 @@ def render_network(result: AnalysisResult) -> None:
         summary = result.chains_df[
             [
                 "chain_id",
+                "pattern_id",
                 "chain_risk_score",
                 "length",
                 "account_sequence",
@@ -825,6 +1446,7 @@ def render_network(result: AnalysisResult) -> None:
                 "duration_minutes",
                 "initial_amount",
                 "final_amount",
+                "overlap_pattern_ids",
             ]
         ].copy()
         st.dataframe(

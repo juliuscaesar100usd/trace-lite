@@ -1,134 +1,93 @@
-# Graph Analysis & Intermediary-Chain Detection — TRACE Lite Milestone 1
-
-All graph analysis is built from the canonical transactions with their computed risk scores. No chain is claimed unless it is supported by actual transactions, timestamps and forwarding evidence.
+# Graph & Temporal Network Analysis — Release Candidate 1
 
 ## 1. Graph model
 
-Implemented in `graph/graph_builder.py`.
+`graph/graph_builder.py` builds a directed `networkx.MultiDiGraph`:
 
-- **Nodes** = accounts appearing as sender or receiver (optionally includes isolated accounts when an accounts table is supplied).
-- **Edges** = every transaction, directed `sender_account → receiver_account`.
-- Representation: **`networkx.MultiDiGraph`** with edge key = `transaction_id`.
+- Nodes are accounts with attributes risk score/level, roles (`account_roles`, `primary_role`, `role_evidence`), counts/totals, potential intermediary flag, pattern IDs, reasons/explanation.
+- Edges are individual transactions keyed by `transaction_id`, preserving parallel transfers and carrying sender/receiver, amount, timestamp, channel, city, risk score/level, reasons/explanation.
+- Self-loops are preserved in the graph for completeness but excluded from flow/forwarding/chains/patterns (documented flow semantics).
 
-### Why `MultiDiGraph`?
+`graph/network_analysis.py` collapses parallel transfers into a simple weighted directed graph for structural metrics:
 
-1. **Direction matters:** money movement is inherently directed; reversing an edge would invert the meaning of source/intermediary/destination.
-2. **Parallel transfers preserved:** several transfers between the same accounts remain distinct edges (keyed by transaction ID), preserving individual transaction ID, amount, timestamp, channel, risk score, explanation and triggered indicators. Collapsing them would destroy evidence required for chain/amount/time analysis.
-3. Attribute-rich edges and nodes simplify Plotly hover details and chain evidence extraction.
+- Betweenness centrality (normalized, unweighted simple graph),
+- Degree centrality,
+- Unique in/out neighbors,
+- **Weighted PageRank implemented in pure Python** (`weighted_pagerank`) via deterministic power iteration on the collapsed graph (weights = summed transfer amounts, dangling nodes distributed uniformly, tolerance 1e-10, max 200 iterations). This removes the Milestone 1 silent uniform `1/n` fallback caused by missing SciPy; PageRank values vary across accounts and sum to 1.0.
 
-### Node attributes
+`get_neighborhood(graph, account, hops)` returns 1- or 2-hop undirected-radius neighborhoods with directed induced subgraph, per-neighbor hop/direction/risk/volume/role mapping.
 
-`account`, `risk_score`, `risk_level`, `incoming_count`, `outgoing_count`, `total_received`, `total_sent`, `counterparty_count`, `potential_intermediary`, `is_new_account`, `reasons`, `explanation`.
+## 2. Monetary matching / allocation policy
 
-### Edge attributes
+`analytics/monetary_matching.py` (`match_account_flows`) is shared by transaction features, account features, aggregation and split-flow detectors:
 
-`transaction_id` (also edge key), `sender_account`, `receiver_account`, `amount`, `timestamp`, `channel`, `city`, `risk_score`, `risk_level`, `explanation`, `reasons`, `transaction_order`.
+- Excludes self-transfers.
+- Strict chronological rule: an inflow is eligible to fund an outflow only when `inflow_time < outflow_time`; identical timestamps are simultaneous activity, not claimed sequential forwarding.
+- Only inflows within the configured window (default 24h) of the outflow are eligible.
+- FIFO consumption: oldest available inflow lot first; each inflow and outflow matched at most up to its actual amount; an inflow can split across outflows, and an outflow can draw from multiple inflows.
+- Produces auditable `FlowMatch` records (account, incoming/outgoing tx IDs, matched amount, timestamps, delay, counterparties) and account totals.
+- **Interpretation:** matches are bounded allocation hypotheses, not proof of fund provenance or control. UI/explanations/pattern records state this limitation.
 
-## 2. Network metrics (`graph/network_analysis.py`)
+## 3. Temporal network patterns (`analytics/temporal_patterns.py`)
 
-For structural metrics a simple `nx.DiGraph` view (`structural_graph`) collapses parallel edges and sums amounts per ordered pair as edge weight (so one heavily repeated pair does not distort structural metrics). Metrics computed for every node:
+All patterns use the unified schema in `analytics/pattern_schema.py`:
 
-- `unique_in_neighbors`, `unique_out_neighbors` — distinct in/out neighbors in the simple directed graph.
-- `betweenness_centrality` — normalized betweenness on the simple directed graph (unweighted), quantifying how often an account lies on shortest paths between other accounts (connector/intermediary position).
-- `pagerank` — PageRank on the simple directed graph weighted by summed transfer amount.
-- `degree_centrality` — normalized total degree on the simple directed graph.
-- `analyze_network` summary: node/edge count, density, weakly/strongly connected components, largest weak component size, isolated node count, top-betweenness accounts, candidate intermediaries list, potential intermediary count.
+`pattern_id`, `pattern_type`, `pattern_label`, `accounts`, `transaction_ids`, `directed_relations`, `timestamps`, `amounts`, `start_time`, `end_time`, `duration_minutes`, `consistency` (max consecutive relative difference, amount range, total, retention, distinct senders/receivers), `strength` (0–1), `roles`, `evidence_family`, `explanation`, `limitations`, `overlap` (overlapping pattern IDs/shared transaction IDs), `supporting_evidence`. After scoring, ranking adds `max_transaction_risk`, `mean_transaction_risk`, `max_account_risk`, `pattern_risk_score`, `rank`.
 
-Network metrics are computed before account scoring and merged into the accounts table so `network_intermediary_position` / explanations use consistent values. The final graph is rebuilt with canonical risk attributes before chain detection and UI display.
+### 3.1 Linear flows
 
-## 3. Suspicious account selection & neighborhoods
+Candidate intermediaries are base accounts with `potential_intermediary=True` (FIFO forwarded ratio ≥0.5, pass-through ≥0.5, at least two independent support indicators among fast delay, layering, fan-in, new-account strong forwarding). Chronological DFS finds directed paths where:
 
-### `get_neighborhood(graph, account, hops=1|2)`
-- Neighbor discovery uses the **undirected view** of the directed graph (both incoming and outgoing relationships count as immediate neighbors), via `single_source_shortest_path_length(..., cutoff=hops)`.
-- Returns selected node set, hop distance map (first-degree vs second-degree counts), the **induced directed subgraph** preserving original edge directions/attributes, and a neighbor table: account, hop, direction (`incoming`, `outgoing`, `both`, `indirect`), risk score/level, potential intermediary flag, is-new-account, in/out counts, totals, number of edges to the selected account, and total volume with it.
-- Tested on A→B→C→D: A at 1 hop = {A,B}; at 2 hops = {A,B,C}.
+- each next hop is strictly later than the previous and within `chain_hop_window_hours` (24h),
+- consecutive transfer amount ratio is within `chain_min_amount_ratio`–`chain_max_amount_ratio` (0.25–2.0),
+- no account is repeated,
+- max 6 hops; terminal path deduplicated and capped (50).
+- Pattern strength combines amount preservation, hop speed and intermediary count.
 
-### UI investigation
-The Network Analysis page defaults to an account neighborhood (1 or 2 hops) of a selected account sorted by risk. It displays:
-- Selected account risk score/bar, top reasons, 1-hop/2-hop counts, in/out counts, intermediary flag.
-- Risk-coloured directed Plotly graph: Low `#1b8a5a`, Medium `#d97706`, High `#c62828`, center highlighted with dark ring and enlarged node; node size scales with transaction count; potential intermediaries enlarged. Directed edges grouped by risk colour, arrowhead annotations show direction, midpoint markers expose hover details (transaction ID, amount, timestamp, channel, risk score/level, explanation). Up to 80 highest-risk edges are drawn for readability (caption states the full neighborhood counts; all related transactions are listed in tables).
-- Neighbor table including connected accounts' risk scores/levels.
-- Tabs: incoming transactions, outgoing transactions, second-degree neighbors.
-- Optional checkbox to hide edges below score 40 in the chart.
-- A focused **medium/high-risk subgraph** view (all accounts connected by transactions scored ≥40, top 80 edges drawn).
-- Button to jump to Account Investigation for the selected account; Account Investigation page links back to Network Analysis.
+Legacy chain records (`graph/chain_detection.py: chains_from_patterns`) are built from ranked linear patterns with final transaction/account risk scores, full hop evidence, overlap disclosure and limitations. Existing dashboard chain views and tests use this compatibility view.
 
-## 4. Candidate intermediary accounts
+### 3.2 Circular flows
 
-Computed in `analytics/account_features.py` (`potential_intermediary`, `intermediary_support_count`). An account is a candidate only when **all** core conditions hold:
+Simple directed cycles of length 3–6 where:
 
-1. `incoming_count >= 1` and `outgoing_count >= 1`.
-2. `forwarded_incoming_count >= 1` — at least one incoming transfer had ≥50% forwarded within the window.
-3. `forwarded_volume_ratio >= 0.5` — at least half of received volume was matched to fast forwarding (capped by actual total sent).
-4. `pass_through_ratio >= 0.5` — at least half of received volume was sent onward overall.
-5. **Support count ≥ 2** among independent supporting indicators:
-   - fast forwarding speed: `min_forward_delay_minutes <= 120` minutes;
-   - layering support: `layering_event_count >= 1`;
-   - coordinated fan-in: `fan_in_24h_max >= 3`;
-   - new-account + strong forwarding: `is_new_account` and `forwarded_volume_ratio >= 0.75`.
+- every hop is strictly later than the previous within `cycle_max_hop_hours` (24h),
+- total cycle duration ≤ `cycle_max_duration_hours` (24h),
+- consecutive amount ratios and the closing-loop ratio (first/last) are within `cycle_min_amount_ratio`–`cycle_max_amount_ratio` (0.5–1.5),
+- deduplicated by sorted transaction-ID set; capped (50).
 
-This deliberately does **not** flag every account with both incoming and outgoing transactions: an ordinary account that pays a bill after receiving a salary fails the ratio/support tests (tested in `test_non_intermediary_with_both_sides_and_partial_forwarding_not_flagged` and slow-forwarding test). Account age is never sufficient alone.
+Output includes retention ratio, max consecutive relative difference, loop-close ratio, per-hop ratios and duration. All cycle participants receive role `circular`. Two-node refunds are excluded by `cycle_min_length=3` (negative control tested).
 
-On the bundled sample, 23 candidates are identified, corresponding to the synthetic mule/hub accounts; all 23 are covered by at least one detected chain.
+### 3.3 Aggregation (fan-in → consolidated outflow)
 
-## 5. Intermediary-chain detection (`graph/chain_detection.py`)
+For accounts with pass-through ≥0.5 and forwarded volume ratio ≥0.5, each outgoing transaction whose FIFO matches include inflows from ≥`aggregation_min_senders` (3) distinct senders is evaluated. Matched inflow amount must cover ≥`aggregation_min_forwarded_ratio` (50%) of the outflow; pattern contains full matched-flow list, distinct matched sender count, matched inflow amount, outflow amount, coverage ratios, latest-inflow-to-outflow delay, hub = `collection` role, senders `source`, outflow receivers `destination`. Strength combines sender count, coverage and speed.
 
-### Search algorithm
-1. Build edge records from the `MultiDiGraph`, sorted by `(timestamp, transaction_id)`.
-2. Select candidate intermediaries from accounts table (`potential_intermediary == True` with in/out ≥1).
-3. For each edge entering a candidate from a **non-candidate** sender (start of chain), run DFS through candidate accounts. Each consecutive transition must satisfy:
-   - **Chronology & window:** `0 <= t_next - t_prev <= chain_hop_window_hours` (default 24 h).
-   - **Plausible forwarding amount:** `0.25 <= amount_next / amount_prev <= 2.0` (allows skimming, partial splits, aggregated fan-in hub forwarding, but rejects unrelated transfers).
-   - **No self-loop / no repeated node** in the path (cycles excluded).
-   - **Depth bound:** at most `chain_max_edges = 6` edges.
-4. A path is recorded when length ≥2 and it ends at a non-candidate destination (or a candidate with no valid continuation). Recording only terminal paths avoids duplicate sub-chains along a longer chain. Exact duplicate transaction sequences are deduplicated.
-5. Chains are ranked by `chain_risk_score` and capped at `chain_max_chains = 50`.
+### 3.4 Split-flow reconstruction
 
-### Chain risk score
-```
-chain_risk_score = round( min(100,
-    0.40 * max_transaction_risk
-  + 0.20 * avg_transaction_risk
-  + 0.30 * max_account_risk_along_chain
-  + 0.10 * min(100, 25 * number_of_intermediaries) ) )
-```
-This is a ranking/prioritisation score for chains; it is not exported as the transaction score and is not proof of fraud.
+For each transaction with FIFO outgoing matches: if matched outflows go to ≥`split_min_recipients` (2) distinct recipients and the forwarded ratio of the inflow is within `split_min_forwarded_ratio`–`split_max_forwarded_ratio` (0.5–1.1), emit a split pattern containing the inflow, matched outflows, recipients, matched/outflow amounts, forwarded ratio, first-outflow delay and duration. Distribution hub gets role `distribution`; recipients `destination`; source `source`.
 
-### Chain explanation (deterministic evidence)
-Each chain record includes full hop evidence and reasons built from actual transactions:
-- For each of the first two intermediaries: amount received from source, amount forwarded to next account, forwarded percentage, delay in minutes, and transaction IDs (`INCOMING_TX -> OUTGOING_TX`).
-- Amount preservation across hops: if max relative difference ≤10%, states it is consistent with near-identical layering; otherwise states initial/final amounts, hop count, and elapsed minutes.
-- Coordinated fan-in if an intermediary had ≥3 distinct senders within 24 h.
-- Newly opened intermediary accounts with ages (explicitly caveated: supporting context only).
-- Counts of High/Medium risk transfers in the chain, highest transaction score, highest account score along the chain.
+## 4. Behavioral patterns (Stage 2) and overlap
 
-### Hop record fields
-`hop_number`, `transaction_id`, `sender_account`, `receiver_account`, `amount`, `timestamp`, `channel`, `city`, `transaction_risk_score`, `transaction_risk_level`, `explanation`, `minutes_since_previous`, `amount_ratio_vs_previous`.
+`analytics/behavioral_patterns.py` emits unified records for `repeated_transfer`, `coordinated_amount` and `takeover_burst` before graph/scoring. `compute_pattern_overlaps` populates each pattern's overlap block. On the organizer dataset, 31 patterns are detected: 15 linear, 2 circular, 2 aggregation, 4 split, 3 repeated-transfer, 2 coordinated-amount, 3 takeover-burst. Overlaps are disclosed in pattern records, explanations, chain views and UI (e.g., the split-flow pattern sharing the 900k inflow with three linear branches; circular flows overlapping partial linear chains).
 
-## 6. Example chain from the bundled sample (illustrative, synthetic data)
+## 5. Pattern ranking
 
-**CHAIN-001** — chain risk **79/100**, 3 directed transactions, 86.2 minutes:
+`rank_patterns` uses final canonical transaction/account scores after explanations/graph:
 
-| Hop | Transaction | Timestamp | Sender → Receiver | Amount (KZT) | Delay | Tx risk |
-|---:|---|---|---|---:|---:|---:|
-| 1 | `TXN000556` | 2026-12-12 04:22:17 | ACC-100218 → ACC-100739 | 621,300 | 0 min | 98 High |
-| 2 | `TXN000558` | 2026-12-12 04:58:02 | ACC-100739 → ACC-100497 | 587,800 | 36 min | 62 Medium |
-| 3 | `TXN000559` | 2026-12-12 05:48:29 | ACC-100497 → ACC-100047 | 538,900 | 50 min | 59 Medium |
+`pattern_risk_score = round(min(100, 0.40·strength·100 + 0.30·max_tx + 0.15·mean_tx + 0.15·max_account))`
 
-Evidence in the chain explanation: ACC-100739 forwarded 95% of received funds within 36 min; ACC-100497 forwarded 92% within 50 min; amounts preserved across 3 hops with max relative difference 8.3%; both intermediaries are newly opened (18 and 16 days old — supporting context only); 1 of 3 transfers is high-risk (max 98). Destination ACC-100047 is non-candidate. Chain risk 79/100.
+Patterns are ranked by risk score, strength, start time and pattern ID. Pattern IDs are stable (`PAT-LIN-`, `PAT-CIR-`, `PAT-AGG-`, `PAT-SPL-`, `PAT-REP-`, `PAT-CAM-`, `PAT-TOB-`).
 
-Other sample chain shapes: 24 two-edge chains (fan-in/fan-out hub source→hub→destination paths), 7 three-edge chains, 3 four-edge chains; 34 chains total covering 45 unique transactions.
+## 6. Dashboard visualisation and limitations
 
-## 7. Visualization design
+- **Network neighborhood:** risk-colored directed Plotly graph with arrows, hover transaction/role details, 1–2 hop expansion, hide-low-risk-edge option, neighbor table with roles, incoming/outgoing tabs, second-degree neighbor tab.
+- **Risk-colored subgraph:** medium/high-risk focused graph, decluttered labels (all labels only ≤18 nodes; denser views label high/medium/center/intermediary), top 80 edges.
+- **Pattern explorer:** select any pattern to inspect type, rank, strength, pattern risk score, roles, consistency metrics, explanation, limitations, overlap, directed relation table with tx risk scores; expandable all-patterns table.
+- **Chain view:** linear chains displayed with compact abbreviated amount labels (`k/M`), alternating label offsets, dynamic figure height for 5-hop paths, node labels without multiline crowding, risk-edge legend, overlap and limitation disclosure.
+- **Limitations:** patterns are retrospective heuristic evidence; alternate legitimate explanations (instalments, merchant collections, payroll, refunds, treasury) exist and are stated in pattern records/UI; graph metrics describe structure only and are not proof of control.
 
-- **Neighborhood graph:** spring layout with fixed seed 42 for deterministic positions; risk-coloured nodes with white borders, center highlighted; potential intermediaries larger; arrows show direction; midpoint markers show edge hover evidence; legend counts by risk level; non-cluttered focused subgraph by default (up to 80 edges).
-- **Chain graph:** left-to-right deterministic layout following the account sequence, node colours by account risk level, node labels with account ID and risk score, arrowheads show direction, edge midpoint labels show amount and minutes since previous hop, hover shows transaction/risk details. Slight vertical alternating offset reduces overlap.
-- **Medium/high-risk subgraph:** accounts connected by transactions scored ≥40, top 80 edges, high/medium labels visible.
 
-## 8. Limitations
+## 7. Milestone 2B optional communities & topology workspace
 
-- Chain search follows single edges per hop; when an account splits an incoming amount across multiple outgoing transfers, each branch can form its own path (source→hub→destination combinations). All are real chronological/amount relationships; `chain_max_chains` caps display volume.
-- Dense hubs can make the medium/high-risk subgraph visually busy; the account-neighborhood mode is intended for focused investigation.
-- Candidate conditions are heuristic thresholds calibrated analytically; they may need review when the organizer dataset becomes available.
-- Graph metrics computed on the whole dataset; adding/removing transactions changes centrality deterministically.
-- No automatic accusation/blocking: chains are investigation leads requiring human review.
+`graph/community_detection.py` projects the account graph to an undirected simple weighted graph (non-self pairs only, parallel/bidirectional edges aggregated by summed amount, self-transfers excluded, isolated accounts singleton) and runs deterministic Louvain (`seed=42`, `resolution=1.0`, greedy-modularity fallback). On the organizer dataset: 15 communities, modularity 0.747734, 0 isolated accounts. Community membership is structural context only; it never alters canonical scores or implies a fraud network. Every community includes member accounts, internal non-self transaction count/volume, high-risk counts, related patterns, major accounts/roles and limitations; UI shows selected-community graph, timeline and evidence.
+
+`components/pattern_visuals.py` renders each canonical pattern record's directed relations for all seven pattern types (linear, circular, aggregation, split, repeated-transfer, coordinated-amount, takeover-burst). Every edge maps to an actual pattern transaction ID; no edges are invented. `components/timeline.py` renders chronological evidence timestamps with delta from previous event and explicit non-causality caption.

@@ -12,10 +12,15 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Streamlit / local secrets
-.streamlit/secrets.toml
+# Local secrets / API credentials
 .env
 .env.*
+config/*.env
+!config/llm.example.env
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
 
 # OS / editor
 .DS_Store
@@ -23,6 +28,28 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Transient exports (canonical root results.csv is intentionally tracked)
-data/processed/*.tmp
+# Temporary reports, local experiments and outputs
+outputs/
+reports/
+tmp/
 *.tmp
+data/processed/*.tmp
+*.local.*
+*.log
+!TRACE_LITE_MILESTONE_2B_HANDOVER/**/*.log
+
+# Audit archives / handover packages (optional release exclusions)
+TRACE_LITE_HANDOVER/
+TRACE_LITE_HANDOVER.zip
+TRACE_LITE_MILESTONE_2A_HANDOVER/
+TRACE_LITE_MILESTONE_2A_HANDOVER.zip
+TRACE_LITE_MILESTONE_2B_HANDOVER/
+TRACE_LITE_MILESTONE_2B_HANDOVER.zip
+
+# Final release deliverables kept separately from public repository contents
+TRACE_LITE_RELEASE_CANDIDATE_1.zip
+FINAL_RELEASE_REPORT.md
+
+# Explicitly keep legitimate organizer data and official results
+!transactions.csv
+!results.csv

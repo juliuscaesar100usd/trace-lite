@@ -1,0 +1,241 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 4275 >>
+stream
+BT
+/F1 9.5 Tf
+40 802 Td
+12.5 TL
+(TRACE Lite ? Release Candidate 1 Project Description \(DRAFT\)) Tj T*
+(Case 2 ? TRACE Lite | Hackathon submission supporting document) Tj T*
+(Team members: [TO BE COMPLETED BY TEAM]) Tj T*
+(Public GitHub repository: [TO BE COMPLETED BY TEAM]) Tj T*
+(Demonstration video: [TO BE COMPLETED BY TEAM <= 3 minutes; must demonstrate CSV upload]) Tj T*
+() Tj T*
+() Tj T*
+(=== 1. Problem and objective ===) Tj T*
+(--------------------------------) Tj T*
+(Financial investigators need explainable decision support that separates suspicious patterns from) Tj T*
+(proof, preserves human judgment, and remains reproducible without participant access to organizer) Tj T*
+(fraud labels.) Tj T*
+(TRACE Lite is a deterministic financial transaction investigation workstation: CSV) Tj T*
+(upload/validation, behavioral and temporal network pattern detection, canonical 0-100 risk scores) Tj T*
+(\(not probabilities of fraud\), evidence-grounded explanations, interactive topology/timeline) Tj T*
+(investigation, optional grounded AI drafting, human review queue and analyst reports.) Tj T*
+() Tj T*
+(=== 2. Dataset provenance and verified results ===) Tj T*
+(--------------------------------------------------) Tj T*
+(Organizer dataset: transactions.csv at repository root \(synthetic/anonymous; organizer ground-truth) Tj T*
+(fraud labels are withheld from participants\), 1,000 rows, 205 accounts, 52,570,190 KZT.) Tj T*
+(Organizer SHA-256: f57d66c7ef8f2e77e64d79e9f879df2b64f2c5d379cda4788beb7a5a9ce6ef98.) Tj T*
+(Official results.csv: exact two columns transaction_id,risk_score; 1,000 organizer IDs; integer) Tj T*
+(scores 0-100; byte-for-byte reproducible from canonical default pipeline.) Tj T*
+(Official results.csv SHA-256: 3ed35b6895d7afcef27b5d86de6e6d1ebb2a57645b8041e8f499f6b99dcbfe66.) Tj T*
+(Transaction risk distribution: 42 High / 66 Medium / 892 Low; Account risk distribution: 12 High /) Tj T*
+(30 Medium / 163 Low.) Tj T*
+(29 potential intermediaries; 15 linear chains; 31 patterns \(linear 15, circular 2, aggregation 2,) Tj T*
+(split 4, repeated-transfer 3, coordinated-amount 2, takeover-burst 3\); 116 unique transactions) Tj T*
+(participating in patterns.) Tj T*
+(Optional community detection \(structural context only; does not imply guilt or alter scores\): 15) Tj T*
+(Louvain communities, modularity 0.747734, seed 42, resolution 1.0.) Tj T*
+() Tj T*
+(=== 3. Architecture ===) Tj T*
+(-----------------------) Tj T*
+(CSV ingestion/validation/normalization -> base transaction features + chronological bounded FIFO) Tj T*
+(monetary matching -> base account features -> behavioral patterns -> graph metrics \(pure-Python) Tj T*
+(weighted PageRank\) -> temporal network patterns -> evidence aggregation -> final transaction scores) Tj T*
+(-> final account indicators/scores -> account roles -> deterministic explanations -> risk-colored) Tj T*
+(graph -> pattern ranking/overlap + linear chain view + optional communities -> canonical) Tj T*
+(AnalysisResult.) Tj T*
+(Canonical AnalysisResult feeds Streamlit pages, official results export, investigation evidence) Tj T*
+(packets, copilot grounding, review queue and report export. No component computes independent) Tj T*
+(scores.) Tj T*
+(Default scoring: evidence_family method, family_decay=0.50. Raw contribution = weight x severity;) Tj T*
+(within each evidence family effective = raw x 0.50^rank; score = half-up round\(min\(100, sum) Tj T*
+(effective\)\). Largest two transaction weights 34+32=66<70; account weights 38+30=68<70. Thresholds:) Tj T*
+(Low 0-39, Medium 40-69, High 70-100. Milestone 2B/3 preserve Milestone 2A scores/patterns/results) Tj T*
+(exactly.) Tj T*
+() Tj T*
+(=== 4. Original analytical innovations ===) Tj T*
+(------------------------------------------) Tj T*
+(Layering amount similarity: adjacent chronological hop amount relative difference <=10% within 24h;) Tj T*
+(distinct from forwarded value share.) Tj T*
+(Coordinated fan-in: >=3 distinct non-self senders to receiver in trailing 24h; captures) Tj T*
+(collection/smurfing hypotheses.) Tj T*
+(Behavioral patterns: repeated same-pair near-identical transfers \(+ round-amount structuring\),) Tj T*
+(coordinated multi-sender amount similarity, nighttime takeover-like burst to new recipients.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 4951 >>
+stream
+BT
+/F1 9.5 Tf
+40 802 Td
+12.5 TL
+(Temporal network layer: linear flows \(chronological hops, amount ratio bounds\), circular flows) Tj T*
+(\(timed amount-consistent cycles length 3-6\), aggregation \(FIFO-matched multi-sender inflows funding) Tj T*
+(consolidated outflow\), split-flow reconstruction \(matched inflow distributed to multiple) Tj T*
+(recipients\).) Tj T*
+(Unified pattern schema with IDs, accounts, tx IDs, directed relations, timestamps, amounts,) Tj T*
+(duration, consistency, strength \(evidence-match quality, not probability of fraud\), roles,) Tj T*
+(explanation, limitations and overlap. Account roles: source, intermediary, collection, distribution,) Tj T*
+(circular, destination, exposure \(exposure capped <=4 points; neighbour risk never independently) Tj T*
+(drives High\).) Tj T*
+() Tj T*
+(=== 5. Release Candidate 1: copilot, workspace, review and reports ===) Tj T*
+(----------------------------------------------------------------------) Tj T*
+(Official export protection: root results.csv/data/processed only replaced by verified organizer) Tj T*
+(checksum + default config + explicit intent \(--publish-official or UI confirmation\) + canonical) Tj T*
+(validation + atomic replace; sample/arbitrary uploads/custom configs cannot overwrite official) Tj T*
+(artifacts.) Tj T*
+(Canonical read-only evidence service: bounded deterministic packets/queries for) Tj T*
+(transactions/accounts/patterns/chains/communities with provenance references, contributions, roles,) Tj T*
+(timelines, limitations and alternative explanations.) Tj T*
+(AI Investigation Copilot: OpenAI-compatible/DeepSeek adapter using stdlib HTTP; opt-in consent;) Tj T*
+(minimized evidence only; untrusted-data prompt separation; strict JSON) Tj T*
+(schema/citation/ID/score/claim validation; no score modification; deterministic fallback labelled) Tj T*
+('Evidence-based automated summary ? no external AI service used.') Tj T*
+(Live LLM verification status: not verified live because no LLM_API_KEY was available; no live) Tj T*
+(response is claimed or fabricated. Mocked provider tests and browser-tested provider-failure) Tj T*
+(fallback are verified.) Tj T*
+(Interactive workspace: topology figures for all seven pattern types, filters, chronological evidence) Tj T*
+(timelines, cross-links, overlap/unique-transaction disclosure, community graph \(structural only; not) Tj T*
+(a fraud network; does not imply guilt\).) Tj T*
+(Human review queue: session-scoped fingerprint-isolated workflow \(To review / Under review / Review) Tj T*
+(completed\), notes, CSV/JSON export; never alters scores or implies guilt.) Tj T*
+(Analyst reports: CSV and dependency-free PDF with branding, subject, provenance, canonical score,) Tj T*
+(reasons, raw/effective contributions, transactions, accounts/roles, patterns/limitations/overlap,) Tj T*
+(chronology, alternatives, limitations and human-review disclaimer; optional verified AI draft only) Tj T*
+(appended when grounded.) Tj T*
+() Tj T*
+(=== 6. Strongest actual pattern examples \(organizer dataset\) ===) Tj T*
+(----------------------------------------------------------------) Tj T*
+(Circular flow PAT-CIR-002: ACC0188 -> ACC0007 -> ACC0018 -> ACC0005 -> ACC0188; transactions) Tj T*
+(T000755, T000758, T000762, T000768; observed transfer amounts decreased by approximately 1% per hop) Tj T*
+(\(214,000 -> 207,700 KZT; retention 97.1%, duration ~240.6 min\). Pattern risk 96, strength 0.94;) Tj T*
+(overlaps linear pattern PAT-LIN-010.) Tj T*
+(Circular flow PAT-CIR-001: ACC0071 -> ACC0144 -> ACC0066 -> ACC0071; T000367, T000380, T000381;) Tj T*
+(observed amounts changed 250,000 -> 245,000 KZT \(retention 98%, ~283 min\); overlaps PAT-LIN-001.) Tj T*
+(Aggregation PAT-AGG-002: ACC0089 hub with 7 FIFO-matched senders \(matched 206,500 KZT of 309,600 KZT) Tj T*
+(outflow; coverage 67%\); collection role; account 59 Medium; allocation hypothesis, not proof of) Tj T*
+(provenance.) Tj T*
+(Aggregation PAT-AGG-001: ACC0126 hub with 10 matched senders \(243,500 KZT matched / 273,600 KZT) Tj T*
+(outflow; coverage 89%\); account 63 Medium.) Tj T*
+(Split flow PAT-SPL-004: 900,000 KZT T000803 into ACC0223 split to 3 recipients \(outflows 268,000 /) Tj T*
+(295,000 / 310,000 KZT\); overlaps PAT-LIN-012/013/014; hub ACC0223 85 High \(distribution\).) Tj T*
+(Repeated/structuring: PAT-REP-001 \(ACC0210->ACC0205, 6 transfers ~49.7-49.9k KZT\), PAT-REP-002) Tj T*
+(\(ACC0080->ACC0090, 5 ~99.3-99.9k\), PAT-REP-003 \(ACC0090->ACC0199, 5 ~49.3-49.9k\).) Tj T*
+(Coordinated amount collection PAT-CAM-001/CAM-002 into ACC0058 \(multiple 5,000 KZT transfers from) Tj T*
+(distinct senders; collection role; account 55 Medium\); takeover-like bursts PAT-TOB-001/002/003) Tj T*
+(\(ACC0078, ACC0076, ACC0188: 5 transfers in ~11-15 min at 03:xx to new recipients\).) Tj T*
+(High examples: T000619 100 High linked PAT-LIN-007; ACC0005 87 High circular/intermediary roles,) Tj T*
+(linked PAT-CIR-002/PAT-LIN-010.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 4810 >>
+stream
+BT
+/F1 9.5 Tf
+40 802 Td
+12.5 TL
+() Tj T*
+(=== 7. Testing, validation and clean release ===) Tj T*
+(------------------------------------------------) Tj T*
+(Automated suite: 102 tests passed locally; regression tests use tracked self-contained fixtures) Tj T*
+(under tests/fixtures/milestone2a/ sourced from the genuine verified Milestone 2A baseline \(no) Tj T*
+(ignored handover dependency\).) Tj T*
+(Clean release reproduction: fresh Python 3.12.3 virtual environment installed solely from) Tj T*
+(requirements.txt gave 102 tests passed in 58.70 s, submission validator PASS 15/15, and browser) Tj T*
+(smoke 9/9 \(0 page/console errors\); organizer/official checksums unchanged \(exact commands/results in) Tj T*
+(FINAL_RELEASE_REPORT.md\).) Tj T*
+(Submission validator: PASS 15/15 \(organizer checksum, official results) Tj T*
+(schema/IDs/integers/checksum/canonical equality, required source files, README, requirements, no) Tj T*
+(credential files, processed summary\).) Tj T*
+(M2A synthetic validation 20/20 scenarios pass \(synthetic validation is not organizer-dataset) Tj T*
+(accuracy\); M2B adversarial diagnostics document 7 ambiguity scenarios \(merchant collections,) Tj T*
+(installments, payroll, circular settlement/refund, sparse history, overlapping hub patterns\) without) Tj T*
+(recalibrating production scores.) Tj T*
+(Browser QA: 26 passed, 1 skipped \(live LLM unavailable without key\), 0 failed; 0 page/console) Tj T*
+(errors; 19 development screenshots; primary 1440x950 + narrower 1024x768. Critical workflows include) Tj T*
+(explicit CSV upload, invalid upload handling, default organizer metrics, investigation, pattern) Tj T*
+(graphs, timeline, community view, deterministic copilot fallback/follow-up, provider-failure) Tj T*
+(fallback, review queue, reports, official results download checksum and export lock.) Tj T*
+() Tj T*
+(=== 8. Ethics, limitations and human control ===) Tj T*
+(------------------------------------------------) Tj T*
+(Risk scores are not probabilities of fraud; detected patterns are investigation hypotheses, not) Tj T*
+(proof of fraud, guilt, fund provenance or account control. Organizer ground-truth fraud labels are) Tj T*
+(withheld from participants; no accuracy, precision or recall metric is claimed.) Tj T*
+(FIFO matching is a bounded allocation hypothesis; legitimate merchant collections, installments,) Tj T*
+(payroll, circular settlement/refunds and treasury consolidation can resemble patterns. Human review) Tj T*
+(is mandatory. Community membership does not imply guilt.) Tj T*
+(AI output is an optional investigation draft only; canonical scores/evidence are rendered directly) Tj T*
+(from local data; AI cannot modify scores, files or trigger actions; no secrets logged/exported.) Tj T*
+(Remaining human/team tasks: complete placeholders above with team/repo/video details, publish public) Tj T*
+(repository, record <=3 minute demo video explicitly demonstrating CSV upload \(plus investigation) Tj T*
+(workflow\), optionally verify live LLM with a real key, finalize PDF <=5 pages and submit before) Tj T*
+(deadline.) Tj T*
+() Tj T*
+(=== 9. Demonstration sequence \(<= 3 minutes\) and supporting evidence ===) Tj T*
+(------------------------------------------------------------------------) Tj T*
+(0:00-0:20 Launch app; show organizer default metrics \(1,000 tx, 205 accounts, 42 High/66 Medium/892) Tj T*
+(Low tx, 31 patterns, 15 communities\), ethics banner, and explicitly demonstrate CSV upload through) Tj T*
+(sidebar uploader \(valid upload feedback, then return to organizer dataset\).) Tj T*
+(0:20-0:50 Transaction Analysis: search T000619; show 100/100, structured raw/effective contribution) Tj T*
+(breakdown, PAT-LIN-007, reasons; mark for review; download CSV/PDF report.) Tj T*
+(0:50-1:20 Account ACC0005: 87/100 circular/intermediary roles, PAT-CIR-002/PAT-LIN-010; open) Tj T*
+(Copilot; generate deterministic brief \(no key label\), show canonical score preserved,) Tj T*
+(findings/limitations/alternatives; ask suggested follow-up.) Tj T*
+(1:20-2:00 Network Analysis: 1/2-hop neighborhood; pattern topology) Tj T*
+(linear/circular/aggregation/split; chronological timeline; community view with structural-only) Tj T*
+(disclaimer.) Tj T*
+(2:00-2:30 Review Queue status/note/export; Export page CURRENT & VALID results download checksum;) Tj T*
+(uploaded sample cannot overwrite official root.) Tj T*
+(2:30-2:55 Release readiness: --publish-official command, tests/validator/clean release evidence,) Tj T*
+(limitations/ethics, honest live-LLM unverified statement.) Tj T*
+(Supporting evidence: FINAL_RELEASE_REPORT.md, submission/DEMO_VIDEO_SCRIPT.md,) Tj T*
+(submission/SUBMISSION_CHECKLIST.md, README and docs/ \(screenshots were captured in development QA) Tj T*
+(and are not required runtime dependencies\).) Tj T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000203 00000 n 
+0000004530 00000 n 
+0000004656 00000 n 
+0000009659 00000 n 
+0000009785 00000 n 
+0000014647 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+14773
+%%EOF
