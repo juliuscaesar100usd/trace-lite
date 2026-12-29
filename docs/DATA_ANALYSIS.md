@@ -119,10 +119,13 @@ Pattern detections are retrospective analytical evidence, not proof of fraud, fu
 ## 8. Reproducibility
 
 ```bash
-python scripts/profile_dataset.py       # regenerate this report + profile JSON
-python scripts/run_pipeline.py --input transactions.csv --output results.csv
-python scripts/m2a_validation.py        # scenarios, method comparison, sensitivity, ablation
-streamlit run app.py
+.venv/bin/python scripts/profile_dataset.py       # regenerate this report + profile JSON
+.venv/bin/python scripts/run_pipeline.py --input transactions.csv --publish-official
+.venv/bin/python scripts/validate_submission.py  # read-only submission checks
+.venv/bin/python scripts/m2a_validation.py --output-dir /tmp/m2a_validation
+.venv/bin/streamlit run app.py
 ```
+
+Only the explicit `--publish-official` command may update the official root `results.csv` and `data/processed` artifacts; see [`ARCHITECTURE.md`](ARCHITECTURE.md) for the publication policy.
 
 When profiling a different dataset, pass `--input /path/to/file.csv`; no code changes are required. The bundled synthetic demo sample remains available at `data/sample_transactions.csv` for offline demos.

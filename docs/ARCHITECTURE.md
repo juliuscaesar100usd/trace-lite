@@ -50,7 +50,7 @@ TRACE Lite is a deterministic, explainable analyst decision-support monolith. A 
 - Same input bytes/config → identical tx/account features, scores, explanations, patterns, chains.
 - Ordering/tie-breaks use timestamps and IDs, never input row position; shuffled organiser CSV tested to produce identical results.
 - CSV content is parsed as text and never executed; upload limit 10 MB; binary content rejected.
-- No network calls, LLM calls, secrets, real personal data or deployment infrastructure.
+- The deterministic analytical pipeline makes no network calls and uses no LLM calls or secrets; the optional, opt-in Investigation Copilot provider is isolated in `services/investigation_assistant.py` / `services/llm_client.py` (§6) and never changes canonical scores. No real personal data or deployment infrastructure is included.
 - Root `results.csv` cannot be overwritten from uploaded arbitrary datasets or non-default settings; Export page requires explicit confirmation.
 
 ## 5. Current data snapshot

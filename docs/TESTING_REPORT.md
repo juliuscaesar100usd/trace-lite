@@ -46,7 +46,9 @@ Milestone 2B live Playwright QA (recorded in development handover, not required 
 
 Final clean-release browser smoke verification (fresh venv, clean directory): **9/9 checks passed, 0 page errors, 0 console errors** — default organizer metrics, explicit CSV upload (small valid CSV), explicit organizer CSV upload, transaction T000619, account ACC0005, network pattern topology, copilot deterministic fallback without key, Export root CURRENT & VALID, invalid-upload controlled error. Full log in `FINAL_RELEASE_REPORT.md`.
 
-## 6. Submission validator
+## 6. Submission validator and CI
 
 Command: `.venv/bin/python scripts/validate_submission.py`
-Result: **PASS 15/15** (organizer checksum, official results schema/IDs/integer scores/checksum/canonical equality, canonical export checksum, required files, README, requirements, no accidental credential files, official processed summary). Read-only: never regenerates/repairs official files.
+Result: **PASS 15/15** (organizer checksum, official results schema/IDs/integer scores/checksum/canonical equality, canonical export checksum, required source/docs/presentation assets, Russian README completeness, requirements, no accidental credential files, official processed summary). Read-only: never regenerates/repairs official files.
+
+A lightweight GitHub Actions workflow (`.github/workflows/ci.yml`) runs dependency installation, the automated suite and the submission validator on Python 3.12.3 without LLM credentials. Local equivalent commands were verified; a GitHub-hosted run is not claimed as passed until it actually executes there.

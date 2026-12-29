@@ -1,9 +1,9 @@
-"""Read-only submission readiness validator for TRACE Lite Milestone 2B.
+"""Read-only submission readiness validator for TRACE Lite Release Candidate 1.
 
 Verifies organizer dataset/checksum, official results.csv schema/IDs/scores/
-canonical equality, required source/docs/dependency files, and absence of
-accidental credential files. Prints PASS/FAIL report and exits non-zero on
-failure. NEVER regenerates, repairs or modifies official files.
+canonical equality, required source/docs/dependency/presentation assets and
+absence of accidental credential files. Prints PASS/FAIL report and exits
+non-zero on failure. NEVER regenerates, repairs or modifies official files.
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ OFFICIAL_RESULTS_SHA256 = "3ed35b6895d7afcef27b5d86de6e6d1ebb2a57645b8041e8f499f
 REQUIRED_FILES = [
     "app.py",
     "README.md",
+    "README_EN.md",
     "requirements.txt",
     "requirements-lock.txt",
     "Makefile",
@@ -80,6 +81,24 @@ REQUIRED_FILES = [
     "submission/TRACE_LITE_PROJECT_DESCRIPTION_DRAFT.pdf",
     "submission/DEMO_VIDEO_SCRIPT.md",
     "submission/SUBMISSION_CHECKLIST.md",
+    ".github/workflows/ci.yml",
+    "assets/banner.svg",
+    "assets/screenshots/overview.png",
+    "assets/screenshots/transaction-risk.png",
+    "assets/screenshots/account-investigation.png",
+    "assets/screenshots/linear-flow.png",
+    "assets/screenshots/circular-flow.png",
+    "assets/screenshots/aggregation-flow.png",
+    "assets/screenshots/split-flow.png",
+    "assets/screenshots/investigation-copilot.png",
+    "assets/screenshots/review-queue.png",
+    "docs/ARCHITECTURE.md",
+    "docs/RISK_SCORING.md",
+    "docs/GRAPH_ANALYSIS.md",
+    "docs/FEATURE_ENGINEERING.md",
+    "docs/DATA_ANALYSIS.md",
+    "docs/TESTING_REPORT.md",
+    "docs/IMPLEMENTATION_REPORT.md",
     "tests/test_ingestion.py",
     "tests/test_features.py",
     "tests/test_scoring.py",
@@ -94,14 +113,16 @@ REQUIRED_FILES = [
 ]
 
 REQUIRED_README_TERMS = [
-    "Release Candidate 1",
-    "Installation",
-    "Official results",
+    "TRACE Lite",
+    "Shubarkudyk",
+    "Follow the money. Reveal the network. Protect the people.",
     "publish-official",
     "LLM_API_KEY",
-    "deterministic",
-    "Limitations",
-    "Ethics",
+    "evidence_family",
+    "PAT-CIR-002",
+    "102 passed",
+    "15/15",
+    "Этика и ограничения",
 ]
 
 CREDENTIAL_FILENAME_PATTERNS = [
